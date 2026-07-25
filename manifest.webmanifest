@@ -1,7 +1,7 @@
 {
   "name": "The Listening Post",
   "short_name": "Listening Post",
-  "description": "A shortwave receiver at 3 AM. The band is open.",
+  "description": "A playable tactical codec operation hidden inside a haunted shortwave receiver.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

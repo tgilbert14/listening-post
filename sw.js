@@ -1,7 +1,14 @@
 /* THE LISTENING POST — service worker. Cache the receiver and comms portraits, serve
    it, refresh it in the background. The receiver works with the wire cut. */
-const CACHE = 'listening-post-v6';
-const PAGES = ['./', './index.html', './manifest.webmanifest', './operator-comms.png'];
+const CACHE = 'listening-post-v7';
+const PAGES = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './operator-comms.png',
+  './codec-cast.png',
+  './og-card.jpg',
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGES)).then(() => self.skipWaiting()));

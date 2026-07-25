@@ -1,28 +1,28 @@
 # The Listening Post
 
-**A shortwave receiver at 3 AM. The band is open.**
-**A haunted band you can actually tune.**
+**The call is for you.**
+**A tactical codec operation hidden inside a haunted shortwave receiver.**
 
-An interactive showcase by [Desert Data Labs](https://desertdatalabs.com): a shortwave radio room
-rendered entirely in procedural canvas and WebAudio — no frameworks, no images, no audio files.
-One model is the single source of truth: the waterfall paints it and the audio engine sounds it,
-so what you see is exactly what you hear. CW beats against the BFO, which means the pitch of a
-beacon **is** your tuning error — and it has a **side**: on USB a signal above the dial beats
-high and below beats low; switch to LSB and every pitch on the band turns over. Signals fade on
-slow ionospheric cycles that carry real space
-weather — a daily geomagnetic index, dayside flares, sporadic-E openings. Lightning crashes are
-broadband on the glass and in your ears at the same moment. The set rides its own **AGC**, so a
-strong carrier pulls the floor down and the band swells back when it lets go.
+An interactive showcase by [Desert Data Labs](https://desertdatalabs.com), now rebuilt around
+**Operation Night Glass**: a compact, branching command-deck mission inspired by the visual and
+dramatic grammar of late-1990s and early-2000s stealth games. Answer priority calls, choose an
+infiltration route, decide which handler to trust, spoof an identity, break visual contact, and
+file an after-action report that may have been written before you arrived.
 
-The receiver is now framed as **Operation Night Glass**. A secure COMMS channel connects the
-listener to two original field operators, Raven and Vesper. Acquiring significant stations can
-trigger terse encrypted calls with station-specific clues; the calls use original portrait art
-and a tiny synthesized connection chirp, with full keyboard and reduced-motion support.
-The deliberately crunchy codec portraits are rendered like enlarged 96-pixel console textures.
-Repeated calls reveal increasingly useless advice; reckless tuning trips an alert; the BOX is
-an objectively perfect hiding place; a suspicious pixel gull crosses the room; repeated title
-taps corrupt the display; forty-five seconds of inactivity earns a management promotion; and a
-famous ten-key sequence unlocks a VR simulation that definitely passed calibration.
+The default experience is no longer a tuning exercise. It is a three-panel tactical interface:
+live field feed, full codec console, and a dossier that records trace exposure and contradictory
+evidence. Four original low-poly contacts occupy the memory slots — Vesper, Raven, Director Zero,
+and a pigeon with implausible administrative clearance. Calls branch, ambient advice gets stranger,
+the commander notices the page around the mission, and the cardboard box remains objectively
+perfect camouflage. The sound language is generated at runtime with WebAudio: an original urgent
+incoming-call pattern, handshake tones, text ticks, choice chirps, alerts, and mission stingers.
+There are no sampled game sounds.
+
+The original receiver survives as the optional **SIGINT LAB** and as post-mission free listening.
+It is still rendered procedurally in canvas and WebAudio. One signal model drives both waterfall
+and sound, so what you see is what you hear: CW beats against the BFO, sideband flips the pitch
+sense, ionospheric conditions change with the day, and broadband lightning crosses the glass and
+speaker together.
 
 The band is **inhabited**. Under the named stations runs an underbrush of dozens of minor
 signals — weak CW ragchews, drifting carriers, splatter — seeded fresh each day, never named,
@@ -78,7 +78,18 @@ is remembered.
 
 **Live:** https://tgilbert14.github.io/listening-post/
 
-## The controls
+## Mission controls
+
+| Verb | Pointer | Keys |
+|---|---|---|
+| Answer a priority call | ANSWER panel | `Enter` |
+| Choose a response or field action | response / action button | arrows, then `Enter` |
+| Call Vesper / return from SIGINT | codec memory / RETURN button | `C` / `Esc` |
+| Equip the cardboard box | CARDBOARD / TYPE A | `B` |
+| Toggle generated sound | SOUND // ON/OFF | — |
+| Enter optional receiver | SIGINT LAB | — |
+
+## SIGINT lab controls
 
 | Verb | Pointer | Keys |
 |---|---|---|
@@ -104,12 +115,14 @@ node tests/verify-phase1.js   # real ITA2 Baudot round-trip, 170 Hz shift, space
 node tests/verify-phase2.js   # the cipher decode, THE PIPS/JAMMER/WARNING, ADIF, retune
 node tests/verify-phase3.js   # Robot 36 frame law, the warp clock, the ?dev workshop
 node tests/verify-regress.js  # the live paths static checks miss (SSTV scheduler, ticker, ghost gate)
+node tests/verify-command.js  # codec mission branches, box, debrief, SIGINT lab, mobile reflow
 ```
 
-Fragments concatenate in order: tokens → shell → body → boot → band → audio → waterfall →
-sstv → wefax → interact → log → arrival. The build fails loudly if any `__PLACEHOLDER__` survives.
-CI (`.github/workflows/verify.yml`) rebuilds, fails on any drift from the committed `index.html`,
-and gates on all five suites. See [`tests/README.md`](tests/README.md).
+Fragments concatenate in order: tokens → shell → command deck → body → boot → title → band →
+audio → waterfall → SSTV → WEFAX → interact → log → comms → Easter eggs → mission → command
+story → arrival. The build fails loudly if any `__PLACEHOLDER__` survives. CI
+(`.github/workflows/verify.yml`) rebuilds, fails on any drift from the committed `index.html`,
+and gates on all six suites. See [`tests/README.md`](tests/README.md).
 
 **Developers:** append `?dev` to the URL for a workshop bar — a clock-warp slider (night-only and
 rare-seeded traffic is otherwise unauditable by day) with live flags for the day's seeded events

@@ -8,6 +8,7 @@
   const splat = document.getElementById('screen-splat');
   const title = document.querySelector('.masthead h1');
   const release = document.getElementById('box-release');
+  const boxCamo = document.getElementById('box-camo');
   let boxOn = false, titleTaps = 0, lastVfo = 0, alertUntil = 0, lastActivity = performance.now(), idleCall = false;
 
   function call(who, line, state = 'PRIORITY CALL') {
@@ -26,6 +27,7 @@
 
   function setBox(next, announce = true) {
     boxOn = !!next; document.body.classList.toggle('box-mode', boxOn);
+    if (boxCamo) boxCamo.setAttribute('aria-hidden', String(!boxOn));
     box.setAttribute('aria-pressed', String(boxOn)); box.textContent = boxOn ? 'Unbox' : 'Box';
     LP.audio?.setMissionMuffle?.(boxOn);
     dispatchEvent(new CustomEvent('lp:box', { detail: { on: boxOn } }));
@@ -84,7 +86,7 @@
       const count = LP.mission && LP.mission.active ? LP.mission.tags : new Set(LP.log.entries.map(x => x.id)).size;
       tags.textContent = String(count).padStart(2, '0');
     }
-    if (!idleCall && LP.engaged && now - lastActivity > 45000) {
+    if (!idleCall && LP.engaged && !LP.commandDeck?.active && now - lastActivity > 45000) {
       idleCall = true;
       call('???', 'You have been staring at static for forty-five seconds. Excellent. The simulation says you are ready for management.', 'WELLNESS CHECK');
     }

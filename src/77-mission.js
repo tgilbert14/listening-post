@@ -17,7 +17,7 @@ LP.mission = (() => {
   };
 
   const state = {
-    active: false, complete: false, phase: 'idle', startedAt: 0, phaseAt: 0,
+    active: false, complete: false, phase: 'idle', mode: 'receiver', startedAt: 0, phaseAt: 0,
     objectiveNo: 1, objectiveText: 'ACQUIRE ANY ACTIVE CARRIER', score: 0,
     suspicion: 0, alert: 'NORMAL', alerts: 0, evidence: [],
     lock: null, lockAt: 0, lastTune: 0, lastTuneBurst: 0, tuneBursts: 0,
@@ -118,8 +118,10 @@ LP.mission = (() => {
   }
 
   function start({ intercepted = false } = {}) {
+    const codecMode = !!LP.commandDeck;
     Object.assign(state, {
-      active: true, complete: false, phase: 'acquire', startedAt: performance.now(), phaseAt: performance.now(),
+      active: true, complete: false, phase: codecMode ? 'command' : 'acquire', mode: codecMode ? 'codec' : 'receiver',
+      startedAt: performance.now(), phaseAt: performance.now(),
       objectiveNo: 1, score: 500, suspicion: 0, alert: 'NORMAL', alerts: 0, evidence: [],
       lock: null, lockAt: 0, lastTune: performance.now(), lastTuneBurst: 0, tuneBursts: 0,
       boxOn: false, boxAt: 0, decision: '', finalTarget: '', finalPrompted: false,
@@ -130,16 +132,17 @@ LP.mission = (() => {
     LP.easter?.setBox?.(false, false);
     if (ui.unknown) ui.unknown.classList.add('locked');
     if (ui.dossierSeed) ui.dossierSeed.textContent = `DAILY SEED ${state.seed} // IONOSPHERE LIVE`;
-    renderEvidence(); reflectAlert(true); setObjective('ACQUIRE ANY ACTIVE CARRIER AND HOLD', 1);
+    renderEvidence(); reflectAlert(true); setObjective(codecMode ? 'ANSWER THE PRIORITY CALL' : 'ACQUIRE ANY ACTIVE CARRIER AND HOLD', 1);
     updateSupport('VESPER', 'LIVE', 'NONE');
     if (ui.tacticalState) ui.tacticalState.textContent = 'SEARCHING';
     if (ui.tacticalDetail) ui.tacticalDetail.textContent = 'NO TRACE';
     if (ui.tacticalFoot) ui.tacticalFoot.innerHTML = '*PIGEON STATUS<br>UNCONFIRMED';
+    LP.commandDeck?.start?.({ intercepted });
     setTimeout(() => {
-      if (!state.active || state.phase !== 'acquire') return;
+      if (!state.active || !['acquire', 'command'].includes(state.phase)) return;
       const line = intercepted
-        ? 'You answered before the call was transmitted. Do not mention that in the report. Sweep the band and hold any stable carrier.'
-        : 'Operation Night Glass is live. Acquire any stable carrier and hold it. Command says this is routine, which is why I am concerned.';
+        ? 'You answered before the call was transmitted. Do not mention that in the report. Choose an ingress route and question every instruction.'
+        : 'Operation Night Glass is live. Enter the relay, recover the control file, and answer priority calls. Command says this is routine, which is why I am concerned.';
       showCall('VESPER', line, intercepted ? 'CALL RECEIVED -00:02' : 'MISSION START', {
         choices: [{ label: 'ACKNOWLEDGE', value: 'ACK' }, { label: 'ASK ABOUT PIGEON', value: 'PIGEON' }],
         onChoice(value) {
@@ -304,6 +307,7 @@ LP.mission = (() => {
     if (ui.debriefEnding) ui.debriefEnding.textContent = state.ending;
     if (ui.debriefSeed) ui.debriefSeed.textContent = `MISSION SEED ${state.seed} // REPORT TIMESTAMP ${new Date(LP.now() + 11000).toISOString().slice(11, 19)}Z`;
     LP.audio?.cue?.('complete');
+    LP.commandDeck?.missionEnded?.();
     setObjective('OPERATION COMPLETE // REPORT FILED', 8);
     setTimeout(() => {
       LP.comms?.hide?.();
@@ -334,6 +338,7 @@ LP.mission = (() => {
     state.boxOn = !!on; state.boxAt = on ? performance.now() : 0;
     if (ui.boxStealth) ui.boxStealth.textContent = on ? 'CAMOUFLAGE INTEGRITY 00%' : 'CAMOUFLAGE INTEGRITY 00%';
     if (!state.active) return;
+    if (state.mode === 'codec') return;
     if (on) {
       state.lastTune = performance.now();
       if (ui.tacticalState) ui.tacticalState.textContent = 'CAMOUFLAGED';
@@ -373,6 +378,16 @@ LP.mission = (() => {
 
   function tick(dt, now) {
     if (!state.active || state.complete) return;
+    if (state.mode === 'codec') {
+      if (now - state.lastHud > 250) {
+        state.lastHud = now;
+        const t = stamp();
+        if (ui.clock) ui.clock.textContent = t;
+        if (ui.compactClock) ui.compactClock.textContent = t;
+        if (ui.compactTags) ui.compactTags.textContent = pad2(state.evidence.length);
+      }
+      return;
+    }
     const lock = LP.log?.lockedOn || null;
     if (lock !== state.lock) { state.lock = lock; state.lockAt = now; }
     const held = lock ? now - state.lockAt : 0;
@@ -404,8 +419,21 @@ LP.mission = (() => {
     const e = event.detail.entry;
     addEvidence(`LOG ${e.id}`, `${e.f ? e.f.toFixed(1) + ' KHZ' : 'NO FREQUENCY'} // RST ${e.rst || '--'}`);
   });
+  function commandUpdate({ objective, no, suspicion, score, evidence } = {}) {
+    if (!state.active || state.mode !== 'codec') return;
+    if (objective) setObjective(objective, no);
+    if (Number.isFinite(suspicion)) setSuspicion(suspicion);
+    if (Number.isFinite(score)) state.score += score;
+    if (evidence?.label) addEvidence(evidence.label, evidence.detail);
+  }
+  function commandFinish(code, ending) {
+    if (state.mode !== 'codec') return;
+    if (ending) state.ending = ending;
+    finish(code);
+  }
   $('debrief-continue')?.addEventListener('click', () => {
     if (ui.debrief) ui.debrief.hidden = true;
+    LP.commandDeck?.archive?.();
     document.body.classList.add('free-listen');
     setObjective('FREE LISTENING // COMMAND CHANNEL CLOSED', 0);
     $('dial')?.focus();
@@ -417,7 +445,7 @@ LP.mission = (() => {
 
   LP.ticker.add(tick);
   return {
-    start, contact, openComms, onBox, noteTune, dialPanic, finish,
+    start, contact, openComms, onBox, noteTune, dialPanic, finish, commandUpdate, commandFinish,
     get active() { return state.active && !state.complete; },
     get phase() { return state.phase; },
     get tags() { return state.evidence.length; },
