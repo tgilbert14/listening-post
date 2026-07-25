@@ -35,7 +35,7 @@ body::before {
 a.skip:focus-visible {
   width: auto; height: auto; clip-path: none;
   position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-  z-index: 60;
+  z-index: 140;
   background: var(--chassis-2); color: var(--phos);
   letter-spacing: .14em; text-decoration: none; text-transform: uppercase; font-size: 11px;
   padding: 9px 16px; border: 1px solid var(--phos-dim);
@@ -643,6 +643,10 @@ body.arriving .masthead, body.arriving .panel { opacity: 0; }
 @media (max-height: 480px), (max-width: 340px) {
   html, body { overflow: auto; }
   body::before { display: none; }
+  .title-screen {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   .masthead { position: static; padding: 12px 16px 0; }
   .rig {
     position: static;

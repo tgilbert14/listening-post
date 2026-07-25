@@ -10,12 +10,24 @@ infiltration route, decide which handler to trust, spoof an identity, break visu
 file an after-action report that may have been written before you arrived.
 
 The default experience is no longer a tuning exercise. It is a three-panel tactical interface:
-live field feed, full codec console, and a dossier that records trace exposure and contradictory
+live surveillance feed, full codec console, and a dossier that records trace exposure and contradictory
 evidence. Four original low-poly contacts occupy the memory slots — Vesper, Raven, Director Zero,
 and a pigeon with implausible administrative clearance. Calls branch, ambient advice gets stranger,
 the commander notices the page around the mission, and the cardboard box remains objectively
-perfect camouflage. The sound language is generated at runtime with WebAudio: an original urgent
-incoming-call pattern, handshake tones, text ticks, choice chirps, alerts, and mission stingers.
+perfect camouflage.
+
+The director's-cut pass turns that atmosphere into play. A four-scene, deliberately crunchy
+surveillance atlas follows the operation from the rain-soaked relay through the coolant corridor,
+camera airlock, and impossible archive. The player must cross a live sweeping camera in three
+timed moves, or force an opening with a jammer, timing assist, or one-use **BOX CRAWL**. Trace now
+changes the scan rhythm and presentation. A priority call rings while the player is still inside
+the box; Director Zero later mirrors the operator portrait, quotes the viewport, remembers prior
+runs, and opens a future-dated **SAVE / DO NOT SAVE / TURN OFF CONSOLE** interruption. TRANSMIT,
+BURN, and PIGEON now end with different callers and visual states.
+
+The sound language is generated at runtime with WebAudio: contact-specific looping codec rings,
+handshake tones, text ticks, choice chirps, box thumps, alerts, save tones, and an adaptive mission
+bed that tightens with trace exposure. It all runs through the remembered sound and volume path.
 There are no sampled game sounds.
 
 The original receiver survives as the optional **SIGINT LAB** and as post-mission free listening.
@@ -84,6 +96,7 @@ is remembered.
 |---|---|---|
 | Answer a priority call | ANSWER panel | `Enter` |
 | Choose a response or field action | response / action button | arrows, then `Enter` |
+| Cross a surveillance window | HOLD / MOVE / JAM / BOX CRAWL | arrows, then `Enter` |
 | Call Vesper / return from SIGINT | codec memory / RETURN button | `C` / `Esc` |
 | Equip the cardboard box | CARDBOARD / TYPE A | `B` |
 | Toggle generated sound | SOUND // ON/OFF | — |

@@ -15,9 +15,16 @@ const URL = 'file://' + path.join(ROOT, 'index.html');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(URL);
   await page.click('#mission-start');
+  /* The title click now answers the first call directly. Capture the new
+     playable camera-spine set piece rather than another generic codec panel. */
+  await page.getByRole('button', { name: 'ACKNOWLEDGE', exact: true }).waitFor({ state: 'visible', timeout: 5000 });
+  await page.getByRole('button', { name: 'ACKNOWLEDGE', exact: true }).click();
+  await page.getByRole('button', { name: /COOLANT PIPE/ }).click();
   await page.getByRole('button', { name: /INCOMING CALL/ }).waitFor({ state: 'visible', timeout: 5000 });
   await page.getByRole('button', { name: /INCOMING CALL/ }).click();
-  await page.waitForTimeout(250);
+  await page.getByRole('button', { name: 'TRUST RAVEN', exact: true }).click();
+  await page.waitForFunction(() => document.getElementById('command-deck')?.dataset.phase === 'crossing');
+  await page.waitForTimeout(180);
   await page.screenshot({
     path: path.join(ROOT, 'og-card.jpg'),
     type: 'jpeg',

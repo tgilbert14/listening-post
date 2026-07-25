@@ -50,10 +50,10 @@ const page = `<!doctype html>
 <meta property="og:image" content="https://tgilbert14.github.io/listening-post/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NIGHT GLASS tactical codec command deck with low-poly operatives, a field radar, and live mission data.">
+<meta property="og:image:alt" content="NIGHT GLASS tactical codec command deck with low-poly operatives, a live surveillance camera crossing, and mission data.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tgilbert14.github.io/listening-post/og-card.jpg">
-<meta name="twitter:image:alt" content="NIGHT GLASS tactical codec command deck with low-poly operatives, a field radar, and live mission data.">
+<meta name="twitter:image:alt" content="NIGHT GLASS tactical codec command deck with low-poly operatives, a live surveillance camera crossing, and mission data.">
 <meta name="theme-color" content="#050807">
 <link rel="canonical" href="https://tgilbert14.github.io/listening-post/">
 <link rel="manifest" href="manifest.webmanifest">

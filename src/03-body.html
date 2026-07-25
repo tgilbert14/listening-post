@@ -37,12 +37,18 @@
         <span>01</span>
         <div><small>TACTICAL DISPLAY</small><h2 id="ops-field-title">FIELD FEED</h2></div>
       </div>
-      <div class="ops-map" aria-hidden="true">
-        <i class="ops-map-sweep"></i>
-        <i class="ops-map-blip b1"></i>
-        <i class="ops-map-blip b2"></i>
-        <i class="ops-map-blip b3"></i>
-        <span>SECTOR 7G<br>NO VISUAL</span>
+      <div class="ops-camera" id="ops-camera" role="img" aria-label="Surveillance feed: offshore relay exterior">
+        <div class="ops-camera-image" aria-hidden="true"></div>
+        <i class="ops-camera-cone" id="ops-camera-cone" aria-hidden="true"></i>
+        <i class="ops-field-unit" id="ops-field-unit" aria-hidden="true"></i>
+        <div class="ops-camera-hud">
+          <span id="ops-camera-id">CAM 04 // LIVE</span>
+          <b id="ops-camera-state">NO VISUAL</b>
+        </div>
+        <div class="ops-crossing" id="ops-crossing" hidden>
+          <span>CAMERA SPINE <b id="ops-crossing-count">0 / 3</b></span>
+          <i><b id="ops-crossing-progress"></b></i>
+        </div>
       </div>
       <p class="ops-prompt" id="ops-action-prompt">AWAITING COMMAND CHANNEL</p>
       <div class="ops-actions" id="ops-actions" aria-label="Available mission actions">
@@ -66,7 +72,7 @@
           <strong id="ops-frequency">140.85</strong>
           <small>▼ MEMORY &nbsp;&nbsp;&nbsp; ◀ SECURE ▶</small>
         </div>
-        <figure class="ops-portrait ops-player" aria-label="FIELD UNIT">
+        <figure class="ops-portrait ops-player" id="ops-player-portrait" aria-label="FIELD UNIT">
           <figcaption>FIELD // YOU</figcaption>
         </figure>
       </div>
@@ -76,7 +82,8 @@
           <p id="ops-speaker">SYSTEM</p>
           <span id="ops-status">ENCRYPTED CHANNEL READY</span>
         </div>
-        <p class="ops-message" id="ops-message" aria-live="polite">A priority call is entering the secure buffer.</p>
+        <p class="ops-message" id="ops-message">A priority call is entering the secure buffer.</p>
+        <p class="sr-only" id="ops-announcer" role="status" aria-live="polite"></p>
         <div class="ops-responses" id="ops-responses" aria-label="Codec responses"></div>
         <button class="ops-answer" id="ops-answer" type="button" hidden>
           <span>INCOMING CALL</span>
@@ -130,6 +137,21 @@
       <button id="ops-help" type="button">MISSION HELP</button>
     </div>
   </footer>
+
+  <section class="ops-system-menu" id="ops-system-menu" role="dialog" aria-modal="true" aria-labelledby="ops-system-title" hidden>
+    <div class="ops-system-frame">
+      <p>LOCAL MEMORY // SLOT 00 // FILE ORIGIN: THIS DEVICE</p>
+      <div class="ops-system-console" aria-hidden="true">
+        <div class="ops-system-face face-zero"></div>
+        <div><span>PTT</span><strong>140.96</strong><small>FUTURE RECORD</small></div>
+        <div class="ops-system-face ops-system-you"></div>
+      </div>
+      <h2 id="ops-system-title">SAVE MISSION REPORT?</h2>
+      <p id="ops-system-copy">A completed report already exists. Its timestamp is eleven seconds from now.</p>
+      <div class="ops-system-choices" id="ops-system-choices"></div>
+      <small id="ops-system-foot">FILE NG-01 // OVERWRITE MEMORY?</small>
+    </div>
+  </section>
 </section>
 
 <button class="ops-return" id="ops-return" type="button" hidden>RETURN TO COMMAND DECK <kbd>C</kbd></button>

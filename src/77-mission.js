@@ -22,7 +22,7 @@ LP.mission = (() => {
     suspicion: 0, alert: 'NORMAL', alerts: 0, evidence: [],
     lock: null, lockAt: 0, lastTune: 0, lastTuneBurst: 0, tuneBursts: 0,
     boxOn: false, boxAt: 0, decision: '', finalTarget: '', finalPrompted: false,
-    intercepted: false, ending: '', seed: '', lastHud: 0,
+    intercepted: false, answered: false, ending: '', seed: '', lastHud: 0,
   };
 
   const pad2 = (n) => String(n).padStart(2, '0');
@@ -45,12 +45,16 @@ LP.mission = (() => {
     LP.say(`Objective ${state.objectiveNo}: ${text.toLowerCase()}.`);
   }
 
-  function addEvidence(label, detail) {
-    if (state.evidence.some(e => e.label === label)) return;
-    state.evidence.push({ label, detail: detail || '', at: stamp() });
-    state.score += 120;
+  function addEvidence(label, detail, score = 120) {
+    const existing = state.evidence.find(e => e.label === label);
+    if (existing) return existing;
+    const item = { label, detail: detail || '', at: stamp() };
+    state.evidence.push(item);
+    state.score += Number.isFinite(score) ? score : 120;
     renderEvidence();
+    if (state.mode === 'codec') LP.commandDeck?.syncEvidence?.(state.evidence);
     LP.audio?.cue?.('objective');
+    return item;
   }
   function renderEvidence() {
     if (!ui.evidence) return;
@@ -117,7 +121,7 @@ LP.mission = (() => {
     LP.comms?.show?.([who, line], status, options || {});
   }
 
-  function start({ intercepted = false } = {}) {
+  function start({ intercepted = false, answered = false } = {}) {
     const codecMode = !!LP.commandDeck;
     Object.assign(state, {
       active: true, complete: false, phase: codecMode ? 'command' : 'acquire', mode: codecMode ? 'codec' : 'receiver',
@@ -125,7 +129,7 @@ LP.mission = (() => {
       objectiveNo: 1, score: 500, suspicion: 0, alert: 'NORMAL', alerts: 0, evidence: [],
       lock: null, lockAt: 0, lastTune: performance.now(), lastTuneBurst: 0, tuneBursts: 0,
       boxOn: false, boxAt: 0, decision: '', finalTarget: '', finalPrompted: false,
-      intercepted, ending: '', seed: dailySeed(), lastHud: 0,
+      intercepted, answered, ending: '', seed: dailySeed(), lastHud: 0,
     });
     document.body.classList.add('mission-live');
     document.body.classList.remove('mission-complete', 'mission-caution', 'mission-alerted', 'anomaly-one', 'anomaly-two', 'free-listen');
@@ -137,13 +141,17 @@ LP.mission = (() => {
     if (ui.tacticalState) ui.tacticalState.textContent = 'SEARCHING';
     if (ui.tacticalDetail) ui.tacticalDetail.textContent = 'NO TRACE';
     if (ui.tacticalFoot) ui.tacticalFoot.innerHTML = '*PIGEON STATUS<br>UNCONFIRMED';
-    LP.commandDeck?.start?.({ intercepted });
+    LP.commandDeck?.start?.({ intercepted, answered });
     setTimeout(() => {
       if (!state.active || !['acquire', 'command'].includes(state.phase)) return;
       const line = intercepted
         ? 'You answered before the call was transmitted. Do not mention that in the report. Choose an ingress route and question every instruction.'
         : 'Operation Night Glass is live. Enter the relay, recover the control file, and answer priority calls. Command says this is routine, which is why I am concerned.';
       showCall('VESPER', line, intercepted ? 'CALL RECEIVED -00:02' : 'MISSION START', {
+        autoAnswer: answered,
+        /* Let the 520 ms title handoff clear before the codec answers itself;
+           a fast human may still click the visible receiver first. */
+        answerDelay: answered ? 760 : undefined,
         choices: [{ label: 'ACKNOWLEDGE', value: 'ACK' }, { label: 'ASK ABOUT PIGEON', value: 'PIGEON' }],
         onChoice(value) {
           if (value === 'PIGEON') {
@@ -152,7 +160,7 @@ LP.mission = (() => {
           }
         },
       });
-    }, intercepted ? 520 : 900);
+    }, answered ? 120 : intercepted ? 520 : 900);
   }
 
   function firstAcquisition(id) {
@@ -419,12 +427,18 @@ LP.mission = (() => {
     const e = event.detail.entry;
     addEvidence(`LOG ${e.id}`, `${e.f ? e.f.toFixed(1) + ' KHZ' : 'NO FREQUENCY'} // RST ${e.rst || '--'}`);
   });
+  function noteEvidence(label, detail, score) {
+    if (!state.active) return null;
+    return addEvidence(label, detail, score);
+  }
   function commandUpdate({ objective, no, suspicion, score, evidence } = {}) {
     if (!state.active || state.mode !== 'codec') return;
     if (objective) setObjective(objective, no);
     if (Number.isFinite(suspicion)) setSuspicion(suspicion);
-    if (Number.isFinite(score)) state.score += score;
-    if (evidence?.label) addEvidence(evidence.label, evidence.detail);
+    /* Evidence and its award are one transaction. Adding `score` first and
+       then calling addEvidence() used to award every codec discovery twice. */
+    if (evidence?.label) addEvidence(evidence.label, evidence.detail, score);
+    else if (Number.isFinite(score)) state.score += score;
   }
   function commandFinish(code, ending) {
     if (state.mode !== 'codec') return;
@@ -445,7 +459,7 @@ LP.mission = (() => {
 
   LP.ticker.add(tick);
   return {
-    start, contact, openComms, onBox, noteTune, dialPanic, finish, commandUpdate, commandFinish,
+    start, contact, openComms, onBox, noteTune, dialPanic, finish, noteEvidence, commandUpdate, commandFinish,
     get active() { return state.active && !state.complete; },
     get phase() { return state.phase; },
     get tags() { return state.evidence.length; },

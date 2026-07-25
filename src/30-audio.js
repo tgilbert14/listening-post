@@ -9,10 +9,14 @@
    are silent. */
 LP.audio = (() => {
   let ctx = null, master = null, missionFilter = null, agc = null, noiseGain = null, crashGain = null, duet = null;
+  let sharedNoise = null;
   let enabled = LP.store.get('sound', true);
   const chip = document.getElementById('sound-toggle');
   const voices = new Map();   /* station id -> voice */
   let smeter = 0;             /* 0..1, for the needle */
+  let ringTimer = 0, ringToken = 0, ringState = null;
+  const ringVoices = new Set();
+  let missionBedWanted = false, missionTension = 0, missionBed = null, missionBedStopTimer = 0;
 
   function build() {
     if (ctx) return;
@@ -33,11 +37,11 @@ LP.audio = (() => {
 
     /* the noise floor: band hiss, shaped */
     const len = ctx.sampleRate * 2;
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const d = buf.getChannelData(0);
+    sharedNoise = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = sharedNoise.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     const noise = ctx.createBufferSource();
-    noise.buffer = buf; noise.loop = true;
+    noise.buffer = sharedNoise; noise.loop = true;
     const bp = ctx.createBiquadFilter();
     bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 0.5;
     noiseGain = ctx.createGain();
@@ -47,7 +51,7 @@ LP.audio = (() => {
 
     /* lightning crashes ride a separate wideband path */
     const nz2 = ctx.createBufferSource();
-    nz2.buffer = buf; nz2.loop = true; nz2.playbackRate.value = 0.7;
+    nz2.buffer = sharedNoise; nz2.loop = true; nz2.playbackRate.value = 0.7;
     const hp = ctx.createBiquadFilter();
     hp.type = 'highpass'; hp.frequency.value = 300;
     crashGain = ctx.createGain(); crashGain.gain.value = 0;
@@ -56,9 +60,27 @@ LP.audio = (() => {
 
     document.addEventListener('visibilitychange', () => {
       if (!ctx) return;
-      if (document.hidden) ctx.suspend();
-      else if (enabled) ctx.resume().then(reflect).catch(reflect);
+      if (document.hidden) {
+        /* A hidden tab must not leave JS ring timers or an audible bed queued
+           for a surprise return. The bed's intent survives; a ringing call
+           does not, because its owner can explicitly restart it if needed. */
+        stopRing();
+        quietMissionBed(true);
+        ctx.suspend().then(reflect).catch(reflect);
+      } else if (enabled) {
+        ctx.resume().then(() => {
+          reflect();
+          if (missionBedWanted && LP.engaged) {
+            ensureMissionBed();
+            applyMissionBed();
+          }
+        }).catch(reflect);
+      }
     });
+    addEventListener('pagehide', () => {
+      stopRing();
+      destroyMissionBed(missionBed);
+    }, { once: true });
     ctx.onstatechange = reflect;
   }
 
@@ -70,8 +92,16 @@ LP.audio = (() => {
     if (!enabled) return;
     build();
     if (!ctx) return;
-    if (ctx.state !== 'running') ctx.resume().then(reflect).catch(reflect);
-    else reflect();
+    if (missionBedWanted && LP.engaged) ensureMissionBed();
+    if (ctx.state !== 'running') {
+      ctx.resume().then(() => {
+        reflect();
+        if (missionBedWanted && LP.engaged) applyMissionBed();
+      }).catch(reflect);
+    } else {
+      reflect();
+      if (missionBedWanted && LP.engaged) applyMissionBed();
+    }
   }
   /* the chip does what it SAID when the visitor pressed it: the state is
      read at the very START of the gesture, before the gesture itself can arm
@@ -92,8 +122,25 @@ LP.audio = (() => {
     shownAtPress = null;
     enabled = !shown;
     LP.store.set('sound', enabled);
-    if (enabled) { build(); if (ctx) ctx.resume().then(reflect).catch(reflect); LP.say('Sound on.'); }
-    else { if (ctx) ctx.suspend(); reflect(); LP.say('Sound off.'); }
+    if (enabled) {
+      build();
+      if (ctx) {
+        ctx.resume().then(() => {
+          reflect();
+          if (missionBedWanted && LP.engaged) {
+            ensureMissionBed();
+            applyMissionBed();
+          }
+        }).catch(reflect);
+      }
+      LP.say('Sound on.');
+    } else {
+      stopRing();
+      quietMissionBed(true);
+      if (ctx) ctx.suspend().then(reflect).catch(reflect);
+      else reflect();
+      LP.say('Sound off.');
+    }
   }
   if (chip) chip.addEventListener('click', toggle);
 
@@ -760,51 +807,339 @@ LP.audio = (() => {
     missionFilter.frequency.cancelScheduledValues(ctx.currentTime);
     missionFilter.frequency.setTargetAtTime(on ? 430 : 18000, ctx.currentTime, on ? 0.08 : 0.22);
   }
+
+  /* ---------- tactical UI score ----------
+     These motifs are original oscillator arrangements. They share the main
+     bus, compressor, remembered volume, mute state, and gesture gate with the
+     receiver instead of opening a second AudioContext for "game" sounds. */
+  const CUE_PATTERNS = {
+    objective: [[660, 0, .06], [880, .08, .08]],
+    choice: [[330, 0, .05], [494, .06, .07]],
+    codec: [[880, 0, .06], [440, .07, .09]],
+    incoming: [
+      [784, 0, .055], [1047, .065, .055], [784, .14, .055], [1175, .205, .085],
+      [784, .46, .055], [1047, .525, .055], [784, .60, .055], [1175, .665, .085],
+      [659, .93, .065], [988, 1.01, .065], [1319, 1.09, .12],
+    ],
+    open: [[1319, 0, .055], [988, .06, .055], [659, .125, .11]],
+    close: [[659, 0, .05], [494, .055, .07], [247, .13, .1]],
+    text: [[392, 0, .032], [523, .038, .035]],
+    anomaly: [[190, 0, .16], [760, .04, .05], [118, .19, .18]],
+    caution: [[523, 0, .07], [523, .14, .07], [392, .28, .13]],
+    alert: [[880, 0, .12], [620, .14, .12], [880, .28, .16]],
+    complete: [[330, 0, .09], [440, .1, .09], [660, .2, .11], [880, .32, .22]],
+    boot: [[110, 0, .18], [220, .055, .16], [440, .13, .13], [880, .22, .1], [1320, .31, .13]],
+    save: [[659, 0, .055], [988, .065, .055], [1319, .14, .08], [1760, .23, .14]],
+    box: [[132, 0, .16], [88, .045, .24], [330, .15, .055]],
+  };
+  const CUE_STYLE = {
+    text: { wave: 'triangle', amp: .018 },
+    anomaly: { wave: 'sawtooth', amp: .045 },
+    incoming: { wave: 'square', amp: .055 },
+    alert: { wave: 'square', amp: .07 },
+    caution: { wave: 'square', amp: .052 },
+    boot: { wave: 'triangle', amp: .04 },
+    save: { wave: 'triangle', amp: .042 },
+    box: { wave: 'triangle', amp: .06 },
+  };
+
+  function noiseBurst(bus, when, dur, amp, frequency, type = 'bandpass') {
+    if (!ctx || !sharedNoise) return;
+    const src = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    src.buffer = sharedNoise;
+    filter.type = type; filter.frequency.value = frequency; filter.Q.value = type === 'bandpass' ? 1.2 : 0.7;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(amp, when + Math.min(.012, dur * .2));
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    src.connect(filter).connect(g).connect(bus);
+    const maxOffset = Math.max(0, sharedNoise.duration - dur - .01);
+    src.start(when, maxOffset * Math.random());
+    src.stop(when + dur + .02);
+    src.onended = () => { try { src.disconnect(); filter.disconnect(); g.disconnect(); } catch { } };
+  }
+
+  function playCue(kind) {
+    if (!audible() || document.hidden) return false;
+    const seq = CUE_PATTERNS[kind] || CUE_PATTERNS.objective;
+    const style = CUE_STYLE[kind] || { wave: 'square', amp: .045 };
+    const now = ctx.currentTime + 0.01;
+    for (const [freq, offset, dur] of seq) note(master, freq, now + offset, dur, style.wave, style.amp);
+    if (kind === 'boot') noiseBurst(master, now, .11, .022, 2400, 'highpass');
+    if (kind === 'save') noiseBurst(master, now + .215, .045, .025, 2100, 'bandpass');
+    if (kind === 'box') noiseBurst(master, now, .2, .055, 480, 'lowpass');
+    return true;
+  }
+
   function cue(kind) {
     /* A carrier can be acquired before the visitor touches the set. Visual
        codec feedback may still appear, but audio must never create/resume a
        context until a real activation-bearing gesture has engaged the rig. */
-    if (!LP.engaged) return;
+    if (!LP.engaged || !enabled || document.hidden) return false;
     arm();
-    if (!audible()) return;
-    const now = ctx.currentTime + 0.01;
-    /* Original tactical-codec vocabulary, synthesized in-browser. The
-       incoming pattern deliberately has the insistent two-register chatter
-       of an early-console comms unit without shipping or sampling game audio. */
-    const patterns = {
-      objective: [[660, 0, .06], [880, .08, .08]],
-      choice: [[330, 0, .05], [494, .06, .07]],
-      codec: [[880, 0, .06], [440, .07, .09]],
-      incoming: [
-        [784, 0, .055], [1047, .065, .055], [784, .14, .055], [1175, .205, .085],
-        [784, .46, .055], [1047, .525, .055], [784, .60, .055], [1175, .665, .085],
-        [659, .93, .065], [988, 1.01, .065], [1319, 1.09, .12],
-      ],
-      open: [[1319, 0, .055], [988, .06, .055], [659, .125, .11]],
-      close: [[659, 0, .05], [494, .055, .07], [247, .13, .1]],
-      text: [[392, 0, .032], [523, .038, .035]],
-      anomaly: [[190, 0, .16], [760, .04, .05], [118, .19, .18]],
-      alert: [[880, 0, .12], [620, .14, .12], [880, .28, .16]],
-      complete: [[330, 0, .09], [440, .1, .09], [660, .2, .11], [880, .32, .22]],
-    };
-    const seq = patterns[kind] || patterns.objective;
-    const wave = kind === 'anomaly' ? 'sawtooth' : kind === 'text' ? 'triangle' : 'square';
-    const amp = kind === 'alert' ? .07 : kind === 'incoming' ? .055 : kind === 'text' ? .018 : .045;
-    for (const [freq, offset, dur] of seq) note(master, freq, now + offset, dur, wave, amp);
+    if (audible()) return playCue(kind);
+    /* The first activation can resolve resume() a microtask after the event
+       handler asks for its boot cue. Queue that single cue rather than losing
+       it, while still refusing to manufacture sound before a real gesture. */
+    if (ctx) {
+      ctx.resume().then(() => {
+        reflect();
+        if (enabled && LP.engaged && !document.hidden) playCue(kind);
+      }).catch(reflect);
+    }
+    return false;
   }
 
-  function note(bus, freq, when, dur, type, amp) {
+  function note(bus, freq, when, dur, type, amp, registry) {
     const o = ctx.createOscillator();
     o.type = type; o.frequency.value = freq;
     const g = ctx.createGain();
+    const attack = Math.min(.025, dur * .42);
     g.gain.setValueAtTime(0.0001, when);
-    g.gain.exponentialRampToValueAtTime(amp, when + 0.03);
+    g.gain.exponentialRampToValueAtTime(amp, when + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
     o.connect(g).connect(bus);
     o.start(when); o.stop(when + dur + 0.1);
-    o.onended = () => { try { o.disconnect(); g.disconnect(); } catch { } };
+    const voice = { o, g };
+    if (registry) registry.add(voice);
+    o.onended = () => {
+      if (registry) registry.delete(voice);
+      try { o.disconnect(); g.disconnect(); } catch { }
+    };
+    return voice;
+  }
+
+  /* A call owns one token. Starting a new call retires the prior token; the
+     returned closure only stops the ring it created, so a stale timeout can
+     never silence a newer caller. */
+  const RING_VARIANTS = {
+    VESPER: { ratio: 1, wave: 'square', amp: .046, interval: 2350 },
+    RAVEN: { ratio: .944, wave: 'triangle', amp: .05, interval: 2250 },
+    ZERO: { ratio: .75, wave: 'sawtooth', amp: .037, interval: 2700 },
+    PIGEON: { ratio: 1.19, wave: 'triangle', amp: .043, interval: 2180 },
+    DEFAULT: { ratio: .89, wave: 'square', amp: .044, interval: 2450 },
+  };
+
+  function clearRingVoices() {
+    if (!ctx) { ringVoices.clear(); return; }
+    const now = ctx.currentTime;
+    for (const voice of ringVoices) {
+      try {
+        voice.g.gain.cancelScheduledValues(now);
+        voice.g.gain.setValueAtTime(Math.max(0.0001, voice.g.gain.value), now);
+        voice.g.gain.exponentialRampToValueAtTime(0.0001, now + .025);
+        voice.o.stop(now + .035);
+      } catch { /* the scheduled note may already have retired */ }
+    }
+    ringVoices.clear();
+  }
+
+  function stopRing() {
+    const hadRing = !!ringState || !!ringTimer || ringVoices.size > 0;
+    ringToken++;
+    ringState = null;
+    if (ringTimer) clearTimeout(ringTimer);
+    ringTimer = 0;
+    clearRingVoices();
+    return hadRing;
+  }
+
+  function scheduleRingBurst(token) {
+    if (!ringState || ringState.token !== token || !audible() || document.hidden) return;
+    const variant = ringState.variant;
+    const now = ctx.currentTime + .015;
+    for (const [freq, offset, dur] of CUE_PATTERNS.incoming) {
+      note(master, freq * variant.ratio, now + offset, dur, variant.wave, variant.amp, ringVoices);
+    }
+    ringTimer = setTimeout(() => {
+      ringTimer = 0;
+      scheduleRingBurst(token);
+    }, ringState.interval);
+  }
+
+  function startRing(contact = 'DEFAULT', options = {}) {
+    stopRing();
+    if (!LP.engaged || !enabled || document.hidden) return () => {};
+    let who = contact;
+    let config = options;
+    if (contact && typeof contact === 'object') {
+      config = contact;
+      who = config.contact || config.who || 'DEFAULT';
+    }
+    config = config || {};
+    const key = String(who || 'DEFAULT').toUpperCase();
+    const variant = { ...(RING_VARIANTS[key] || RING_VARIANTS.DEFAULT) };
+    if (config.priority === false) {
+      variant.amp *= .72;
+      variant.interval = Math.max(2900, variant.interval + 550);
+    }
+    const token = ++ringToken;
+    ringState = {
+      token,
+      contact: key,
+      variant,
+      interval: Number.isFinite(config.interval)
+        ? LP.clamp(config.interval, 1500, 8000)
+        : variant.interval,
+    };
+    arm();
+    const begin = () => {
+      if (ringState?.token === token && audible() && !document.hidden) scheduleRingBurst(token);
+    };
+    if (audible()) begin();
+    else if (ctx) ctx.resume().then(begin).catch(reflect);
+    return () => {
+      if (ringState?.token === token) stopRing();
+    };
+  }
+
+  /* ---------- adaptive mission bed ----------
+     A tiny sub/fifth drone and filtered pulse provide continuity beneath the
+     calls. No timers are needed: all adaptation is AudioParam automation, so
+     a suspended/hidden context consumes no scheduling loop. */
+  function ensureMissionBed() {
+    if (!ctx || missionBed) {
+      if (missionBedStopTimer) { clearTimeout(missionBedStopTimer); missionBedStopTimer = 0; }
+      return missionBed;
+    }
+    const bus = ctx.createGain(); bus.gain.value = 0.0001;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass'; filter.frequency.value = 320; filter.Q.value = 0.8;
+    bus.connect(filter).connect(master);
+
+    const low = ctx.createOscillator(); low.type = 'sine'; low.frequency.value = 55;
+    const lowGain = ctx.createGain(); lowGain.gain.value = 0.72;
+    low.connect(lowGain).connect(bus);
+
+    const fifth = ctx.createOscillator(); fifth.type = 'triangle'; fifth.frequency.value = 82.41;
+    const fifthGain = ctx.createGain(); fifthGain.gain.value = 0.16;
+    fifth.connect(fifthGain).connect(bus);
+
+    const pulse = ctx.createOscillator(); pulse.type = 'sawtooth'; pulse.frequency.value = 110;
+    const pulseFilter = ctx.createBiquadFilter();
+    pulseFilter.type = 'bandpass'; pulseFilter.frequency.value = 230; pulseFilter.Q.value = 2.4;
+    const pulseGain = ctx.createGain(); pulseGain.gain.value = 0.0001;
+    pulse.connect(pulseFilter).connect(pulseGain).connect(bus);
+
+    const pulseLfo = ctx.createOscillator(); pulseLfo.type = 'sine'; pulseLfo.frequency.value = 1.05;
+    const pulseDepth = ctx.createGain(); pulseDepth.gain.value = 0;
+    pulseLfo.connect(pulseDepth).connect(pulseGain.gain);
+
+    const drift = ctx.createOscillator(); drift.type = 'sine'; drift.frequency.value = 0.07;
+    const driftDepth = ctx.createGain(); driftDepth.gain.value = 18;
+    drift.connect(driftDepth).connect(filter.frequency);
+
+    for (const node of [low, fifth, pulse, pulseLfo, drift]) node.start();
+    missionBed = {
+      bus, filter, low, lowGain, fifth, fifthGain, pulse, pulseFilter, pulseGain,
+      pulseLfo, pulseDepth, drift, driftDepth,
+      nodes: [low, fifth, pulse, pulseLfo, drift],
+      aux: [lowGain, fifthGain, pulseFilter, pulseGain, pulseDepth, driftDepth, filter, bus],
+    };
+    return missionBed;
+  }
+
+  function applyMissionBed(immediate = false) {
+    if (!missionBed || !ctx) return;
+    if (missionBedStopTimer) { clearTimeout(missionBedStopTimer); missionBedStopTimer = 0; }
+    const now = ctx.currentTime;
+    const t = LP.clamp(missionTension, 0, 1);
+    const reduced = !!LP.rm?.matches;
+    const active = missionBedWanted && enabled && !document.hidden;
+    const glide = immediate ? .01 : reduced ? .55 : .24;
+    missionBed.bus.gain.cancelScheduledValues(now);
+    missionBed.bus.gain.setTargetAtTime(active ? .008 + t * .017 : .0001, now, glide);
+    missionBed.filter.frequency.setTargetAtTime(300 + t * (reduced ? 430 : 920), now, glide);
+    missionBed.filter.Q.setTargetAtTime(.8 + t * 2.4, now, glide);
+    missionBed.fifth.detune.setTargetAtTime(4 + t * 21, now, glide);
+    missionBed.pulse.frequency.setTargetAtTime(96 + t * 42, now, glide);
+    missionBed.pulseFilter.frequency.setTargetAtTime(210 + t * 390, now, glide);
+    const pulse = active ? (reduced ? .0002 + t * .0008 : .0004 + t * .0044) : .0001;
+    missionBed.pulseGain.gain.setTargetAtTime(pulse, now, glide);
+    missionBed.pulseLfo.frequency.setTargetAtTime(reduced ? .55 : 1.05 + t * 1.45, now, glide);
+    missionBed.pulseDepth.gain.setTargetAtTime(reduced ? 0 : pulse * .92, now, glide);
+    missionBed.drift.frequency.setTargetAtTime(reduced ? .035 : .07 + t * .08, now, glide);
+    missionBed.driftDepth.gain.setTargetAtTime(reduced ? 6 : 18 + t * 76, now, glide);
+  }
+
+  function quietMissionBed(immediate = false) {
+    if (!missionBed || !ctx) return;
+    const now = ctx.currentTime;
+    missionBed.bus.gain.cancelScheduledValues(now);
+    if (immediate) missionBed.bus.gain.setValueAtTime(0.0001, now);
+    else missionBed.bus.gain.setTargetAtTime(0.0001, now, .35);
+    missionBed.pulseDepth.gain.cancelScheduledValues(now);
+    missionBed.pulseDepth.gain.setTargetAtTime(0, now, immediate ? .01 : .2);
+  }
+
+  function destroyMissionBed(target) {
+    if (!target) return;
+    if (missionBedStopTimer) { clearTimeout(missionBedStopTimer); missionBedStopTimer = 0; }
+    for (const node of target.nodes || []) { try { node.stop(); } catch { } }
+    for (const node of target.nodes || []) { try { node.disconnect(); } catch { } }
+    for (const node of target.aux || []) { try { node.disconnect(); } catch { } }
+    if (missionBed === target) missionBed = null;
+  }
+
+  function normaliseTension(value) {
+    let next = Number(value);
+    if (!Number.isFinite(next)) next = 0;
+    if (next > 1) next /= 100;
+    return LP.clamp(next, 0, 1);
+  }
+
+  function setTension(value = 0) {
+    missionTension = normaliseTension(value);
+    if (missionBedWanted && LP.engaged && enabled && !document.hidden) {
+      arm();
+      ensureMissionBed();
+      applyMissionBed();
+    }
+    return missionTension;
+  }
+
+  function setMissionBed(on = true) {
+    let next = on;
+    if (on && typeof on === 'object') {
+      next = on.active !== false;
+      if (on.tension !== undefined) missionTension = normaliseTension(on.tension);
+    }
+    missionBedWanted = !!next;
+    if (!missionBedWanted) {
+      const retiring = missionBed;
+      quietMissionBed();
+      if (retiring) {
+        if (missionBedStopTimer) clearTimeout(missionBedStopTimer);
+        missionBedStopTimer = setTimeout(() => destroyMissionBed(retiring), 900);
+      }
+      return false;
+    }
+    if (!LP.engaged || !enabled || document.hidden) return true;
+    arm();
+    ensureMissionBed();
+    applyMissionBed();
+    return true;
+  }
+
+  function startMissionBed(tension = missionTension) {
+    missionTension = normaliseTension(tension);
+    return setMissionBed(true);
+  }
+
+  function stopMissionBed() {
+    return setMissionBed(false);
   }
 
   LP.relayClunk = relayClunk;
-  return { arm, toggle, update, reflect, relayClunk, setMissionMuffle, cue, get smeter() { return smeter; }, get enabled() { return enabled; } };
+  return {
+    arm, toggle, update, reflect, relayClunk, setMissionMuffle, cue,
+    startRing, stopRing,
+    setMissionBed, startMissionBed, stopMissionBed, setTension,
+    get smeter() { return smeter; },
+    get enabled() { return enabled; },
+    get ringActive() { return !!ringState; },
+    get missionBedActive() { return missionBedWanted; },
+    get tension() { return missionTension; },
+  };
 })();
