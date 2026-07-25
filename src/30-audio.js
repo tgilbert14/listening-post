@@ -768,16 +768,29 @@ LP.audio = (() => {
     arm();
     if (!audible()) return;
     const now = ctx.currentTime + 0.01;
+    /* Original tactical-codec vocabulary, synthesized in-browser. The
+       incoming pattern deliberately has the insistent two-register chatter
+       of an early-console comms unit without shipping or sampling game audio. */
     const patterns = {
       objective: [[660, 0, .06], [880, .08, .08]],
       choice: [[330, 0, .05], [494, .06, .07]],
       codec: [[880, 0, .06], [440, .07, .09]],
+      incoming: [
+        [784, 0, .055], [1047, .065, .055], [784, .14, .055], [1175, .205, .085],
+        [784, .46, .055], [1047, .525, .055], [784, .60, .055], [1175, .665, .085],
+        [659, .93, .065], [988, 1.01, .065], [1319, 1.09, .12],
+      ],
+      open: [[1319, 0, .055], [988, .06, .055], [659, .125, .11]],
+      close: [[659, 0, .05], [494, .055, .07], [247, .13, .1]],
+      text: [[392, 0, .032], [523, .038, .035]],
       anomaly: [[190, 0, .16], [760, .04, .05], [118, .19, .18]],
       alert: [[880, 0, .12], [620, .14, .12], [880, .28, .16]],
       complete: [[330, 0, .09], [440, .1, .09], [660, .2, .11], [880, .32, .22]],
     };
     const seq = patterns[kind] || patterns.objective;
-    for (const [freq, offset, dur] of seq) note(master, freq, now + offset, dur, kind === 'anomaly' ? 'sawtooth' : 'square', kind === 'alert' ? .07 : .045);
+    const wave = kind === 'anomaly' ? 'sawtooth' : kind === 'text' ? 'triangle' : 'square';
+    const amp = kind === 'alert' ? .07 : kind === 'incoming' ? .055 : kind === 'text' ? .018 : .045;
+    for (const [freq, offset, dur] of seq) note(master, freq, now + offset, dur, wave, amp);
   }
 
   function note(bus, freq, when, dur, type, amp) {

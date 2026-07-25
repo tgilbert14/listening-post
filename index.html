@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Listening Post · a Desert Data Labs experience</title>
-<meta name="description" content="NIGHT GLASS: a tactical frequency operation in the static. Tune the receiver, answer the codec, evade the trace, and do not trust the pigeon.">
+<meta name="description" content="NIGHT GLASS: a playable tactical codec operation. Answer encrypted calls, choose an infiltration route, evade the trace, and do not trust the pigeon.">
 <meta property="og:title" content="NIGHT GLASS · The Listening Post">
-<meta property="og:description" content="The band is open. Tune the receiver, answer the codec, evade the trace, and do not trust the pigeon.">
+<meta property="og:description" content="The call is for you. Answer encrypted contacts, choose your route, question command, and do not trust the pigeon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tgilbert14.github.io/listening-post/">
 <meta property="og:image" content="https://tgilbert14.github.io/listening-post/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NIGHT GLASS tactical frequency action cover with a pixelated radio operator and an incoming codec call on 140.85.">
+<meta property="og:image:alt" content="NIGHT GLASS tactical codec command deck with low-poly operatives, a field radar, and live mission data.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tgilbert14.github.io/listening-post/og-card.jpg">
-<meta name="twitter:image:alt" content="NIGHT GLASS tactical frequency action cover with a pixelated radio operator and an incoming codec call on 140.85.">
+<meta name="twitter:image:alt" content="NIGHT GLASS tactical codec command deck with low-poly operatives, a field radar, and live mission data.">
 <meta name="theme-color" content="#050807">
 <link rel="canonical" href="https://tgilbert14.github.io/listening-post/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -764,10 +764,678 @@ body.arriving .masthead, body.arriving .panel { opacity: 0; }
   .debrief-frame { padding:24px 14px 20px; }.debrief-frame h2 { font-size:16px; margin-bottom:17px; }.debrief-frame dl { grid-template-columns:repeat(2,1fr); }.debrief-frame dl div:nth-child(2) { border-right:0; }.debrief-frame dl div:nth-child(-n+2) { border-bottom:1px solid #294c45; }.debrief-actions { flex-direction:column; }.debrief-actions button { width:100%; }
 }
 
+
+/* NIGHT GLASS // command deck
+   The receiver is now optional. The primary play surface is a relationship
+   machine: calls, orders, lies, field actions, and consequences. */
+
+.command-deck {
+  --ops-line: #28564e;
+  --ops-line-hot: #5f9d8f;
+  --ops-ink: #a8c8c0;
+  --ops-dim: #4b766c;
+  --ops-red: #b85e56;
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  overflow: auto;
+  color: var(--ops-ink);
+  background:
+    radial-gradient(circle at 52% 45%, rgba(31, 92, 78, .12), transparent 38%),
+    linear-gradient(90deg, rgba(0, 7, 6, .97), rgba(1, 10, 8, .94) 49%, rgba(0, 5, 4, .98)),
+    #010504;
+  padding: 18px clamp(16px, 3vw, 48px) 14px;
+  isolation: isolate;
+}
+.command-deck[hidden] { display: none; }
+.command-deck::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(31, 79, 68, .11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 79, 68, .09) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 44%, #000, transparent 88%);
+}
+.command-deck::after,
+.ops-static {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .34) 2px 3px),
+    radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, .7) 100%);
+}
+.ops-static {
+  z-index: -1;
+  opacity: .18;
+  background-image:
+    repeating-linear-gradient(87deg, transparent 0 17px, rgba(98, 158, 144, .08) 18px, transparent 19px),
+    radial-gradient(circle at 18% 28%, rgba(77, 144, 129, .13), transparent 22%);
+}
+
+.ops-topbar {
+  min-height: 60px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 0 0 13px;
+  border-bottom: 1px solid var(--ops-line-hot);
+  text-transform: uppercase;
+}
+.ops-topbar > div { display: flex; align-items: baseline; gap: 18px; }
+.ops-topbar h1 {
+  color: #c7d8d4;
+  font: 700 clamp(25px, 3.6vw, 46px)/.85 Arial Narrow, Impact, sans-serif;
+  letter-spacing: -.04em;
+  transform: scaleX(.84);
+  transform-origin: left;
+}
+.ops-mark,
+.ops-topbar p {
+  color: var(--ops-dim);
+  font: 8px var(--mono);
+  letter-spacing: .24em;
+}
+.ops-topbar p { padding-top: 8px; text-align: right; }
+.ops-topbar p b { color: #75a99d; font-weight: 400; }
+.ops-topbar p b.hot {
+  color: #ff6459;
+  text-shadow: 0 0 12px #f22;
+  animation: opsBlink .32s steps(2) infinite;
+}
+
+.ops-grid {
+  min-height: calc(100vh - 132px);
+  display: grid;
+  grid-template-columns: minmax(220px, .8fr) minmax(480px, 1.75fr) minmax(230px, .85fr);
+  gap: clamp(10px, 1.2vw, 18px);
+  padding: 14px 0 10px;
+}
+.ops-field,
+.ops-codec,
+.ops-mission {
+  min-width: 0;
+  border: 1px solid var(--ops-line);
+  background: rgba(1, 8, 7, .78);
+  box-shadow: inset 0 0 50px rgba(46, 113, 97, .035);
+}
+.ops-field,
+.ops-mission { padding: 14px; }
+.ops-codec { padding: 13px; display: flex; flex-direction: column; }
+
+.ops-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #1a3731;
+  padding-bottom: 10px;
+  text-transform: uppercase;
+}
+.ops-section-head > span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: #07110f;
+  background: #709b91;
+  font: 700 10px var(--mono);
+}
+.ops-section-head small,
+.ops-section-head h2 {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 400;
+}
+.ops-section-head small { color: #3d665d; font-size: 6px; letter-spacing: .23em; }
+.ops-section-head h2 { margin-top: 3px; color: #91b4ac; font-size: 11px; letter-spacing: .19em; }
+
+.ops-map {
+  position: relative;
+  aspect-ratio: 1.42;
+  overflow: hidden;
+  margin: 13px 0 11px;
+  border: 1px solid #315f55;
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgba(56, 111, 98, .25) 50%, transparent 50.5%),
+    linear-gradient(0deg, transparent 49.5%, rgba(56, 111, 98, .25) 50%, transparent 50.5%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 28px, rgba(46, 91, 81, .28) 29px 30px),
+    radial-gradient(circle, rgba(38, 92, 79, .08), transparent 70%);
+}
+.ops-map::before {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border: 1px dashed rgba(76, 130, 118, .25);
+  clip-path: polygon(4% 23%, 28% 5%, 65% 11%, 94% 38%, 80% 83%, 47% 96%, 9% 71%);
+  background: linear-gradient(130deg, transparent 45%, rgba(87, 142, 128, .08) 46% 48%, transparent 49%);
+}
+.ops-map-sweep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48%;
+  height: 48%;
+  transform-origin: 0 0;
+  background: linear-gradient(25deg, rgba(85, 157, 139, .25), transparent 68%);
+  animation: opsRadar 3.8s linear infinite;
+}
+.ops-map-blip {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #91c5b9;
+  box-shadow: 0 0 9px #68b6a4;
+  animation: opsBlink 1.2s steps(2) infinite;
+}
+.ops-map-blip.b1 { left: 31%; top: 33%; }
+.ops-map-blip.b2 { left: 72%; top: 61%; animation-delay: .4s; }
+.ops-map-blip.b3 { left: 54%; top: 78%; background: #b86458; box-shadow: 0 0 9px #c34c40; animation-delay: .8s; }
+.ops-map > span {
+  position: absolute;
+  left: 9px;
+  bottom: 7px;
+  color: #3f6d63;
+  font: 6px/1.7 var(--mono);
+  letter-spacing: .18em;
+}
+.ops-prompt {
+  color: #738f88;
+  font: 8px var(--mono);
+  letter-spacing: .15em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.ops-actions {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+}
+.ops-actions button,
+.ops-kit button {
+  position: relative;
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 7px;
+  color: #739b92;
+  background: rgba(1, 11, 9, .72);
+  border: 1px solid #24483f;
+  padding: 8px 9px;
+  text-align: left;
+  font: 8px var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ops-actions button span,
+.ops-kit button b {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  color: #668f85;
+  border-right: 1px solid #24483f;
+  font-size: 10px;
+}
+.ops-actions button small,
+.ops-kit button small {
+  color: #345e55;
+  font: 6px var(--mono);
+  letter-spacing: .15em;
+}
+.ops-actions button:not(:disabled):hover,
+.ops-actions button:not(:disabled):focus-visible,
+.ops-kit button:hover,
+.ops-kit button:focus-visible {
+  color: #d0dfdc;
+  border-color: #76a99d;
+  outline: none;
+  background: rgba(39, 82, 71, .28);
+  box-shadow: inset 3px 0 #75a99d;
+}
+.ops-actions button:disabled { opacity: .42; cursor: wait; }
+.ops-actions button.chosen { color: #d2dfdc; border-color: #9b6258; box-shadow: inset 3px 0 #9b6258; }
+.ops-feedline {
+  display: grid;
+  gap: 4px;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid #1b3932;
+  text-transform: uppercase;
+}
+.ops-feedline span { color: #9d5a52; font: 7px var(--mono); letter-spacing: .2em; }
+.ops-feedline strong { color: #6f978e; font: 8px var(--mono); letter-spacing: .1em; }
+.ops-feedline small { color: #345e55; font: 6px var(--mono); letter-spacing: .08em; line-height: 1.5; }
+
+.ops-link {
+  min-height: 220px;
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(190px, 1.25fr) minmax(130px, 1fr);
+  border: 1px solid #315f55;
+}
+.ops-portrait {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: #010504;
+  background-image: url('codec-cast.png');
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  filter: saturate(.65) contrast(1.12) brightness(.72);
+}
+.ops-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .45) 2px 3px),
+    radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .65));
+}
+.ops-portrait figcaption {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 8px;
+  color: #426f65;
+  text-align: center;
+  font: 7px var(--mono);
+  letter-spacing: .22em;
+}
+.face-vesper { background-position: 0 0; }
+.face-raven { background-position: 100% 0; }
+.face-zero { background-position: 0 100%; }
+.face-pigeon { background-position: 100% 100%; }
+.ops-player {
+  background-image: url('operator-comms.png');
+  background-size: 200% 100%;
+  background-position: 100% center;
+  border-left: 1px solid #24483f;
+}
+.ops-caller { border-right: 1px solid #24483f; }
+.ops-caller.speaking { filter: saturate(.85) contrast(1.2) brightness(.95); }
+.ops-caller.corrupt { animation: opsPortraitGlitch .33s steps(2) infinite; }
+.ops-frequency {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(48, 94, 84, .07) 4px 5px),
+    #020807;
+}
+.ops-ptt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #24483f;
+  color: #5d8a80;
+  font: 8px var(--mono);
+  letter-spacing: .18em;
+}
+.ops-ptt b { font-size: 13px; font-weight: 400; }
+.ops-ptt span { color: #81524d; font-size: 6px; }
+.ops-bars {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  padding: 14px 15%;
+}
+.ops-bars i {
+  flex: 1;
+  height: 22%;
+  background: #28564e;
+  box-shadow: 0 0 4px rgba(75, 147, 130, .18);
+}
+.ops-bars i:nth-child(2),
+.ops-bars i:nth-child(7) { height: 38%; }
+.ops-bars i:nth-child(3),
+.ops-bars i:nth-child(6) { height: 62%; }
+.ops-bars i:nth-child(4),
+.ops-bars i:nth-child(5) { height: 88%; }
+.ops-codec.call-live .ops-bars i { animation: opsMeter .46s steps(3) infinite alternate; }
+.ops-bars i:nth-child(even) { animation-delay: -.21s !important; }
+.ops-frequency > strong {
+  align-self: center;
+  color: #8fbcb1;
+  text-align: center;
+  font: 24px var(--mono);
+  letter-spacing: .13em;
+  text-shadow: 0 0 14px rgba(101, 184, 164, .35);
+}
+.ops-frequency > small {
+  padding: 8px 10px;
+  color: #365f56;
+  border-top: 1px solid #24483f;
+  font: 6px var(--mono);
+  letter-spacing: .13em;
+  text-align: center;
+}
+
+.ops-dialogue {
+  position: relative;
+  min-height: 205px;
+  flex: 1;
+  display: grid;
+  align-content: center;
+  margin-top: 10px;
+  border: 1px solid #315f55;
+  background: rgba(0, 5, 4, .74);
+  padding: 20px clamp(15px, 3vw, 38px);
+  text-align: center;
+}
+.ops-dialogue-head {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+.ops-dialogue-head p { color: #92afa8; font: 9px var(--mono); letter-spacing: .22em; }
+.ops-dialogue-head span { color: #3a665d; font: 6px var(--mono); letter-spacing: .16em; }
+.ops-message {
+  max-width: 65ch;
+  margin: 0 auto;
+  color: #b7cbc6;
+  font: clamp(12px, 1.35vw, 16px)/1.65 var(--mono);
+  letter-spacing: .015em;
+}
+.ops-responses {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+.ops-responses button,
+.ops-answer,
+.ops-memory button,
+.ops-footer button,
+.ops-return {
+  color: #7fa79e;
+  background: #03100d;
+  border: 1px solid #315f55;
+  font: 7px var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ops-responses button { padding: 9px 12px; }
+.ops-responses button:hover,
+.ops-responses button:focus-visible,
+.ops-footer button:hover,
+.ops-footer button:focus-visible {
+  color: #03100d;
+  background: #98bbb3;
+  outline: none;
+}
+.ops-answer {
+  position: absolute;
+  inset: 18px;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  color: #a8c7c0;
+  background: rgba(0, 8, 7, .96);
+  border-color: #87524d;
+  animation: opsIncoming .72s steps(2) infinite;
+}
+.ops-answer[hidden] { display: none; }
+.ops-answer span { color: #b9685f; font-size: 8px; letter-spacing: .24em; }
+.ops-answer strong { color: #a7d0c7; font-size: 29px; letter-spacing: .14em; }
+.ops-answer small { color: #537f74; }
+.ops-answer kbd { color: #b4cec8; font: inherit; }
+.ops-answer:hover,
+.ops-answer:focus-visible { outline: 2px solid #a25e56; outline-offset: -7px; background: rgba(5, 22, 18, .98); }
+
+.ops-memory {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+.ops-memory button {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 7px;
+  text-align: left;
+}
+.ops-memory button span { color: #4a746a; }
+.ops-memory button b { overflow: hidden; color: #678f85; font-weight: 400; text-overflow: ellipsis; }
+.ops-memory button small { color: #365f56; font-size: 6px; }
+.ops-memory button:hover,
+.ops-memory button:focus-visible,
+.ops-memory button.active {
+  color: #bed3ce;
+  border-color: #699b90;
+  outline: none;
+  background: #0a1a16;
+}
+.ops-link-state {
+  margin-top: auto;
+  padding: 11px 3px 0;
+  color: #355f56;
+  font: 6px var(--mono);
+  letter-spacing: .14em;
+}
+.ops-link-state span { color: #689f92; animation: opsBlink 1.1s steps(2) infinite; }
+
+.ops-objective {
+  margin-top: 14px;
+  padding: 13px 11px;
+  border-left: 3px solid #689d91;
+  background: rgba(40, 82, 72, .12);
+}
+.ops-objective small,
+.ops-objective strong,
+.ops-objective p { display: block; text-transform: uppercase; }
+.ops-objective small { color: #426d63; font: 6px var(--mono); letter-spacing: .2em; }
+.ops-objective strong { margin-top: 6px; color: #b4ccc6; font: 11px/1.45 var(--mono); letter-spacing: .1em; }
+.ops-objective p { margin-top: 7px; color: #4c786e; font: 7px/1.55 var(--mono); letter-spacing: .08em; }
+.ops-trace { margin-top: 16px; }
+.ops-trace > div:first-child,
+.ops-evidence > div {
+  display: flex;
+  justify-content: space-between;
+  color: #537d73;
+  font: 7px var(--mono);
+  letter-spacing: .15em;
+}
+.ops-trace > div b,
+.ops-evidence > div b { color: #8ab1a7; font-weight: 400; }
+.ops-trace-bars {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  height: 9px;
+  margin-top: 7px;
+}
+.ops-trace-bars i { background: #122f29; }
+.ops-trace-bars i.on { background: #6e9b91; box-shadow: 0 0 6px rgba(112, 169, 155, .35); }
+.ops-trace-bars.caution i.on { background: #b28650; }
+.ops-trace-bars.hot i.on { background: #d5584e; box-shadow: 0 0 7px #b22; }
+.ops-evidence {
+  margin-top: 17px;
+  border-top: 1px solid #1e4038;
+  padding-top: 12px;
+}
+.ops-evidence ol {
+  list-style: none;
+  max-height: 145px;
+  overflow: auto;
+  margin-top: 5px;
+}
+.ops-evidence li {
+  padding: 7px 2px;
+  color: #5a857b;
+  border-bottom: 1px dotted #1c3b34;
+  font: 7px/1.45 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ops-evidence li::before { content: '■ '; color: #8c5a53; }
+.ops-kit {
+  display: grid;
+  gap: 6px;
+  margin-top: 17px;
+}
+.ops-kit > span { color: #4b786d; font: 7px var(--mono); letter-spacing: .16em; }
+.ops-kit button { min-height: 43px; }
+.ops-kit button[aria-pressed="true"] { color: #d9c39a; border-color: #a97742; background: rgba(92, 57, 25, .22); }
+
+.ops-footer {
+  min-height: 33px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ops-line);
+}
+.ops-footer p { color: #3b685e; font: 6px var(--mono); letter-spacing: .11em; }
+.ops-footer kbd,
+.ops-return kbd { color: #7ba69c; font: inherit; }
+.ops-footer > div { display: flex; gap: 6px; }
+.ops-footer button { padding: 7px 9px; }
+.ops-return {
+  position: fixed;
+  z-index: 85;
+  right: 18px;
+  bottom: 18px;
+  padding: 11px 13px;
+  box-shadow: 0 14px 40px #000;
+}
+.ops-return[hidden] { display: none; }
+.ops-return:hover,
+.ops-return:focus-visible { color: #06100e; background: #9dbeb6; outline: 2px solid var(--focus); outline-offset: 2px; }
+
+body.command-mode .masthead,
+body.command-mode .mission-hud,
+body.command-mode .compact-hud,
+body.command-mode .rig {
+  visibility: hidden;
+  pointer-events: none;
+}
+body.command-mode.signal-lab .masthead,
+body.command-mode.signal-lab .mission-hud,
+body.command-mode.signal-lab .compact-hud,
+body.command-mode.signal-lab .rig {
+  visibility: visible;
+  pointer-events: auto;
+}
+/* These fixed overlays live inside the legacy receiver <main>. Reassert their
+   visibility when they are intentionally opened above the command deck. */
+body.command-mode .debrief,
+body.command-mode .box-camo,
+body.command-mode .mission-alert,
+body.command-mode .screen-splat,
+body.command-mode .anomaly-flash {
+  visibility: visible;
+}
+body.command-mode .debrief,
+body.command-mode.box-mode .box-camo {
+  pointer-events: auto;
+}
+body.command-mode.mission-complete .rig,
+body.command-mode.box-mode .rig {
+  pointer-events: auto;
+}
+body.command-mode.box-mode .rig { z-index: 70; }
+body.command-mode.mission-complete .rig { z-index: 130; }
+body.command-mode.signal-lab .rig::before {
+  content: 'OPTIONAL SIGINT LAB // THE OLD INTERFACE IS STILL LISTENING';
+  position: fixed;
+  left: 50%;
+  top: 58px;
+  transform: translateX(-50%);
+  color: #5d8d81;
+  font: 7px var(--mono);
+  letter-spacing: .17em;
+}
+body.command-mode .pixel-gull { z-index: 68; }
+body.command-mode.box-mode .command-deck { filter: sepia(.28) brightness(.6); }
+
+@keyframes opsRadar { to { transform: rotate(360deg); } }
+@keyframes opsBlink { 50% { opacity: .28; } }
+@keyframes opsIncoming { 50% { border-color: #b96b61; filter: brightness(1.22); } }
+@keyframes opsMeter { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+@keyframes opsPortraitGlitch {
+  0%, 100% { transform: translate(0); filter: contrast(1.4) brightness(.72) hue-rotate(0); }
+  33% { transform: translate(-5px, 2px); filter: contrast(2) brightness(.5) hue-rotate(80deg); }
+  66% { transform: translate(4px, -1px) scaleX(-1); filter: contrast(1.8) brightness(.9) saturate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ops-map-sweep,
+  .ops-map-blip,
+  .ops-link-state span,
+  .ops-answer,
+  .ops-caller.corrupt,
+  .ops-codec.call-live .ops-bars i { animation: none; }
+}
+
+@media (max-width: 1040px) {
+  .command-deck { padding-inline: 14px; }
+  .ops-grid { grid-template-columns: minmax(190px, .7fr) minmax(440px, 1.55fr); }
+  .ops-mission { grid-column: 1 / -1; display: grid; grid-template-columns: 180px 1fr 1fr; gap: 14px; }
+  .ops-mission .ops-section-head { align-self: start; }
+  .ops-mission .ops-objective { margin-top: 0; }
+  .ops-mission .ops-trace { margin-top: 0; }
+  .ops-mission .ops-evidence { margin-top: 0; padding-top: 0; border-top: 0; }
+  .ops-mission .ops-kit { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); margin-top: 0; }
+  .ops-kit > span { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .command-deck { padding: 10px; }
+  .ops-topbar { min-height: 49px; }
+  .ops-topbar > div { gap: 8px; }
+  .ops-mark { display: none; }
+  .ops-topbar p { max-width: 46%; font-size: 6px; line-height: 1.6; }
+  .ops-grid { display: flex; min-height: auto; flex-direction: column; padding-top: 9px; }
+  .ops-codec { order: 1; }
+  .ops-mission { order: 2; display: block; }
+  .ops-field { order: 3; }
+  .ops-link { min-height: 165px; grid-template-columns: minmax(95px, .8fr) minmax(145px, 1.2fr) minmax(95px, .8fr); }
+  .ops-frequency > strong { font-size: 19px; }
+  .ops-dialogue { min-height: 190px; padding-inline: 14px; }
+  .ops-message { font-size: 12px; }
+  .ops-memory { grid-template-columns: repeat(2, 1fr); }
+  .ops-mission .ops-objective,
+  .ops-mission .ops-trace,
+  .ops-mission .ops-evidence,
+  .ops-mission .ops-kit { margin-top: 13px; }
+  .ops-kit { grid-template-columns: 1fr !important; }
+  .ops-footer { align-items: flex-end; }
+  .ops-footer p { display: none; }
+  .ops-footer > div { width: 100%; }
+  .ops-footer button { flex: 1; }
+}
+
+@media (max-width: 430px) {
+  .ops-player { display: none; }
+  .ops-link { grid-template-columns: 42% 58%; }
+  .ops-memory { grid-template-columns: 1fr; }
+  .ops-memory button { grid-template-columns: 28px 1fr auto; }
+}
+
 </style>
 </head>
 <body>
-<a class="sr-only skip" href="#dial">Skip to the dial</a>
+<a class="sr-only skip" href="#command-deck">Skip to mission control</a>
 
 <section class="title-screen" id="title-screen" aria-labelledby="title-logo">
   <div class="title-grid" aria-hidden="true"></div>
@@ -775,20 +1443,133 @@ body.arriving .masthead, body.arriving .panel { opacity: 0; }
     <p class="title-studio">DESERT DATA LABS // SIMULATION 02</p>
     <p class="title-class">TOP SECRET · SIGNAL INTELLIGENCE</p>
     <h1 id="title-logo">NIGHT<br>GLASS</h1>
-    <p class="title-genre">TACTICAL FREQUENCY ACTION</p>
+    <p class="title-genre">TACTICAL CODEC ACTION</p>
     <div class="title-mission">
       <span>MISSION / 01</span>
-      <strong>THE BAND IS OPEN</strong>
-      <small>Infiltrate the spectrum. Identify the source. Do not trust the pigeon.</small>
+      <strong>THE CALL IS FOR YOU</strong>
+      <small>Answer command. Choose an ingress. Question every instruction. Do not trust the pigeon.</small>
     </div>
     <button class="title-intercept" id="title-intercept" aria-label="Answer an incoming call on frequency 140.85">
       <span>INCOMING CALL</span><strong>140.85</strong><small>PTT // UNKNOWN ORIGIN</small>
     </button>
-    <button id="mission-start">START MISSION <kbd>ENTER</kbd></button>
+    <button id="mission-start">ANSWER THE CALL <kbd>ENTER</kbd></button>
     <p class="title-record" id="title-record" aria-live="polite"></p>
     <p class="title-legal">UNAUTHORIZED LISTENING IS EXTREMELY ENCOURAGED · BUILD 140.85</p>
   </div>
 </section>
+
+<section class="command-deck" id="command-deck" aria-labelledby="ops-title" hidden>
+  <div class="ops-static" aria-hidden="true"></div>
+  <header class="ops-topbar">
+    <div>
+      <span class="ops-mark">DDL // FOX UNIT</span>
+      <h1 id="ops-title">NIGHT GLASS</h1>
+    </div>
+    <p><b id="ops-alert">NORMAL</b> · LIVE OPERATION · <time id="ops-clock">00:00</time></p>
+  </header>
+
+  <div class="ops-grid">
+    <aside class="ops-field" aria-labelledby="ops-field-title">
+      <div class="ops-section-head">
+        <span>01</span>
+        <div><small>TACTICAL DISPLAY</small><h2 id="ops-field-title">FIELD FEED</h2></div>
+      </div>
+      <div class="ops-map" aria-hidden="true">
+        <i class="ops-map-sweep"></i>
+        <i class="ops-map-blip b1"></i>
+        <i class="ops-map-blip b2"></i>
+        <i class="ops-map-blip b3"></i>
+        <span>SECTOR 7G<br>NO VISUAL</span>
+      </div>
+      <p class="ops-prompt" id="ops-action-prompt">AWAITING COMMAND CHANNEL</p>
+      <div class="ops-actions" id="ops-actions" aria-label="Available mission actions">
+        <button type="button" disabled><span>--</span>NO ACTIONS AVAILABLE<small>ANSWER THE CALL</small></button>
+      </div>
+      <div class="ops-feedline">
+        <span>CAM 04</span>
+        <strong id="ops-location">OFFSHORE RELAY // SUBLEVEL 2</strong>
+        <small id="ops-weather">VIS 12M · HUMIDITY 91% · PIGEON 1</small>
+      </div>
+    </aside>
+
+    <section class="ops-codec" aria-labelledby="ops-speaker">
+      <div class="ops-link">
+        <figure class="ops-portrait ops-caller face-vesper" id="ops-caller-portrait" aria-label="VESPER">
+          <figcaption id="ops-caller-label">VESPER</figcaption>
+        </figure>
+        <div class="ops-frequency">
+          <div class="ops-ptt"><b>PTT</b><span id="ops-call-state">STANDBY</span></div>
+          <div class="ops-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <strong id="ops-frequency">140.85</strong>
+          <small>▼ MEMORY &nbsp;&nbsp;&nbsp; ◀ SECURE ▶</small>
+        </div>
+        <figure class="ops-portrait ops-player" aria-label="FIELD UNIT">
+          <figcaption>FIELD // YOU</figcaption>
+        </figure>
+      </div>
+
+      <div class="ops-dialogue">
+        <div class="ops-dialogue-head">
+          <p id="ops-speaker">SYSTEM</p>
+          <span id="ops-status">ENCRYPTED CHANNEL READY</span>
+        </div>
+        <p class="ops-message" id="ops-message" aria-live="polite">A priority call is entering the secure buffer.</p>
+        <div class="ops-responses" id="ops-responses" aria-label="Codec responses"></div>
+        <button class="ops-answer" id="ops-answer" type="button" hidden>
+          <span>INCOMING CALL</span>
+          <strong id="ops-answer-frequency">140.85</strong>
+          <small>ANSWER <kbd>ENTER</kbd></small>
+        </button>
+      </div>
+
+      <nav class="ops-memory" aria-label="Codec memory">
+        <button type="button" data-ops-contact="VESPER" class="active"><span>01</span><b>VESPER</b><small>140.85</small></button>
+        <button type="button" data-ops-contact="RAVEN"><span>02</span><b>RAVEN</b><small>141.12</small></button>
+        <button type="button" data-ops-contact="ZERO"><span>03</span><b>ZERO</b><small>140.96</small></button>
+        <button type="button" data-ops-contact="PIGEON"><span>04</span><b>PIGEON</b><small>141.80</small></button>
+      </nav>
+      <p class="ops-link-state"><span>●</span> BONE-CONDUCTION LINK // THE OTHER PARTY MAY BE FICTIONAL</p>
+    </section>
+
+    <aside class="ops-mission" aria-labelledby="ops-mission-title">
+      <div class="ops-section-head">
+        <span>02</span>
+        <div><small>LIVE DOSSIER</small><h2 id="ops-mission-title">MISSION DATA</h2></div>
+      </div>
+      <div class="ops-objective">
+        <small>CURRENT OBJECTIVE</small>
+        <strong id="ops-objective">ANSWER THE PRIORITY CALL</strong>
+        <p id="ops-objective-detail">Command insists this is routine.</p>
+      </div>
+      <div class="ops-trace">
+        <div><span>TRACE EXPOSURE</span><b id="ops-trace-value">00%</b></div>
+        <div class="ops-trace-bars" id="ops-trace-bars" aria-label="Trace exposure 0 percent">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="ops-evidence">
+        <div><span>EVIDENCE</span><b id="ops-evidence-count">00</b></div>
+        <ol id="ops-evidence"><li>NO MATERIAL RECOVERED</li></ol>
+      </div>
+      <div class="ops-kit">
+        <span>FIELD EQUIPMENT</span>
+        <button id="ops-box" type="button"><b>□</b> CARDBOARD / TYPE A<small>STEALTH?</small></button>
+        <button id="ops-dossier" type="button"><b>▤</b> MISSION FILE<small id="ops-file-state">CLASSIFIED</small></button>
+        <button id="ops-lab" type="button"><b>⌁</b> SIGINT LAB<small>OPTIONAL RADIO</small></button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="ops-footer">
+    <p><kbd>↑↓</kbd> SELECT &nbsp; <kbd>ENTER</kbd> CONFIRM &nbsp; <kbd>C</kbd> CODEC MEMORY &nbsp; <kbd>B</kbd> BOX</p>
+    <div>
+      <button id="ops-sound" type="button">SOUND // ON</button>
+      <button id="ops-help" type="button">MISSION HELP</button>
+    </div>
+  </footer>
+</section>
+
+<button class="ops-return" id="ops-return" type="button" hidden>RETURN TO COMMAND DECK <kbd>C</kbd></button>
 
 <header class="masthead">
   <p class="eyebrow"><span class="live-dot"></span> Desert Data Labs · Tactical Signal Unit</p>
@@ -2944,16 +3725,29 @@ LP.audio = (() => {
     arm();
     if (!audible()) return;
     const now = ctx.currentTime + 0.01;
+    /* Original tactical-codec vocabulary, synthesized in-browser. The
+       incoming pattern deliberately has the insistent two-register chatter
+       of an early-console comms unit without shipping or sampling game audio. */
     const patterns = {
       objective: [[660, 0, .06], [880, .08, .08]],
       choice: [[330, 0, .05], [494, .06, .07]],
       codec: [[880, 0, .06], [440, .07, .09]],
+      incoming: [
+        [784, 0, .055], [1047, .065, .055], [784, .14, .055], [1175, .205, .085],
+        [784, .46, .055], [1047, .525, .055], [784, .60, .055], [1175, .665, .085],
+        [659, .93, .065], [988, 1.01, .065], [1319, 1.09, .12],
+      ],
+      open: [[1319, 0, .055], [988, .06, .055], [659, .125, .11]],
+      close: [[659, 0, .05], [494, .055, .07], [247, .13, .1]],
+      text: [[392, 0, .032], [523, .038, .035]],
       anomaly: [[190, 0, .16], [760, .04, .05], [118, .19, .18]],
       alert: [[880, 0, .12], [620, .14, .12], [880, .28, .16]],
       complete: [[330, 0, .09], [440, .1, .09], [660, .2, .11], [880, .32, .22]],
     };
     const seq = patterns[kind] || patterns.objective;
-    for (const [freq, offset, dur] of seq) note(master, freq, now + offset, dur, kind === 'anomaly' ? 'sawtooth' : 'square', kind === 'alert' ? .07 : .045);
+    const wave = kind === 'anomaly' ? 'sawtooth' : kind === 'text' ? 'triangle' : 'square';
+    const amp = kind === 'alert' ? .07 : kind === 'incoming' ? .055 : kind === 'text' ? .018 : .045;
+    for (const [freq, offset, dur] of seq) note(master, freq, now + offset, dur, wave, amp);
   }
 
   function note(bus, freq, when, dur, type, amp) {
@@ -4499,6 +5293,12 @@ LP.log = (() => {
     LP.audio?.cue?.('codec');
   }
   function show(data = intro, state = 'CONNECTED', options = {}) {
+    /* During an active codec-first operation, calls belong inside the command
+       deck. The full-screen legacy modal remains available in the optional
+       SIGINT lab and for non-mission listening. */
+    if (LP.commandDeck?.active && !options.legacy) {
+      return LP.commandDeck.incoming(data[0], data[1], state, options);
+    }
     previousFocus = document.activeElement;
     speaker.textContent = data[0]; msg.textContent = data[1]; status.textContent = state;
     if (frequency) frequency.textContent = options.frequency || (data[0] === 'RAVEN' ? '141.12' : data[0] === '???' ? '---.--' : '140.85');
@@ -4574,6 +5374,7 @@ LP.log = (() => {
   const splat = document.getElementById('screen-splat');
   const title = document.querySelector('.masthead h1');
   const release = document.getElementById('box-release');
+  const boxCamo = document.getElementById('box-camo');
   let boxOn = false, titleTaps = 0, lastVfo = 0, alertUntil = 0, lastActivity = performance.now(), idleCall = false;
 
   function call(who, line, state = 'PRIORITY CALL') {
@@ -4592,6 +5393,7 @@ LP.log = (() => {
 
   function setBox(next, announce = true) {
     boxOn = !!next; document.body.classList.toggle('box-mode', boxOn);
+    if (boxCamo) boxCamo.setAttribute('aria-hidden', String(!boxOn));
     box.setAttribute('aria-pressed', String(boxOn)); box.textContent = boxOn ? 'Unbox' : 'Box';
     LP.audio?.setMissionMuffle?.(boxOn);
     dispatchEvent(new CustomEvent('lp:box', { detail: { on: boxOn } }));
@@ -4650,7 +5452,7 @@ LP.log = (() => {
       const count = LP.mission && LP.mission.active ? LP.mission.tags : new Set(LP.log.entries.map(x => x.id)).size;
       tags.textContent = String(count).padStart(2, '0');
     }
-    if (!idleCall && LP.engaged && now - lastActivity > 45000) {
+    if (!idleCall && LP.engaged && !LP.commandDeck?.active && now - lastActivity > 45000) {
       idleCall = true;
       call('???', 'You have been staring at static for forty-five seconds. Excellent. The simulation says you are ready for management.', 'WELLNESS CHECK');
     }
@@ -4678,7 +5480,7 @@ LP.mission = (() => {
   };
 
   const state = {
-    active: false, complete: false, phase: 'idle', startedAt: 0, phaseAt: 0,
+    active: false, complete: false, phase: 'idle', mode: 'receiver', startedAt: 0, phaseAt: 0,
     objectiveNo: 1, objectiveText: 'ACQUIRE ANY ACTIVE CARRIER', score: 0,
     suspicion: 0, alert: 'NORMAL', alerts: 0, evidence: [],
     lock: null, lockAt: 0, lastTune: 0, lastTuneBurst: 0, tuneBursts: 0,
@@ -4779,8 +5581,10 @@ LP.mission = (() => {
   }
 
   function start({ intercepted = false } = {}) {
+    const codecMode = !!LP.commandDeck;
     Object.assign(state, {
-      active: true, complete: false, phase: 'acquire', startedAt: performance.now(), phaseAt: performance.now(),
+      active: true, complete: false, phase: codecMode ? 'command' : 'acquire', mode: codecMode ? 'codec' : 'receiver',
+      startedAt: performance.now(), phaseAt: performance.now(),
       objectiveNo: 1, score: 500, suspicion: 0, alert: 'NORMAL', alerts: 0, evidence: [],
       lock: null, lockAt: 0, lastTune: performance.now(), lastTuneBurst: 0, tuneBursts: 0,
       boxOn: false, boxAt: 0, decision: '', finalTarget: '', finalPrompted: false,
@@ -4791,16 +5595,17 @@ LP.mission = (() => {
     LP.easter?.setBox?.(false, false);
     if (ui.unknown) ui.unknown.classList.add('locked');
     if (ui.dossierSeed) ui.dossierSeed.textContent = `DAILY SEED ${state.seed} // IONOSPHERE LIVE`;
-    renderEvidence(); reflectAlert(true); setObjective('ACQUIRE ANY ACTIVE CARRIER AND HOLD', 1);
+    renderEvidence(); reflectAlert(true); setObjective(codecMode ? 'ANSWER THE PRIORITY CALL' : 'ACQUIRE ANY ACTIVE CARRIER AND HOLD', 1);
     updateSupport('VESPER', 'LIVE', 'NONE');
     if (ui.tacticalState) ui.tacticalState.textContent = 'SEARCHING';
     if (ui.tacticalDetail) ui.tacticalDetail.textContent = 'NO TRACE';
     if (ui.tacticalFoot) ui.tacticalFoot.innerHTML = '*PIGEON STATUS<br>UNCONFIRMED';
+    LP.commandDeck?.start?.({ intercepted });
     setTimeout(() => {
-      if (!state.active || state.phase !== 'acquire') return;
+      if (!state.active || !['acquire', 'command'].includes(state.phase)) return;
       const line = intercepted
-        ? 'You answered before the call was transmitted. Do not mention that in the report. Sweep the band and hold any stable carrier.'
-        : 'Operation Night Glass is live. Acquire any stable carrier and hold it. Command says this is routine, which is why I am concerned.';
+        ? 'You answered before the call was transmitted. Do not mention that in the report. Choose an ingress route and question every instruction.'
+        : 'Operation Night Glass is live. Enter the relay, recover the control file, and answer priority calls. Command says this is routine, which is why I am concerned.';
       showCall('VESPER', line, intercepted ? 'CALL RECEIVED -00:02' : 'MISSION START', {
         choices: [{ label: 'ACKNOWLEDGE', value: 'ACK' }, { label: 'ASK ABOUT PIGEON', value: 'PIGEON' }],
         onChoice(value) {
@@ -4965,6 +5770,7 @@ LP.mission = (() => {
     if (ui.debriefEnding) ui.debriefEnding.textContent = state.ending;
     if (ui.debriefSeed) ui.debriefSeed.textContent = `MISSION SEED ${state.seed} // REPORT TIMESTAMP ${new Date(LP.now() + 11000).toISOString().slice(11, 19)}Z`;
     LP.audio?.cue?.('complete');
+    LP.commandDeck?.missionEnded?.();
     setObjective('OPERATION COMPLETE // REPORT FILED', 8);
     setTimeout(() => {
       LP.comms?.hide?.();
@@ -4995,6 +5801,7 @@ LP.mission = (() => {
     state.boxOn = !!on; state.boxAt = on ? performance.now() : 0;
     if (ui.boxStealth) ui.boxStealth.textContent = on ? 'CAMOUFLAGE INTEGRITY 00%' : 'CAMOUFLAGE INTEGRITY 00%';
     if (!state.active) return;
+    if (state.mode === 'codec') return;
     if (on) {
       state.lastTune = performance.now();
       if (ui.tacticalState) ui.tacticalState.textContent = 'CAMOUFLAGED';
@@ -5034,6 +5841,16 @@ LP.mission = (() => {
 
   function tick(dt, now) {
     if (!state.active || state.complete) return;
+    if (state.mode === 'codec') {
+      if (now - state.lastHud > 250) {
+        state.lastHud = now;
+        const t = stamp();
+        if (ui.clock) ui.clock.textContent = t;
+        if (ui.compactClock) ui.compactClock.textContent = t;
+        if (ui.compactTags) ui.compactTags.textContent = pad2(state.evidence.length);
+      }
+      return;
+    }
     const lock = LP.log?.lockedOn || null;
     if (lock !== state.lock) { state.lock = lock; state.lockAt = now; }
     const held = lock ? now - state.lockAt : 0;
@@ -5065,8 +5882,21 @@ LP.mission = (() => {
     const e = event.detail.entry;
     addEvidence(`LOG ${e.id}`, `${e.f ? e.f.toFixed(1) + ' KHZ' : 'NO FREQUENCY'} // RST ${e.rst || '--'}`);
   });
+  function commandUpdate({ objective, no, suspicion, score, evidence } = {}) {
+    if (!state.active || state.mode !== 'codec') return;
+    if (objective) setObjective(objective, no);
+    if (Number.isFinite(suspicion)) setSuspicion(suspicion);
+    if (Number.isFinite(score)) state.score += score;
+    if (evidence?.label) addEvidence(evidence.label, evidence.detail);
+  }
+  function commandFinish(code, ending) {
+    if (state.mode !== 'codec') return;
+    if (ending) state.ending = ending;
+    finish(code);
+  }
   $('debrief-continue')?.addEventListener('click', () => {
     if (ui.debrief) ui.debrief.hidden = true;
+    LP.commandDeck?.archive?.();
     document.body.classList.add('free-listen');
     setObjective('FREE LISTENING // COMMAND CHANNEL CLOSED', 0);
     $('dial')?.focus();
@@ -5078,10 +5908,589 @@ LP.mission = (() => {
 
   LP.ticker.add(tick);
   return {
-    start, contact, openComms, onBox, noteTune, dialPanic, finish,
+    start, contact, openComms, onBox, noteTune, dialPanic, finish, commandUpdate, commandFinish,
     get active() { return state.active && !state.complete; },
     get phase() { return state.phase; },
     get tags() { return state.evidence.length; },
+    get state() { return state; },
+  };
+})();
+
+
+'use strict';
+/* NIGHT GLASS // codec-first command deck.
+   Frequencies are now people, not coordinates. The player answers calls,
+   chooses actions, collects contradictory evidence, and occasionally obeys
+   an officer who is very clearly a pigeon. */
+LP.commandDeck = (() => {
+  const $ = (id) => document.getElementById(id);
+  const deck = $('command-deck');
+  if (!deck) return null;
+
+  const ui = {
+    alert: $('ops-alert'), clock: $('ops-clock'), prompt: $('ops-action-prompt'),
+    actions: $('ops-actions'), location: $('ops-location'), weather: $('ops-weather'),
+    codec: deck.querySelector('.ops-codec'), caller: $('ops-caller-portrait'),
+    callerLabel: $('ops-caller-label'), callState: $('ops-call-state'),
+    frequency: $('ops-frequency'), speaker: $('ops-speaker'), status: $('ops-status'),
+    message: $('ops-message'), responses: $('ops-responses'), answer: $('ops-answer'),
+    answerFrequency: $('ops-answer-frequency'), objective: $('ops-objective'),
+    objectiveDetail: $('ops-objective-detail'), trace: $('ops-trace-bars'),
+    traceValue: $('ops-trace-value'), evidence: $('ops-evidence'),
+    evidenceCount: $('ops-evidence-count'), box: $('ops-box'), dossier: $('ops-dossier'),
+    fileState: $('ops-file-state'), lab: $('ops-lab'), back: $('ops-return'),
+    sound: $('ops-sound'), help: $('ops-help'),
+  };
+
+  const contacts = {
+    VESPER: { frequency: '140.85', face: 'face-vesper' },
+    RAVEN: { frequency: '141.12', face: 'face-raven' },
+    ZERO: { frequency: '140.96', face: 'face-zero' },
+    PIGEON: { frequency: '141.80', face: 'face-pigeon' },
+    '???': { frequency: '---.--', face: 'face-zero', corrupt: true },
+  };
+  const state = {
+    active: false, phase: 'idle', startedAt: 0, lastClock: 0, trace: 0,
+    score: 500, evidence: [], route: '', allegiance: '', spoof: '', ending: '',
+    pending: null, typingTimer: 0, manualCalls: {}, intercepted: false,
+  };
+
+  const objective = (text, detail, no) => {
+    ui.objective.textContent = text;
+    ui.objectiveDetail.textContent = detail;
+    LP.mission?.commandUpdate?.({ objective: text, no });
+  };
+  const setAlert = (label) => {
+    ui.alert.textContent = label;
+    ui.alert.classList.toggle('hot', label !== 'NORMAL');
+  };
+  const setTrace = (value) => {
+    state.trace = Math.max(0, Math.min(100, value));
+    const n = Math.ceil(state.trace / 10);
+    [...ui.trace.children].forEach((bar, i) => bar.classList.toggle('on', i < n));
+    ui.trace.classList.toggle('caution', state.trace >= 35 && state.trace < 70);
+    ui.trace.classList.toggle('hot', state.trace >= 70);
+    ui.trace.setAttribute('aria-label', `Trace exposure ${Math.round(state.trace)} percent`);
+    ui.traceValue.textContent = `${String(Math.round(state.trace)).padStart(2, '0')}%`;
+    setAlert(state.trace >= 70 ? 'ALERT' : state.trace >= 35 ? 'CAUTION' : 'NORMAL');
+    LP.mission?.commandUpdate?.({ suspicion: state.trace });
+  };
+  const addEvidence = (label, detail, score = 90) => {
+    if (state.evidence.some((item) => item.label === label)) return;
+    state.evidence.push({ label, detail });
+    state.score += score;
+    ui.evidence.textContent = '';
+    for (const item of state.evidence) {
+      const li = document.createElement('li');
+      li.textContent = `${item.label} // ${item.detail}`;
+      ui.evidence.appendChild(li);
+    }
+    ui.evidenceCount.textContent = String(state.evidence.length).padStart(2, '0');
+    LP.mission?.commandUpdate?.({ evidence: { label, detail }, score });
+    LP.audio?.cue?.('objective');
+  };
+  const setSpeaker = (who, status, corrupt = false) => {
+    const key = contacts[who] ? who : '???';
+    const contact = contacts[key];
+    ui.caller.className = `ops-portrait ops-caller ${contact.face} speaking${corrupt || contact.corrupt ? ' corrupt' : ''}`;
+    ui.caller.setAttribute('aria-label', who);
+    ui.callerLabel.textContent = who;
+    ui.speaker.textContent = who;
+    ui.frequency.textContent = contact.frequency;
+    ui.status.textContent = status;
+    ui.callState.textContent = status;
+    ui.codec.classList.add('call-live');
+    deck.querySelectorAll('[data-ops-contact]').forEach((button) => {
+      button.classList.toggle('active', button.dataset.opsContact === key);
+    });
+  };
+  const typeMessage = (line) => {
+    clearInterval(state.typingTimer);
+    const text = String(line || '');
+    if (LP.rm.matches) { ui.message.textContent = text; return; }
+    ui.message.textContent = '';
+    let at = 0;
+    LP.audio?.cue?.('text');
+    state.typingTimer = setInterval(() => {
+      at += 2;
+      ui.message.textContent = text.slice(0, at);
+      if (at >= text.length) clearInterval(state.typingTimer);
+    }, 16);
+  };
+
+  function endCall(after) {
+    state.pending = null;
+    ui.codec.classList.remove('call-live');
+    ui.callState.textContent = 'STANDBY';
+    ui.responses.textContent = '';
+    if (typeof after === 'function') after();
+  }
+
+  function renderCall(call) {
+    setSpeaker(call.who, call.status, call.options.corrupt);
+    typeMessage(call.line);
+    ui.responses.textContent = '';
+    const choices = call.options.choices || [];
+    if (!choices.length) {
+      const end = document.createElement('button');
+      end.type = 'button';
+      end.textContent = 'END CALL';
+      end.addEventListener('click', () => {
+        LP.audio?.cue?.('close');
+        const after = call.options.afterChoice || (state.phase === 'brief-pigeon' ? stageIngress : null);
+        endCall(after);
+      });
+      ui.responses.appendChild(end);
+      end.focus();
+      return;
+    }
+    for (const choice of choices) {
+      const item = typeof choice === 'string' ? { label: choice, value: choice } : choice;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = item.label;
+      button.dataset.value = item.value || item.label;
+      button.addEventListener('click', () => {
+        const value = button.dataset.value;
+        LP.audio?.cue?.('choice');
+        call.options.onChoice?.(value, item);
+        dispatchEvent(new CustomEvent('lp:codec-choice', { detail: { value, speaker: call.who, state: call.status } }));
+        let after = call.options.afterChoice;
+        if (!after && state.phase === 'brief') {
+          if (value === 'PIGEON') state.phase = 'brief-pigeon';
+          else after = stageIngress;
+        }
+        endCall(after);
+      });
+      ui.responses.appendChild(button);
+    }
+    ui.responses.firstElementChild?.focus();
+  }
+
+  function incoming(who, line, status = 'PRIORITY CALL', options = {}) {
+    if (!state.active) return false;
+    /* Never let an ambient gag overwrite a mission call that is ringing or
+       already open. The old receiver still produces occasional interruptions,
+       but the command deck owns the story clock while an operation is active. */
+    if (state.pending) return false;
+    const contact = contacts[who] || contacts['???'];
+    state.pending = { who, line, status, options };
+    ui.answerFrequency.textContent = options.frequency || contact.frequency;
+    ui.answer.querySelector('span').textContent = options.priority === false ? 'CODEC MEMORY' : 'INCOMING CALL';
+    ui.answer.hidden = false;
+    ui.callState.textContent = 'CALL';
+    ui.codec.classList.add('call-live');
+    LP.audio?.cue?.('incoming');
+    ui.answer.focus();
+    LP.say(`Incoming secure call from ${who}. Press Enter to answer.`);
+    return true;
+  }
+
+  function answer() {
+    if (!state.pending) return;
+    const call = state.pending;
+    ui.answer.hidden = true;
+    LP.audio?.cue?.('open');
+    renderCall(call);
+  }
+
+  const setActions = (prompt, items) => {
+    ui.prompt.textContent = prompt;
+    ui.actions.textContent = '';
+    for (const item of items) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.innerHTML = `<span>${item.code}</span>${item.label}<small>${item.detail}</small>`;
+      button.addEventListener('click', () => {
+        ui.actions.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+        button.classList.add('chosen');
+        LP.audio?.cue?.(item.danger ? 'alert' : 'choice');
+        item.action();
+      });
+      ui.actions.appendChild(button);
+    }
+    ui.actions.firstElementChild?.focus();
+  };
+
+  function stageIngress() {
+    state.phase = 'ingress';
+    objective('SELECT AN INFILTRATION VECTOR', 'There is no correct route. Some routes are merely less documented.', 2);
+    ui.location.textContent = 'OFFSHORE RELAY // EXTERIOR';
+    setActions('CHOOSE YOUR APPROACH', [
+      {
+        code: 'A', label: 'COOLANT PIPE', detail: 'QUIET · WET · PROBABLY A PIPE',
+        action() { chooseIngress('COOLANT PIPE', 4, 130); },
+      },
+      {
+        code: 'B', label: 'FREIGHT LIFT', detail: 'FAST · GUARDED · ELEVATOR MUSIC',
+        danger: true, action() { chooseIngress('FREIGHT LIFT', 18, 80); },
+      },
+      {
+        code: 'C', label: 'VENTILATION DUCT', detail: 'LOUD KNEES · EXCELLENT DRAMA',
+        action() { chooseIngress('VENTILATION DUCT', 9, 110); },
+      },
+    ]);
+  }
+
+  function chooseIngress(route, trace, score) {
+    state.route = route;
+    setTrace(state.trace + trace);
+    addEvidence('ENTRY ROUTE', `${route} SELECTED`, score);
+    ui.location.textContent = `SUBLEVEL 2 // ${route}`;
+    incoming(
+      'RAVEN',
+      `Stop. ${route} is in Vesper's file because command wants you there. The cameras are not tracking your face. They are tracking which instructions you obey.`,
+      'UNAUTHORIZED OVERRIDE',
+      {
+        frequency: '141.12',
+        choices: [
+          { label: 'TRUST RAVEN', value: 'RAVEN' },
+          { label: 'FOLLOW VESPER', value: 'VESPER' },
+          { label: 'MUTE BOTH', value: 'MUTE' },
+        ],
+        onChoice(value) {
+          state.allegiance = value;
+          if (value === 'RAVEN') { setTrace(state.trace + 7); addEvidence('CONFLICTING ORDER', 'RAVEN CHANNEL ACCEPTED', 120); }
+          else if (value === 'VESPER') addEvidence('CHAIN OF COMMAND', 'QUESTIONABLY MAINTAINED', 70);
+          else { setTrace(state.trace + 13); addEvidence('RADIO SILENCE', 'BOTH HANDLERS OFFENDED', 45); }
+        },
+        afterChoice: stageSpoof,
+      },
+    );
+  }
+
+  function stageSpoof() {
+    state.phase = 'spoof';
+    objective('SPOOF THE SECURITY ID', 'Three credentials were recovered. One belongs to a bird.', 3);
+    ui.location.textContent = 'SECURITY AIRLOCK // ID CHALLENGE';
+    setActions('SELECT AN IDENTITY PACKET', [
+      {
+        code: '01', label: 'ISSUED CREDENTIALS', detail: 'SIGNED BY DIRECTOR ZERO',
+        danger: true, action() { chooseSpoof('ISSUED', 24, 60); },
+      },
+      {
+        code: '02', label: 'JANITOR BADGE', detail: 'ACCESS: EVERYWHERE SOMEHOW',
+        action() { chooseSpoof('JANITOR', 7, 115); },
+      },
+      {
+        code: '03', label: 'PIGEON / ADMIN', detail: 'CLEARANCE: ROOFTOP + SERVER ROOM',
+        action() { chooseSpoof('PIGEON', -5, 180); },
+      },
+    ]);
+  }
+
+  function chooseSpoof(spoof, trace, score) {
+    state.spoof = spoof;
+    setTrace(state.trace + trace);
+    addEvidence('IDENTITY PACKET', `${spoof} ACCEPTED BY SECURITY`, score);
+    ui.fileState.textContent = spoof === 'PIGEON' ? 'COO-THORIZED' : 'OPEN / ALTERED';
+    if (spoof === 'PIGEON') {
+      incoming(
+        'PIGEON',
+        'Pigeon Control. Your credentials are valid. I repeat: the bird has higher clearance than either of your human handlers. Do not make this weird.',
+        'ADMINISTRATIVE CHANNEL',
+        {
+          frequency: '141.80',
+          choices: [{ label: 'COPY', value: 'COPY' }, { label: 'TOO LATE', value: 'WEIRD' }],
+          onChoice(value) {
+            if (value === 'WEIRD') addEvidence('FAUNA CLEARANCE', 'THE SYSTEM COOED BACK', 100);
+          },
+          afterChoice: stageCountermeasure,
+        },
+      );
+    } else {
+      stageCountermeasure();
+    }
+  }
+
+  function stageCountermeasure() {
+    state.phase = 'countermeasure';
+    setTrace(Math.max(38, state.trace + 12));
+    objective('BREAK VISUAL CONTACT', 'The watcher predicts sensible behavior. This is your advantage.', 4);
+    ui.location.textContent = 'CAMERA SPINE // TRACE ACTIVE';
+    setActions('SELECT A COUNTERMEASURE', [
+      {
+        code: '□', label: 'DEPLOY CARDBOARD BOX', detail: 'TACTICALLY INDEFENSIBLE · EFFECTIVE',
+        action() { chooseCountermeasure('BOX'); },
+      },
+      {
+        code: '↧', label: 'HIDE UNDER DESK', detail: 'OCCUPIED BY CABLES AND ONE SHOE',
+        danger: true, action() { chooseCountermeasure('DESK'); },
+      },
+      {
+        code: '→', label: 'WALK CASUALLY', detail: 'YOU HAVE NEVER WALKED CASUALLY',
+        danger: true, action() { chooseCountermeasure('WALK'); },
+      },
+    ]);
+  }
+
+  function chooseCountermeasure(choice) {
+    if (choice === 'BOX') {
+      state.score += 190;
+      setTrace(Math.max(6, state.trace - 32));
+      addEvidence('COUNTERMEASURE', 'CORRUGATED SIGNATURE ACCEPTED', 140);
+      LP.easter?.setBox?.(true, false);
+      ui.box.setAttribute('aria-pressed', 'true');
+      const stealth = $('box-stealth');
+      if (stealth) stealth.textContent = 'CAMOUFLAGE INTEGRITY 100% // SOMEHOW';
+      setTimeout(() => {
+        LP.easter?.setBox?.(false, false);
+        ui.box.setAttribute('aria-pressed', 'false');
+        if (stealth) stealth.textContent = 'CAMOUFLAGE INTEGRITY 00%';
+        directorCall();
+      }, 2300);
+    } else {
+      setTrace(state.trace + (choice === 'DESK' ? 27 : 19));
+      addEvidence('COUNTERMEASURE', `${choice} FAILED WITH CONFIDENCE`, 35);
+      setTimeout(directorCall, 380);
+    }
+  }
+
+  function directorCall() {
+    state.phase = 'zero';
+    incoming(
+      'ZERO',
+      `Field unit, your operation has been running for ${ui.clock.textContent}. That is longer than the approved attention span. Close this page and report a successful mission. The report already exists.`,
+      'PRIORITY OVERRIDE // ORIGIN LOCAL',
+      {
+        frequency: '140.96',
+        corrupt: true,
+        choices: [
+          { label: 'CONTINUE ANYWAY', value: 'CONTINUE' },
+          { label: 'FILE A BUG REPORT', value: 'BUG' },
+          { label: 'ASK WHO IS PLAYING', value: 'PLAYER' },
+        ],
+        onChoice(value) {
+          if (value === 'CONTINUE') addEvidence('ILLEGAL CONTINUATION', 'PLAYER REFUSED A PERFECTLY NORMAL ORDER', 150);
+          if (value === 'BUG') addEvidence('BUG REPORT', 'ISSUE CLOSED BEFORE CREATION', 90);
+          if (value === 'PLAYER') {
+            setTrace(state.trace + 9);
+            addEvidence('OPERATOR ID', 'REDACTED BY THE PERSON READING THIS', 170);
+          }
+        },
+        afterChoice: stageFinal,
+      },
+    );
+  }
+
+  function stageFinal() {
+    state.phase = 'final';
+    objective('DECIDE WHAT LEAVES THE SIMULATION', 'The dossier contains orders, contradictions, and one feather.', 5);
+    ui.location.textContent = 'CORE ARCHIVE // EXIT UNAVAILABLE';
+    setActions('SELECT THE FINAL TRANSMISSION', [
+      {
+        code: 'TX', label: 'TRANSMIT DOSSIER', detail: 'SEND EVERYTHING · INCLUDING THE LIES',
+        action() { chooseFinal('TRANSMIT'); },
+      },
+      {
+        code: 'BRN', label: 'BURN DOSSIER', detail: 'THE BACKUP IS ALREADY WATCHING',
+        danger: true, action() { chooseFinal('BURN'); },
+      },
+      {
+        code: '???', label: 'ASK THE PIGEON', detail: 'NO DOCTRINE COVERS THIS',
+        action() { chooseFinal('PIGEON'); },
+      },
+    ]);
+  }
+
+  function chooseFinal(choice) {
+    state.ending = choice;
+    if (choice === 'TRANSMIT') addEvidence('FINAL ACTION', 'DOSSIER TRANSMITTED TO AN ADDRESS USING YOUR NAME', 220);
+    if (choice === 'BURN') { setTrace(100); addEvidence('FINAL ACTION', 'PAPER BURNED // DATA UNIMPRESSED', 130); }
+    if (choice === 'PIGEON') addEvidence('FINAL ACTION', 'COMMAND AUTHORITY TRANSFERRED TO LOCAL FAUNA', 260);
+    const lines = {
+      TRANSMIT: 'Transmission received. The file is complete. It includes this conversation and the decision you have not made yet.',
+      BURN: 'The paper is gone. I backed it up under SEEDS, SNACKS, and NATIONAL SECURITY. Nobody audits the bird folder.',
+      PIGEON: 'Correct choice. Human command has been relieved. Your next objective is to bring one unsalted peanut to the extraction point.',
+    };
+    incoming('PIGEON', lines[choice], 'FINAL CONTROL CHANNEL', {
+      frequency: '141.80',
+      choices: [{ label: 'END TRANSMISSION', value: 'END' }],
+      afterChoice: completeMission,
+    });
+  }
+
+  function completeMission() {
+    state.phase = 'complete';
+    state.active = false;
+    objective('OPERATION COMPLETE // REPORT FILED', 'Command denies that the pigeon was ever employed.', 6);
+    setActions('MISSION STATE', [{
+      code: '✓', label: 'AFTER-ACTION REPORT READY', detail: 'YOUR MEMORY MAY DIFFER',
+      action() { /* the debrief is already opening */ },
+    }]);
+    const ending = {
+      TRANSMIT: 'You transmitted the dossier. A second copy arrived eleven seconds earlier.',
+      BURN: 'You burned the evidence. The evidence marked you as read.',
+      PIGEON: 'You promoted the pigeon. Morale improved immediately.',
+    }[state.ending] || 'The operation ended. The simulation disputes the details.';
+    LP.mission?.commandFinish?.(state.ending || 'COMPLETE', ending);
+  }
+
+  function manualContact(who) {
+    if (!state.active || state.pending) return;
+    state.manualCalls[who] = (state.manualCalls[who] || 0) + 1;
+    const n = state.manualCalls[who];
+    const phase = state.phase;
+    const lines = {
+      VESPER: n > 2
+        ? `You have called me ${n} times. Repetition is not reconnaissance, but I admire the commitment.`
+        : phase === 'final' ? 'Make the choice you can defend after the file rewrites itself.' : 'Read the objective. Then read who issued it.',
+      RAVEN: n > 2
+        ? 'I am still inside the cabinet. It is now technically a long-term deployment.'
+        : 'Command has a plan for every outcome. That means the outcome is not yours yet.',
+      ZERO: n > 1
+        ? `CONTACT ATTEMPT ${String(n).padStart(2, '0')} WAS NOT RECORDED. STOP CREATING IT.`
+        : 'Your interface dimensions have been noted. This sentence is not part of the mission.',
+      PIGEON: n > 1 ? 'Coo. That was classified.' : 'Pigeon Control. Hold, please. I am on another seed.',
+    };
+    incoming(who, lines[who], `MEMORY ${String(['VESPER', 'RAVEN', 'ZERO', 'PIGEON'].indexOf(who) + 1).padStart(2, '0')}`, {
+      frequency: contacts[who].frequency,
+      corrupt: who === 'ZERO',
+      priority: false,
+    });
+  }
+
+  function start({ intercepted = false } = {}) {
+    Object.assign(state, {
+      active: true, phase: 'brief', startedAt: performance.now(), lastClock: 0,
+      trace: 0, score: 500, evidence: [], route: '', allegiance: '', spoof: '',
+      ending: '', pending: null, typingTimer: 0, manualCalls: {}, intercepted,
+    });
+    deck.hidden = false;
+    ui.back.hidden = true;
+    document.body.classList.add('command-mode');
+    document.body.classList.remove('signal-lab');
+    ui.answer.hidden = true;
+    ui.responses.textContent = '';
+    ui.message.textContent = intercepted
+      ? 'You answered before the call arrived. The secure buffer is pretending not to notice.'
+      : 'A priority call is entering the secure buffer.';
+    ui.speaker.textContent = 'SYSTEM';
+    ui.status.textContent = intercepted ? 'NEGATIVE LATENCY DETECTED' : 'ENCRYPTED CHANNEL READY';
+    ui.callState.textContent = 'STANDBY';
+    ui.location.textContent = 'OFFSHORE RELAY // SUBLEVEL 2';
+    ui.weather.textContent = 'VIS 12M · HUMIDITY 91% · PIGEON 1';
+    ui.fileState.textContent = 'CLASSIFIED';
+    ui.evidence.textContent = '';
+    const empty = document.createElement('li'); empty.textContent = 'NO MATERIAL RECOVERED'; ui.evidence.appendChild(empty);
+    ui.evidenceCount.textContent = '00';
+    ui.box.setAttribute('aria-pressed', 'false');
+    setTrace(0);
+    objective('ANSWER THE PRIORITY CALL', 'Command insists this is routine.', 1);
+    setActions('AWAITING COMMAND CHANNEL', [{
+      code: '--', label: 'NO ACTIONS AVAILABLE', detail: 'ANSWER THE CALL',
+      action() { },
+    }]);
+    ui.actions.firstElementChild.disabled = true;
+    reflectSound();
+  }
+
+  function showLab() {
+    if (!state.active && state.phase !== 'complete') return;
+    deck.hidden = true;
+    ui.back.hidden = false;
+    document.body.classList.add('signal-lab');
+    LP.audio?.cue?.('close');
+    $('dial')?.focus();
+  }
+  function showDeck() {
+    deck.hidden = false;
+    ui.back.hidden = true;
+    document.body.classList.remove('signal-lab');
+    LP.audio?.cue?.('open');
+    (state.pending ? ui.answer : ui.actions.querySelector('button:not(:disabled)') || ui.help).focus();
+  }
+  function archive() {
+    deck.hidden = true;
+    ui.back.hidden = true;
+    document.body.classList.remove('command-mode', 'signal-lab');
+  }
+  function reflectSound() {
+    ui.sound.textContent = `SOUND // ${LP.audio?.enabled ? 'ON' : 'OFF'}`;
+  }
+  function missionEnded() {
+    ui.codec.classList.remove('call-live');
+    ui.answer.hidden = true;
+  }
+
+  ui.answer.addEventListener('click', answer);
+  ui.lab.addEventListener('click', showLab);
+  ui.back.addEventListener('click', showDeck);
+  ui.sound.addEventListener('click', () => {
+    LP.audio?.toggle?.();
+    setTimeout(reflectSound, 80);
+  });
+  ui.help.addEventListener('click', () => incoming(
+    'VESPER',
+    'Answer calls, choose one field action at a time, and watch the trace meter. Frequencies are contacts now. The radio lab is optional. The pigeon is not.',
+    'MISSION HELP',
+    { frequency: '140.85', priority: false },
+  ));
+  ui.box.addEventListener('click', () => {
+    const on = ui.box.getAttribute('aria-pressed') !== 'true';
+    ui.box.setAttribute('aria-pressed', String(on));
+    LP.easter?.setBox?.(on);
+  });
+  ui.dossier.addEventListener('click', () => {
+    const n = (state.manualCalls.DOSSIER || 0) + 1;
+    state.manualCalls.DOSSIER = n;
+    ui.fileState.textContent = n < 3 ? 'FILE CHANGED' : 'FILE KNOWS';
+    incoming(
+      n < 3 ? 'VESPER' : 'ZERO',
+      n < 3
+        ? 'The mission file is live. If two instructions conflict, obey the one with the more expensive classification stamp.'
+        : 'You opened the file three times. On the fourth attempt, the file opens you.',
+      n < 3 ? 'DOSSIER NOTE' : 'DOCUMENT BEHAVIOR',
+      { corrupt: n >= 3, priority: false },
+    );
+  });
+  deck.querySelectorAll('[data-ops-contact]').forEach((button) => {
+    button.addEventListener('click', () => manualContact(button.dataset.opsContact));
+  });
+
+  addEventListener('keydown', (event) => {
+    if (!document.body.classList.contains('command-mode')) return;
+    const key = event.key.toLowerCase();
+    if (!ui.answer.hidden && event.key === 'Enter') {
+      event.preventDefault(); answer(); return;
+    }
+    if (key === 'c') {
+      event.preventDefault();
+      if (document.body.classList.contains('signal-lab')) showDeck();
+      else manualContact('VESPER');
+      return;
+    }
+    if (key === 'b' && !deck.hidden) {
+      event.preventDefault(); ui.box.click(); return;
+    }
+    if (event.key === 'Escape' && document.body.classList.contains('signal-lab')) {
+      event.preventDefault(); showDeck(); return;
+    }
+    if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && !deck.hidden) {
+      const candidates = [...deck.querySelectorAll('button:not([disabled]):not([hidden])')]
+        .filter((button) => button.offsetParent !== null);
+      const at = candidates.indexOf(document.activeElement);
+      if (candidates.length && at >= 0) {
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        candidates[(at + step + candidates.length) % candidates.length].focus();
+      }
+    }
+  });
+
+  LP.ticker.add((dt, now) => {
+    if (!state.active) return;
+    if (now - state.lastClock > 250) {
+      state.lastClock = now;
+      const elapsed = Math.floor((now - state.startedAt) / 1000);
+      ui.clock.textContent = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
+    }
+  });
+
+  return {
+    start, incoming, archive, missionEnded,
+    get active() { return state.active; },
+    get phase() { return state.phase; },
     get state() { return state; },
   };
 })();

@@ -42,6 +42,12 @@
     LP.audio?.cue?.('codec');
   }
   function show(data = intro, state = 'CONNECTED', options = {}) {
+    /* During an active codec-first operation, calls belong inside the command
+       deck. The full-screen legacy modal remains available in the optional
+       SIGINT lab and for non-mission listening. */
+    if (LP.commandDeck?.active && !options.legacy) {
+      return LP.commandDeck.incoming(data[0], data[1], state, options);
+    }
     previousFocus = document.activeElement;
     speaker.textContent = data[0]; msg.textContent = data[1]; status.textContent = state;
     if (frequency) frequency.textContent = options.frequency || (data[0] === 'RAVEN' ? '141.12' : data[0] === '???' ? '---.--' : '140.85');
