@@ -45,7 +45,9 @@
     /* During an active codec-first operation, calls belong inside the command
        deck. The full-screen legacy modal remains available in the optional
        SIGINT lab and for non-mission listening. */
-    if (LP.commandDeck?.active && !options.legacy) {
+    if (LP.commandDeck?.active
+        && !document.body.classList.contains('signal-lab')
+        && !options.legacy) {
       return LP.commandDeck.incoming(data[0], data[1], state, options);
     }
     previousFocus = document.activeElement;

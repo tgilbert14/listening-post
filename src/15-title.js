@@ -14,25 +14,35 @@
   }
   setTimeout(() => { if (!screen.hidden) screen.classList.add('incoming'); }, 2400);
 
-  function startMission(intercepted = false) {
+  function startMission({ intercepted = false, answered = false } = {}) {
     if (screen.classList.contains('departing')) return;
     document.body.classList.add('mission-started');
     screen.classList.add('departing');
-    try {
-      const C = window.AudioContext || window.webkitAudioContext;
-      const ac = new C(), g = ac.createGain(), o = ac.createOscillator();
-      o.type = 'square'; o.frequency.setValueAtTime(220, ac.currentTime); o.frequency.setValueAtTime(440, ac.currentTime + .08);
-      g.gain.setValueAtTime(.035, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + .22);
-      o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .23); o.onended = () => ac.close();
-    } catch { /* the cover still opens */ }
-    setTimeout(() => { screen.hidden = true; document.getElementById('dial')?.focus(); }, LP.rm.matches ? 0 : 520);
-    LP.say('Operation Night Glass active. Sweep the band and hold a carrier to acquire it.');
-    if (LP.mission) LP.mission.start({ intercepted });
+    LP.audio?.cue?.(intercepted ? 'open' : 'codec');
+    setTimeout(() => {
+      screen.hidden = true;
+      const target = LP.commandDeck
+        ? document.querySelector('#ops-answer:not([hidden]), #ops-responses button, #ops-actions button:not([disabled]), #ops-help')
+        : document.getElementById('dial');
+      target?.focus();
+    }, LP.rm.matches ? 0 : 520);
+    LP.say(intercepted
+      ? 'Secure call intercepted and connected. Choose a response, then follow the live field objective.'
+      : 'Operation Night Glass active. Answer secure calls, choose field actions, and watch trace exposure.');
+    if (LP.mission) LP.mission.start({ intercepted, answered });
   }
-  start.addEventListener('click', () => startMission(false));
-  if (intercept) intercept.addEventListener('click', () => startMission(true));
+  /* The cover button already says ANSWER THE CALL. Treat that gesture as the
+     answer and connect the first codec scene directly after the handoff. */
+  start.addEventListener('click', () => startMission({ answered: true }));
+  if (intercept) intercept.addEventListener('click', () => startMission({ intercepted: true, answered: true }));
   addEventListener('keydown', e => {
     if (screen.hidden || screen.classList.contains('departing')) return;
-    if (e.key === 'Enter') { e.preventDefault(); startMission(false); }
+    if (e.key !== 'Enter') return;
+    /* Let a focused real button keep its own route. In particular, Enter on
+       the incoming-call panel must not be replaced by the default start. */
+    if (e.target === start) return;
+    e.preventDefault();
+    if (e.target === intercept) startMission({ intercepted: true, answered: true });
+    else startMission({ answered: true });
   });
 })();
