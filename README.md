@@ -90,7 +90,7 @@ register, and decide who gets the only lifeboat. Source is in `src/night/`.
 
 The game is the radio. Everybody on it is spoken, including you, and the static, tuning, music and
 sea are made in the browser. The opening happens on the set itself. Small choices come back later
-in the night, the morning paper reports what you did, and 19 secrets are kept in the browser.
+in the night, the morning paper reports what you did, and 23 secrets are kept in the browser.
 
 To change what anybody says, edit `src/night/10-story.js`, then record the new lines:
 `node tools/night-lines.js > lines.json`, then `tools/make-voices.py` (setup is at the top of that

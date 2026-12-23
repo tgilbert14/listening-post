@@ -12,7 +12,7 @@ LP.makeSound = () => {
     const drive = C.createWaveShaper(); drive.curve = Float32Array.from({ length: 257 }, (_, i) => Math.tanh((i - 128) / 128 * 2.4) / 1.25); drive.connect(hi); N.voice = g(0, drive); N.dry = g(1, N.voice); N.wet = g(0, N.voice); const ring = g(0, N.wet); N.ro = osc(0, ring.gain); N.in = g(1, N.dry); N.in.connect(ring);
     const del = C.createDelay(1); del.delayTime.value = .23; N.echo = g(0, del); N.voice.connect(N.echo); const fb = g(.46, del); del.connect(fb); del.connect(hi);
     N.wh = g(0, hi); N.wo = osc(0, N.wh); N.mus = g(0, hi); N.wg = g(0, hi); N.ww = osc(200, N.wg, 'triangle'); N.drone = g(0, out); for (const f of [41.2, 43.4, 61.9]) osc(f, N.drone);
-    N.bed = g(0, hi); N.bn = g(0, N.bed); noise(N.bf = bp(700, .8, N.bn)); N.eng = g(0, N.bed); osc(46, N.eng, 'sawtooth'); osc(69.6, N.eng, 'sawtooth'); N.pops = g(1, N.bed);
+    N.bed = g(0, hi); N.bn = g(0, N.bed); noise(N.bf = bp(700, .8, N.bn)); N.eng = g(0, N.bed); osc(46, N.eng, 'sawtooth'); osc(69.6, N.eng, 'sawtooth'); N.pops = g(1, N.bed); N.far = bp(900, 1.4, N.bed); { const d = C.createDelay(1), e = g(.5, d); d.delayTime.value = .13; N.far.connect(d); d.connect(e); d.connect(N.bed); }
     /* other ways a voice can reach you */
     N.phone = bp(520, .7, bp(3300, .9, g(.95, out), 'lowpass'), 'highpass'); N.door = bp(430, .8, g(2.4, out), 'lowpass'); N.mic = bp(140, .7, g(.62, out), 'highpass'); N.near = g(1, out);
   }
@@ -37,8 +37,10 @@ LP.makeSound = () => {
   /* what is going on behind whoever is talking */
   function bed(s, c, dt) {
     const u = performance.now() / 1000, b = s && s.bed, sway = .5 + .5 * Math.sin(u * 1.7); set(N.bed.gain, b ? c : 0, .08); set(N.eng.gain, b === 'engine' ? .11 + .02 * Math.sin(u * 23) : 0, .05);
-    const [f, v] = { engine: [500, .05], flood: [900 + 500 * sway, .1 + .16 * sway], hall: [620, .06 + .05 * Math.abs(Math.sin(u * 5.3) * Math.sin(u * 3.1))], water: [700 + 300 * sway, .05 + .12 * sway], bell: [500 + 200 * sway, .05 + .12 * sway], clock: [400, .012], crackle: [2400, .015], nothing: [420, .1 + .05 * Math.sin(u * .9)] }[b] || [700, 0]; set(N.bf.frequency, f, .1); set(N.bn.gain, v, .1);
-    if (!b || (tick -= dt) > 0) return; const P = N.pops; tick = { clock: .5, crackle: .05 + Math.random() * .3, bell: 2.6 + Math.random() * 1.4, hall: 1.5 + Math.random() * 4, flood: .5 + Math.random() * 1.6 }[b] || 1;
+    const [f, v] = { engine: [500, .05], flood: [900 + 500 * sway, .1 + .16 * sway], hall: [620, .06 + .05 * Math.abs(Math.sin(u * 5.3) * Math.sin(u * 3.1))], water: [700 + 300 * sway, .05 + .12 * sway], bell: [500 + 200 * sway, .05 + .12 * sway], clock: [400, .012], line: [480, .035], cry: [480, .035], crackle: [2400, .015], nothing: [420, .1 + .05 * Math.sin(u * .9)] }[b] || [700, 0]; set(N.bf.frequency, f, .1); set(N.bn.gain, v, .1);
+    if (!b || (tick -= dt) > 0) return; const P = N.pops; tick = { clock: .5, crackle: .05 + Math.random() * .3, bell: 2.6 + Math.random() * 1.4, hall: 1.5 + Math.random() * 4, flood: .5 + Math.random() * 1.6, line: 2 + Math.random() * 5, cry: Math.random() < .3 ? 3.4 : .95 }[b] || 1;
+    if (b === 'line') { thud(0, 1800, .02, .3, P, 'bandpass'); return; }
+    if (b === 'cry') { /* very far back, and not on every line */ const f = 430 + Math.random() * 60; blip(f, 0, .3, .035, 'triangle', N.far, f * 1.3); blip(f * 1.3, .28, .5, .035, 'triangle', N.far, f * .85); return; }
     if (b === 'clock') { const n = hear.k = !hear.k; thud(0, n ? 2300 : 1700, .03, .5, P, 'bandpass'); } else if (b === 'crackle') thud(0, 2600, .012, .5 * Math.random(), P, 'bandpass'); else if (b === 'bell') { for (const [m, q] of [[1, .16], [2.4, .08], [3.9, .04]]) blip(410 * m, 0, 2.6, q, 'sine', P); } else if (b === 'flood') blip(500 + Math.random() * 300, 0, .12, .1, 'sine', P, 1100); else if (b === 'hall') { if (Math.random() < .5) { thud(0, 900, .1, .4, P, 'bandpass'); thud(.16, 800, .13, .4, P, 'bandpass'); } else blip(700 + Math.random() * 500, 0, .5, .05, 'sine', P); }
   }
   /* keep the tape in step with the line being spoken */

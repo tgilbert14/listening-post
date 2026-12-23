@@ -2,8 +2,9 @@
 LP.END = 360; LP.PACE = 1.75; /* real seconds per minute on the clock */
 LP.clock = (m) => { const x = Math.floor(23 * 60 + m) % 1440; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
 LP.gap = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
-LP.makeShift = () => {
-  const S = { t: 0, f: 6604, loop: 90, sigs: LP.SIGNALS.map(s => ({ ...s, lines: [...s.lines], heard: [], i: 0, lt: 0, got: 0, turned: 0, bearing: undefined })), log: [], ev: [], flags: {}, boat: { state: 'in' }, door: null, over: false, saved: [], lost: [], finds: new Set(), marks: new Set(), spoken: '', mic: 0, sc: null };
+LP.makeShift = (rnd = Math.random) => {
+  const deal = (slots, from, more) => { const pool = [...from]; return slots.map(q => ({ bear: 178, bed: 'line', priv: 1, ...more, ...q, ...pool.splice(Math.floor(rnd() * pool.length), 1)[0] })); }, chats = [...deal(LP.SLOTS, LP.CHATS), ...deal(LP.OMENS, LP.ENDS, { end: 1 })];
+  const S = { t: 0, f: 6604, loop: 90, sigs: [...LP.SIGNALS, ...chats].map(s => ({ ...s, lines: [...s.lines], heard: [], i: 0, lt: 0, got: 0, turned: 0, bearing: undefined })), log: [], ev: [], flags: {}, boat: { state: 'in' }, door: null, over: false, saved: [], lost: [], finds: new Set(), marks: new Set(), spoken: '', mic: 0, sc: null };
   const get = (id) => S.sigs.find(s => s.id === id), emit = (type, o = {}) => S.ev.push({ type, ...o }), note = (text) => { S.log.push([S.t, text]); };
   const live = (s) => S.t >= s.from && S.t < s.to && !s.gone;
   const find = (k) => { if (!S.finds.has(k)) { S.finds.add(k); emit('find', { k }); } };
@@ -28,13 +29,13 @@ LP.makeShift = () => {
     else call(0, 'Constance found them safe and very surprised. The coxswain would like a word with you some time.');
   }
   S.launch = (s) => {
-    if (S.boat.state !== 'in' || s.sent || !(s.heard.length > 1)) return false; s.sent = 1; S.boat = { state: 'out', to: s.id, out: S.t, there: S.t + 48, back: S.t + 104, bear: s.bear ?? 222 }; note(`Lifeboat sent to ${{ heron: 'Heron', ida: 'Ida Grey', false: 'Gannet', petrel: 'Petrel', gannet: 'Gannet', home: 'Gannet', oyster: 'Oystercatcher', chess: 'Far Light', chess2: 'Far Light', bingo: 'the bingo', chips: 'a hungry woman', forecast: 'the weather man', whale: 'a whale' }[s.id]}.`); emit('launch', { s });
-    if (s.may && s.id !== 'false') { s.lines = { heron: ['Boat’s coming? She’s coming! We’ll keep the lamp lit.', 'Heron, off Black Tooth. Three aboard. Still here.'], petrel: ['There’s a boat coming? Okay. Okay.', 'I’m counting. I got to four hundred.'], ida: ['She’s coming, lads. I can see her light.', 'It’s been so long since anybody came.'] }[s.id]; s.i = s.lt = s.got = 0; s.fresh = s.heard.length; }
+    if (S.boat.state !== 'in' || s.sent || !(s.heard.length > 1)) return false; s.sent = 1; S.boat = { state: 'out', to: s.id, out: S.t, there: S.t + 48, back: S.t + 104, bear: s.bear ?? 222 }; note(`Lifeboat sent to ${LP.BOATS[s.id]}.`); emit('launch', { s });
+    if (s.may && s.id !== 'false') { s.lines = LP.COMING[s.id]; s.i = s.lt = s.got = 0; s.fresh = s.heard.length; }
     if (s.id === 'false') { s.lines = ['Thank you.', 'Thank you. Thank you. Thank you.']; s.i = s.lt = 0; } return true;
   };
   S.report = (s) => {
     if (s.told || !(s.heard.length > 1)) return false; s.told = 1; note(`Reported ${s.f} kHz to Command.`); emit('report', { s });
-    const r = { num1: 'Numbers. Good. Do not try to read them.', num2: 'She used your station’s name. Interesting. Do not read them.', ida: 'I gave you an order about the Ida Grey. It was a short order.', false: 'Then you noticed. The last one did not. Do not send. Do not speak to it.', self: 'There is nothing on that frequency. There is nobody else on Skerry Nine. Leave the set on.', heron: 'Command does not run the lifeboat. You do.', petrel: 'Command does not run the lifeboat. You do.', aurora: 'We have been looking for that transmitter for thirty years. Did you like the song?', bingo: 'We know about the bingo. We have a card.', chess: 'Marlow still owes us a bishop. Carry on.', chess2: 'He has won eleven games against you. You started tonight.', whale: 'That is a whale. Whales are not a matter for Command. Yet.', chips: 'Did you take the order? One should always take the order.', forecast: 'There has been no forecast since March. What did it say about me?', constance: 'Four, you say. The register says three. Keep your door shut.' }[s.id] || 'A fishing boat. How thorough of you.';
+    const r = LP.REPORTS[s.id] || LP.REPORTS.other;
     S.flags['r_' + s.id] = 1; if (['num1', 'num2', 'false', 'constance'].includes(s.id)) S.flags.good = (S.flags.good || 0) + 1; call(2, r); if (S.flags.r_num1 && S.flags.r_num2) find('numbers'); return true;
   };
   /* you speak first. Whatever comes back waits until you have finished */
@@ -43,7 +44,7 @@ LP.makeShift = () => {
     if (S.sc) return pick(k); const o = s.opts?.[k]; if (!o || s.said || !s.heard.length) return false; const F = S.flags; s.said = o[2]; F[`${s.id}_${o[2]}`] = 1; s.more = o[3];
     note({ sing: 'Sang to a whale.', breath: 'Held the key and said nothing.' }[o[2]] || `I said, “${o[0]}”`); s.lines = s.id === 'bingo' ? house() : o[1]; s.i = s.got = 0; s.fresh = s.heard.length; speak(s, o[0]);
     if (F.ida_kind) { find('ida'); if (s.id === 'ida') { s.more = null; s.to = Math.min(s.to, S.t + 14); } if (F.chips_order) find('shillings'); } if (s.id === 'false') { F.voice = 1; find('echo'); } if (s.id === 'self') F.selfAnswered = 1;
-    if (F.constance_count) find('count'); if (F.oyster_pigeon) find('pigeon'); if (F.aurora_cheer) find('request'); return true;
+    if (F.row_ask || F.row_breath) find('row'); if (s.id === 'watch') find('watch'); if (F.orbit_here) find('orbit'); if (F.constance_count) find('count'); if (F.oyster_pigeon) find('pigeon'); if (F.aurora_cheer) find('request'); return true;
   };
   S.phoned = (o) => { S.flags['ring_' + o[2]] = 1; note(`I said, “${o[0]}”`); S.spoken = o[0]; if (o[2] === 'egg') find('egg'); };
   /* ---- the opening: one conversation at a time, and it waits for you ---- */
@@ -78,7 +79,7 @@ LP.makeShift = () => {
       if (was < s.from && S.t >= s.from) { if (s.id === 'self') selfLines(); s.when?.(S, s); emit('new', { s }); }
       if (was < s.to && S.t >= s.to) { emit('gone', { s }); if (['heron', 'petrel'].includes(s.id) && !s.sent) drown(s.id); if (s.id === 'heron' && !s.sent) S.doorAt = 200; }
       if (!live(s) || !s.lines.length) continue; const c = clarity(s); s.lt += dt; if (c > .5 && s.lt > 0) s.got += dt;
-      if (s.lt >= length(s)) { const x = line(s); if (s.got > length(s) * .55 && x !== '♪' && s.heard[s.heard.length - 1] !== x && !s.heard.slice(s.fresh || 0).includes(x)) { s.heard.push(x); emit('heard', { s, x }); } s.i = (s.i + 1) % s.lines.length; s.lt = s.got = 0; if (!s.i) { s.lt = s.said && !s.more ? -9 : -1.6; if (s.more) { s.opts = s.more; s.more = s.said = null; } } if (s.id === 'chess2' && S.flags.chess_play && s.heard.length) find('mate'); }
+      if (s.lt >= length(s)) { const x = line(s); if (s.got > length(s) * .55 && x !== '♪' && s.heard[s.heard.length - 1] !== x && !s.heard.slice(s.fresh || 0).includes(x)) { s.heard.push(x); if (/the gas on/.test(x)) find('gas'); emit('heard', { s, x }); } s.i = (s.i + 1) % s.lines.length; s.lt = s.got = 0; if (!s.i) { s.lt = s.said && !s.more ? -9 : -1.6; if (s.more) { s.opts = s.more; s.more = s.said = null; } } if (s.id === 'chess2' && S.flags.chess_play && s.heard.length) find('mate'); }
       if (s.bearing === undefined && c > .3) { if (s.bear === null) { if (s.turned > 130) { s.bearing = null; emit('bearing', { s }); } } else if (LP.gap(S.loop, s.bear) < 7) { s.fix = (s.fix || 0) + dt; if (s.fix > .5) { s.bearing = s.bear; emit('bearing', { s }); } } else s.fix = 0; }
     }
     const at = (m) => was < m && S.t >= m; if (at(250)) call(0, LP.RING.text, LP.RING.opts); if (at(272) && S.flags.ham) call(2, 'I am told a ham has been won on this frequency. Explain the ham.');
@@ -100,6 +101,8 @@ LP.makeShift = () => {
     add(F.door === 'open' && !safe('the Heron'), '!', 'Wet footprints at Skerry Nine', 'They go in at the door. Nobody has found any coming out.'); add(F.door === 'ham', '+', 'Ham accepted', 'A visitor to Skerry Nine left quietly with a ham and went back into the sea. “Lovely manners,” said a pigeon.');
     add(F.ida_kind, '+', 'Sisters silent for first time since 1961', 'Nobody heard the Ida Grey at two o’clock. Several old men in St Orrin stood outside to listen to nobody hearing her.'); add(S.finds.has('shillings'), '+', 'Chip shop paid in old money', 'Five fish suppers, left on the rocks at the Sisters. The plates came back washed, with three shillings and a tip.');
     add(F.chips_order && !F.ida_kind, '', 'Fish supper found on sea', 'Two cod, one haddock and a mushy peas, still hot. Police are keeping an open mind and a fork.'); add(F.voice, '!', 'Operator rings harbour, says all is well', 'St Orrin had a call at four from Skerry Nine. The voice was the operator’s. The operator did not make it.');
+    add(F.row_yes, '!', 'Baby heard in nine-mile radius', 'A couple in St Orrin say the radio hut heard it too. The registrar has no record of a baby. The registrar has asked not to be rung again.'); add(F.row_no, '', 'Operator hears nothing', 'A woman in St Orrin wishes to thank Skerry Nine for not hearing what her husband hears.'); add(S.finds.has('gas'), '+', 'Man saved by wife', 'He smelled the gas in time. She has been dead two years on Sunday. There was cake.'); add(S.finds.has('watch'), '!', 'Skerry Nine has one window', 'The builder is certain. He was asked twice.');
+    add(F.orbit_here && !F.off, '+', 'One light still on', 'A man who was asked to count them says there is one left, on the coast. He would not say one what. He waved.'); add(F.orbit_here && F.off, '-', 'Last light goes out', 'It went out at five. Somebody a long way up had only just found it.');
     add(F.ham, '+', 'Skerry Nine wins ham', 'It was in the cupboard. It has always been in the cupboard.'); add(F.bingo_house && !S.finds.has('house'), '!', 'False house rocks lighthouse bingo', 'Eleven keepers have written to this newspaper. One used capitals throughout.'); add(S.finds.has('mate'), '', 'Chess match ends after twenty years', 'Far Light resigns. “She went to the window,” said the keeper. “You can’t teach that.”'); add(F.whale_hush, '', 'Whale upset', 'It is not angry. It is just disappointed.');
     add(F.oyster_pigeon, '', 'Pigeon has little radio', 'It declined to comment, at length.'); add(F.ring_egg, '!', 'Two Vespers, one egg', 'A caller to Skerry Nine could not say what she had for tea. The real one had egg, and would like that noted.'); add(F.aurora_cheer, '', 'Cheerful record played', 'Residents are asked to stay calm.'); add(F.off, '!', 'Set found warm', 'The operator switched it off at five. Vesper says it was talking when she came in.');
     if (A.length < 3) add(1, '', 'Marks on door', 'They are at about the height of a hand. There was a wind, says the harbour. There was no wind.'); if (A.length < 3) add(1, '', 'Weather', 'Some.');
