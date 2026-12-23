@@ -88,6 +88,10 @@ CI rebuilds, fails if the committed pages drift from source, and runs all of the
 radio. Tune in, turn the loop to see where a voice is really coming from, check it against the
 register, and decide who gets the only lifeboat. Source is in `src/night/`.
 
+The hut answers back: the lamp, the kettle, Marlow's coat and a pigeon can all be used, and small
+choices come back later in the night. The morning paper reports what you did, and 19 secrets are
+kept in the browser between nights.
+
 ---
 
 # The Listening Post
