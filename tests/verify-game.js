@@ -6,6 +6,7 @@ const R = path.resolve(__dirname, '..'), url = (f) => 'file://' + path.join(R, f
 let fails = 0;
 const check = (n, ok, d = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${n}${d ? '  — ' + d : ''}`); if (!ok) fails++; };
 const st = (p) => p.evaluate(() => { const h = (i) => document.getElementById(i).hidden; return { title: !h('title'), call: !h('call'), play: !h('play'), card: h('card') ? '' : document.getElementById('cardtitle').textContent, lvl: NG.sim && NG.sim.L.id }; });
+const sees = (p, f, a) => p.waitForFunction(f, a, { timeout: 15000 }).then(() => true, () => false);
 const until = async (p, f, ms = 15000) => { const t = Date.now(); let s; do { s = await st(p); if (f(s)) return s; await p.waitForTimeout(80); } while (Date.now() - t < ms); return s; };
 const talk = async (p) => { const t = Date.now(); let s = await st(p); while (Date.now() - t < 20000 && (s.call || (!s.play && !s.card && !s.title))) { await p.keyboard.press('Enter'); await p.waitForTimeout(90); s = await st(p); } return s; };
 
@@ -21,10 +22,11 @@ const talk = async (p) => { const t = Date.now(); let s = await st(p); while (Da
     await p.keyboard.press('Enter');
     let s = await until(p, (x) => x.call); check('the operation opens with a call', s.call);
     s = await talk(p); check('the call hands over to Deck Nine', s.play && s.lvl === 'deck', JSON.stringify(s));
-    const x0 = await p.evaluate(() => NG.sim.player.x); await p.keyboard.down('d'); await p.waitForTimeout(900); await p.keyboard.up('d');
-    check('D walks', await p.evaluate((x) => NG.sim.player.x > x + .4, x0));
-    await p.keyboard.press('e'); await p.waitForTimeout(250);
-    check('seek lands on a voice', await p.evaluate(() => !!NG.sim.lock));
+    const x0 = await p.evaluate(() => NG.sim.player.x); await p.keyboard.down('d');
+    /* wait on the game, not the clock: a software renderer runs it slower than life */
+    check('D walks', await sees(p, (x) => NG.sim.player.x > x + .4, x0)); await p.keyboard.up('d');
+    await p.keyboard.press('e');
+    check('seek lands on a voice', await sees(p, () => !!NG.sim.lock));
     await p.keyboard.press('Escape'); s = await until(p, (x) => x.card); const t = await p.evaluate(() => NG.sim.t); await p.waitForTimeout(300);
     check('Escape pauses the simulation', !!s.card && await p.evaluate((q) => NG.sim.t === q, t)); await p.keyboard.press('Escape'); await until(p, (x) => !x.card);
     await p.evaluate(() => { const S = NG.sim, g = S.guards[0]; S.grace = 0; g.x = S.player.x + .6; g.z = S.player.z; g.a = Math.PI; });
@@ -41,6 +43,14 @@ const talk = async (p) => { const t = Date.now(); let s = await st(p); while (Da
     s = await until(p, (x) => x.card || x.title); if (!s.title) { await p.keyboard.press('Enter'); s = await until(p, (x) => x.title); }
     check('an ending is filed and the title remembers it', s.title && await p.evaluate(() => Object.keys(NG.store.get('save').endings || {}).length > 0));
     await p.context().close();
+  };
+  /* a 240 Hz display draws several frames per simulation step; a tap must wait for one */
+  const fast = async () => {
+    const c = await b.newContext({ viewport: { width: 320, height: 200 } }), p = await c.newPage(); p.on('pageerror', (e) => errs.push('fast: ' + e.message));
+    await p.addInitScript(() => { let cb = null, now = 0; window.requestAnimationFrame = (f) => { cb = f; return 1; }; window.__tick = (n) => { while (n--) { const f = cb; now += 1000 / 240; f(now); } }; });
+    await p.goto(url('index.html')); await p.waitForTimeout(400);
+    const got = await p.evaluate(() => { NG.test = 1; NG.go.mount(NG.LEVELS[0]); __tick(9); const S = NG.sim, step = S.step; let n = 0; S.step = (dt, i) => { if (i.key) n++; return step(dt, i); }; for (let i = 0; i < 12; i++) { dispatchEvent(new KeyboardEvent('keydown', { key: ' ' })); dispatchEvent(new KeyboardEvent('keyup', { key: ' ' })); __tick(5); } return n; });
+    check('no tap is lost on a 240 Hz screen', got === 12, `${got} of 12 arrived`); await c.close();
   };
   const phones = async () => {
     for (const [n, w, h] of [['portrait', 390, 664], ['landscape', 750, 342]]) {
@@ -64,7 +74,7 @@ const talk = async (p) => { const t = Date.now(); let s = await st(p); while (Da
     const s = await p.evaluate(() => ({ phase: LP.mission.phase, active: LP.mission.active, codec: document.getElementById('codec').hidden, w: document.documentElement.scrollWidth <= innerWidth }));
     check('its own mission starts, answers, and leaves the dial free', s.active && s.phase === 'acquire' && s.codec && s.w, JSON.stringify(s)); await p.context().close();
   };
-  await Promise.all([campaign(), phones(), single(), receiver()]);
+  await Promise.all([campaign(), fast(), phones(), single(), receiver()]);
   check('no page or console errors anywhere', !errs.length, errs.slice(0, 4).join(' | '));
   await b.close(); console.log(fails ? `\n${fails} CHECK(S) FAILED` : '\nALL GAME CHECKS PASSED'); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error('HARNESS FAILURE:', e); process.exit(2); });

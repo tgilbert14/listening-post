@@ -1574,13 +1574,13 @@ NG.ui = (() => {
     const d = Math.min(devicePixelRatio || 1, 2), w = Math.max(2, Math.round(innerWidth * d)), h = Math.max(2, Math.round(innerHeight * d)); if (glass.width !== w || glass.height !== h) { glass.width = w; glass.height = h; }
     const P = pad();
     if (S && playing() && !NG.hold) {
-      acc += dt; let first = gather(P); while (acc > 1 / 60 && !over) { S.step(1 / 60, first); acc -= 1 / 60; if (first.key || first.act || first.box || first.seek || first.tuneTo) first = { ...first, key: false, act: false, box: false, seek: 0, tuneTo: 0 }; }
+      acc += dt; /* taps are only spent on a frame that steps */ let first = acc > 1 / 60 ? gather(P) : null; while (acc > 1 / 60 && !over) { S.step(1 / 60, first); acc -= 1 / 60; if (first.key || first.act || first.box || first.seek || first.tuneTo) first = { ...first, key: false, act: false, box: false, seek: 0, tuneTo: 0 }; }
       react(); A.mood(S.alert === 'alert' || S.L.storm ? 2 : S.alert === 'caution' || S.boss || S.echo ? 1 : 0, root); if (over && done) { const o = over, f = done; done = null; state = 'end'; setTimeout(() => f(o), o.won ? 700 : 1100); }
       U.readout(S); U.tuner(S, t);
     } else if (state === 'title' && S) { S.player.inv = 9; S.step(dt, {}); S.events.length = 0; }
     view.desat = over && !over.won ? .85 : 0; view.talk = !$('call').hidden; scene.draw(dt, view); U.marks(state === 'title' || view.talk ? null : S, G, t); if (view.talk) U.scope(t); A.radio(playing() ? S : null);
     /* a struggling machine gets a coarser lens, not a slower game */
-    if (state === 'play' && raw < .2) { slow += raw > .024 ? 1 : -1.5; slow = Math.max(0, slow); if (slow > 120 && NG.res > .5) { NG.res -= .2; slow = 0; } }
+    if (state === 'play' && raw < 1) { slow += raw > .024 ? Math.min(8, raw * 60) : -1.5; slow = Math.max(0, slow); if (slow > 120 && NG.res > .5) { NG.res -= .2; slow = 0; } }
   }
 
   /* ---- the campaign ---- */
