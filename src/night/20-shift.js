@@ -12,7 +12,7 @@ LP.makeShift = (rnd = Math.random) => {
   const gain = (s) => s.bear == null ? 1 : floor(s) + (1 - floor(s)) * Math.max(0, Math.cos(LP.gap(S.loop, s.bear) * Math.PI / 180)) ** 3;
   const clarity = (s) => live(s) ? gain(s) * Math.exp(-(((S.f - s.f) / 1.1) ** 2)) : 0;
   const line = (s) => s.lines[s.i % s.lines.length] || '', length = (s) => { const x = line(s), q = LP.long(s.v, x); return q ? Math.max(1.5, q + .55) : x === '♪' ? 6 : 3; };
-  S.live = () => S.sigs.filter(live); S.gain = gain; S.clarity = clarity; S.line = line; S.length = length; S.get = get;
+  S.heart = 0; S.manner = () => S.heart >= 2 ? 'kind' : S.heart <= -2 ? 'cruel' : 'plain'; S.live = () => S.sigs.filter(live); S.gain = gain; S.clarity = clarity; S.line = line; S.length = length; S.get = get;
   S.best = () => { let b = null, c = .1; for (const s of S.sigs) { const q = live(s) ? Math.exp(-(((S.f - s.f) / 1.1) ** 2)) : 0; if (q > c) { c = q; b = s; } } return b; };
   const call = (who, text, opts) => { if (!S.over) emit('phone', { who, text, opts }); };
   /* the shift ends, the sea does not: settle whatever was still in the air */
@@ -39,9 +39,9 @@ LP.makeShift = (rnd = Math.random) => {
     S.flags['r_' + s.id] = 1; if (['num1', 'num2', 'false', 'marlow', 'constance'].includes(s.id)) S.flags.good = (S.flags.good || 0) + 1; call(2, r); if (S.flags.r_num1 && S.flags.r_num2) find('numbers'); return true;
   };
   /* you speak first. Whatever comes back waits until you have finished */
-  const speak = (s, text) => { const n = LP.mute(text) ? .3 : LP.long('you', text) + .35; s.lt = -n; S.mic = n; if (!LP.mute(text)) S.spoken = text; emit('said', { s, text }); };
+  const speak = (s, text) => { const n = LP.mute(text) ? .3 : .7 + text.length * .04; s.lt = -n; S.mic = n; if (!LP.mute(text)) S.spoken = text; emit('said', { s, text }); };
   S.answer = (s, k) => {
-    if (S.sc) return pick(k); const o = s.opts?.[k]; if (!o || s.said || !s.heard.length) return false; const F = S.flags; s.said = o[2]; F[`${s.id}_${o[2]}`] = 1; s.more = o[3];
+    if (S.sc) return pick(k); const o = s.opts?.[k]; if (!o || s.said || !s.heard.length) return false; const F = S.flags; s.said = o[2]; F[`${s.id}_${o[2]}`] = 1; S.heart += LP.HEART[`${s.id}_${o[2]}`] || 0; if (o[2] === 'mean' && s.id === 'petrel') s.to = Math.min(s.to, S.t + 12); s.more = o[3];
     note({ sing: 'Sang to a whale.', breath: 'Held the key and said nothing.' }[o[2]] || `I said, “${o[0]}”`); s.lines = s.id === 'bingo' ? house() : o[1]; s.i = s.got = 0; s.fresh = s.heard.length; speak(s, o[0]);
     if (F.ida_kind) { find('ida'); if (s.id === 'ida') { s.more = null; s.to = Math.min(s.to, S.t + 14); } if (F.chips_order) find('shillings'); } if (s.bait) { F.voice = 1; find('echo'); } if (s.id === 'self') F.selfAnswered = 1;
     if (F.row_ask || F.row_breath) find('row'); if (s.id === 'watch') find('watch'); if (F.orbit_here) find('orbit'); if (F.constance_count) find('count'); if (F.oyster_pigeon) find('pigeon'); if (F.aurora_cheer) find('request'); return true;
@@ -76,7 +76,7 @@ LP.makeShift = (rnd = Math.random) => {
   S.step = (dt) => { /* dt in real seconds */
     if (S.over) return; S.mic = Math.max(0, S.mic - dt); if (S.sc) { scene(dt); return; } const was = S.t; S.t += dt / LP.PACE;
     for (const s of S.sigs) {
-      if (was < s.from && S.t >= s.from) { if (s.id === 'self') selfLines(); s.when?.(S, s); emit('new', { s }); }
+      if (was < s.from && S.t >= s.from) { if (s.id === 'self') selfLines(); if (s.id === 'petrel') s.to += S.manner() === 'kind' ? 16 : S.manner() === 'cruel' ? -12 : 0; if (s.id === 'chorus' && LP.MANNER[S.manner()][2]) s.lines.push(LP.MANNER[S.manner()][2]); s.when?.(S, s); emit('new', { s }); }
       if (was < s.to && S.t >= s.to) { emit('gone', { s }); if (['heron', 'petrel'].includes(s.id) && !s.sent) drown(s.id); if (s.id === 'heron' && !s.sent) S.doorAt = 200; }
       if (!live(s) || !s.lines.length) continue; const c = clarity(s); s.lt += dt; if (c > .5 && s.lt > 0) s.got += dt;
       if (s.lt >= length(s)) { const x = line(s); if (s.got > length(s) * .55 && x !== '♪' && s.heard[s.heard.length - 1] !== x && !s.heard.slice(s.fresh || 0).includes(x)) { s.heard.push(x); if (/the gas on/.test(x)) find('gas'); if (s.id === 'marlow') find('marlow'); emit('heard', { s, x }); } s.i = (s.i + 1) % s.lines.length; s.lt = s.got = 0; if (!s.i) { s.lt = s.said && !s.more ? -9 : -1.6; if (s.more) { s.opts = s.more; s.more = s.said = null; } } if (s.id === 'chess2' && S.flags.chess_play && s.heard.length) find('mate'); }

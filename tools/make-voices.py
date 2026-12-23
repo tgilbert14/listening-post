@@ -12,7 +12,7 @@ Nothing here runs in the browser or in the build."""
 import sys, os, re, json, hashlib, subprocess
 from concurrent.futures import ProcessPoolExecutor
 # voice: (model speaker, speed, pitch)
-CAST = {'wil': (26, 1.0, 1.0), 'mar': (18, .9, .9), 'deep': (18, .8, .78), 'you0': (24, 1.0, .97), 'you1': (23, 1.0, 1.0), 'low': (27, .98, .9), 'mid': (25, 1.14, 1.0), 'cox': (11, 1.0, .95), 'num': (21, .8, .97), 'high': (20, 1.06, 1.07),
+CAST = {'wil': (26, 1.0, 1.0), 'mar': (18, .9, .9), 'deep': (18, .8, .78), 'low': (27, .98, .9), 'mid': (25, 1.14, 1.0), 'cox': (11, 1.0, .95), 'num': (21, .8, .97), 'high': (20, 1.06, 1.07),
         'wife': (9, .98, .98), 'hus': (16, .92, .95), 'wid': (13, .86, .88), 'joan': (20, .9, .94), 'harb': (12, .92, .96), 'priest': (17, .86, .94), 'wha': (6, .92, 1.0), 'whb': (6, .92, .82), 'jean': (4, 1.04, .97), 'dot': (7, 1.0, 1.05), 'blok': (18, 1.02, .97),
         'ann': (14, .94, .92), 'orb': (15, .88, 1.0),
         'chess': (19, .95, 1.02), 'old': (26, .84, .86), 'dj': (6, .86, .95), 'chip': (2, 1.04, 1.06), 'crab': (21, 1.08, 1.05), 'cast': (24, .88, .9), 'child': (23, .98, 1.24), 'cmd': (26, .94, .93)}

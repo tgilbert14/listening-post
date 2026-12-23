@@ -137,7 +137,7 @@ ${nread('night.css')}
 <body>
 ${nread('night.html')}
 <script>
-globalThis.LP = { CAST: '${nimg('cast.jpg')}', ART: { key: '${nimg('key.jpg')}', tape: '${nimg('tape.jpg')}' }, SFX: ${JSON.stringify(Object.fromEntries(fs.readdirSync(path.join(SRC, 'night/sfx')).sort().map((f) => [f.replace('.mp3', ''), fs.readFileSync(path.join(SRC, 'night/sfx', f)).toString('base64')])))}, CLIPS: ${JSON.stringify(JSON.parse(nread('voices.json')))}, TAPE: '${fs.readFileSync(path.join(SRC, 'night/voices.mp3')).toString('base64')}' };
+globalThis.LP = { ART: { key: '${nimg('key.jpg')}', tape: '${nimg('tape.jpg')}' }, SFX: ${JSON.stringify(Object.fromEntries(fs.readdirSync(path.join(SRC, 'night/sfx')).sort().map((f) => [f.replace('.mp3', ''), fs.readFileSync(path.join(SRC, 'night/sfx', f)).toString('base64')])))}, CLIPS: ${JSON.stringify(JSON.parse(nread('voices.json')))}, TAPE: '${fs.readFileSync(path.join(SRC, 'night/voices.mp3')).toString('base64')}' };
 ${['10-story', '20-shift', '30-sound', '40-room', '50-main'].map((f) => nread(f + '.js')).join('\n\n')}
 </script>
 </body>
