@@ -24,7 +24,7 @@ LP.makeShift = (rnd = Math.random) => {
     if (get(id)?.bait) { b.state = 'lost'; S.lost.push(['the Constance', 5]); S.flags.boatLost = 1; call(0, LP.GONE[id]); return; }
     b.at = 'there';
     if (id === 'heron') { find('heron'); S.saved.push(['the Heron', 3]); const s = { id: 'constance', f: 6602, from: S.t, to: S.t + 38, bear: 305, v: 'cox', bed: 'engine', say: 'The lifeboat', lines: ['Constance to Skerry Nine. We have them.', 'Heron’s gone down but we got all four off. Cold, but talking.', 'We’ll put them in at your slip. They can walk up and get warm.', 'Leave the door on the latch, would you?'], heard: [], i: 0, lt: 0, got: 0, turned: 0, opts: [['Constance, say again. How many?', ['Four. I counted them in myself.', '...There were four of them.'], 'count']] }; S.sigs.push(s); emit('new', { s }); S.doorAt = S.t + 44; }
-    else if (id === 'petrel') { find('petrel'); S.saved.push(['the Petrel', 2]); call(0, 'St Orrin rang. Constance has the Petrel in tow. A man with a split head and a girl of nine who won’t let go of the radio. Well done, you.'); }
+    else if (id === 'petrel') { find('petrel'); S.saved.push(['the Petrel', 2]); call(0, 'St Orrin called. Constance has the Petrel in tow. A man with a split head and a girl of nine who won’t let go of the radio. Good work.'); }
     else if (id === 'ida') call(0, 'Constance says there’s nothing on the Sisters. Flat water. They brought back a lifejacket. It’s stencilled 1961 and it’s still wet.');
     else call(0, 'Constance found them safe and very surprised. The coxswain would like a word with you some time.');
   }
@@ -34,8 +34,8 @@ LP.makeShift = (rnd = Math.random) => {
     if (s.bait) { s.lines = ['Thank you.', 'Thank you. Thank you. Thank you.']; s.i = s.lt = 0; } return true;
   };
   S.report = (s) => {
-    if (s.told || !(s.heard.length > 1)) return false; s.told = 1; note(`Reported ${s.f} kHz to Command.`); emit('report', { s });
-    const r = LP.REPORTS[s.id] || LP.REPORTS.other;
+    if (s.told || !(s.heard.length > 1)) return false; s.told = 1; note(`Asked Command about ${s.f} kHz.`); emit('report', { s });
+    const r = LP.REPORTS[s.id] || LP.REPORTS.other; s.reply = r;
     S.flags['r_' + s.id] = 1; if (['num1', 'num2', 'false', 'marlow', 'constance'].includes(s.id)) S.flags.good = (S.flags.good || 0) + 1; call(2, r); if (S.flags.r_num1 && S.flags.r_num2) find('numbers'); return true;
   };
   /* you speak first. Whatever comes back waits until you have finished */
@@ -71,15 +71,17 @@ LP.makeShift = (rnd = Math.random) => {
   };
   S.off = () => { if (S.over) return; S.flags.off = 1; find('off'); note('Switched the set off.'); finish(); };
   function selfLines() {
-    const own = S.log.filter(q => !/^Reported/.test(q[1])), pick = own.length > 4 ? [own[0], ...own.slice(-3)] : own; get('self').lines = ['Skerry Nine. Night log.', ...pick.map(([t, x]) => `${LP.HOURS[Math.floor(23 + t / 60) % 24]} ${x}`), ...(own.length ? [] : ['Did nothing. Heard everything.']), ...(S.flags.letIn ? ['One visitor. Still here.'] : []), 'One minute to five. Operator turned round.'];
+    const own = S.log.filter(q => !/^(Reported|Asked Command)/.test(q[1])), pick = own.length > 4 ? [own[0], ...own.slice(-3)] : own; get('self').lines = ['Skerry Nine. Night log.', ...pick.map(([t, x]) => `${LP.HOURS[Math.floor(23 + t / 60) % 24]} ${x}`), ...(own.length ? [] : ['Did nothing. Heard everything.']), ...(S.flags.letIn ? ['One visitor. Still here.'] : []), 'One minute to five. Operator turned round.'];
   }
   S.step = (dt) => { /* dt in real seconds */
     if (S.over) return; S.mic = Math.max(0, S.mic - dt); if (S.sc) { scene(dt); return; } const was = S.t; S.t += dt / LP.PACE;
     for (const s of S.sigs) {
       if (was < s.from && S.t >= s.from) { if (s.id === 'self') selfLines(); if (s.id === 'home' && (S.flags.gannet_cold || S.flags.gannet_mean)) { s.to = s.from; continue; } if (s.id === 'petrel') s.to += S.manner() === 'kind' ? 16 : S.manner() === 'cruel' ? -12 : 0; if (s.id === 'chorus' && LP.MANNER[S.manner()][2]) s.lines.push(LP.MANNER[S.manner()][2]); s.when?.(S, s); emit('new', { s }); }
       if (was < s.to && S.t >= s.to) { emit('gone', { s }); if (['heron', 'petrel'].includes(s.id) && !s.sent) drown(s.id); if (s.id === 'heron' && !s.sent) S.doorAt = 200; }
-      if (!live(s) || !s.lines.length) continue; const c = clarity(s); s.lt += dt; if (c > .5 && s.lt > 0) s.got += dt;
-      if (s.lt >= length(s)) { const x = line(s); if (s.got > length(s) * .55 && x !== '♪' && s.heard[s.heard.length - 1] !== x && !s.heard.slice(s.fresh || 0).includes(x)) { s.heard.push(x); if (/the gas on/.test(x)) find('gas'); if (s.id === 'marlow') find('marlow'); emit('heard', { s, x }); } s.i = (s.i + 1) % s.lines.length; s.lt = s.got = 0; if (!s.i) { s.lt = s.said && !s.more ? -9 : -1.6; if (s.more) { s.opts = s.more; s.more = s.said = null; } } if (s.id === 'chess2' && S.flags.chess_play && s.heard.length) find('mate'); }
+      if (!live(s) || !s.lines.length) continue; const c = clarity(s), P = LP.PEOPLE[s.id]; let held = false;
+      if (P && s.heard.length) { if (c < .15) { s.awayT = (s.awayT || 0) + dt; held = s.lt <= 0 || s.awayT > 4; if (held) s.lt = Math.min(s.lt, 0); } else if (c > .5) { if (s.awayT > 9) { const b = (s.backs ||= [...P.back]).shift(); if (b) { s.lines = [...s.lines]; s.lines.splice(s.i % s.lines.length, 0, b); s.i %= s.lines.length; s.lt = -.7; s.got = 0; } } s.awayT = 0; } }
+      if (!held) s.lt += dt; if (c > .5 && s.lt > 0) s.got += dt;
+      if (s.lt >= length(s)) { const x = line(s); if (s.got > length(s) * .55 && x !== '♪' && x !== '...' && s.heard[s.heard.length - 1] !== x && !s.heard.slice(s.fresh || 0).includes(x)) { s.heard.push(x); if (/the gas on/.test(x)) find('gas'); if (s.id === 'marlow') find('marlow'); emit('heard', { s, x }); } s.i = (s.i + 1) % s.lines.length; s.lt = s.got = 0; if (!s.i) { s.lt = s.said && !s.more ? -9 : -1.6; if (s.more) { s.opts = s.more; s.more = s.said = null; } else if (P) { const un = s.lines.filter(q => q !== '♪' && q !== '...' && !s.heard.includes(q)); if (un.length) s.lines = un; else { const w = (s.sent ? (s.sents ||= [...(P.sent || [])]) : (s.waits ||= [...P.wait])).shift(); s.lines = [w || '...']; s.lt = w ? -5 : -10; } } } if (s.id === 'chess2' && S.flags.chess_play && s.heard.length) find('mate'); }
       if (s.bearing === undefined && c > .3) { if (s.bear === null) { if (s.turned > 130) { s.bearing = null; emit('bearing', { s }); } } else if (LP.gap(S.loop, s.bear) < 7) { s.fix = (s.fix || 0) + dt; if (s.fix > .5) { s.bearing = s.bear; emit('bearing', { s }); } } else s.fix = 0; }
     }
     const at = (m) => was < m && S.t >= m; if (at(250)) call(0, LP.RING.text, LP.RING.opts); if (at(272) && S.flags.ham) call(2, 'I am told a ham has been won on this frequency. Explain the ham.');
