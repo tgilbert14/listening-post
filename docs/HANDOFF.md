@@ -1,4 +1,24 @@
-# Session handoff — The Listening Post
+# Session handoff
+
+*Updated 2026-12-23.*
+
+`index.html` is now **NIGHT GLASS**, a real-time 3D stealth game (`src/game/`). The shortwave set
+moved to `receiver.html` (`src/*.js`). The old command-deck mission was replaced by the game and
+its source removed; it is in git history.
+
+Not verified by a machine, so check by hand before a store release:
+
+- how it sounds (nobody has listened to the mix; the tests only prove it runs)
+- frame rate on a real GPU and a real phone (tests use a software renderer)
+- a physical gamepad
+- difficulty with real players (the bot proves each sector can be won, not that it is fun)
+
+`operator-comms*.png`, `codec-cast-crunch.png` and `field-scenes-crunch.png` are no longer used by
+either page. `codec-cast.png` is still the source for the baked portraits.
+
+---
+
+*Everything below is the July 2026 handoff for the receiver, kept as history.*
 
 *Written 2026-07-18 to preserve state across a credit/session boundary.*
 

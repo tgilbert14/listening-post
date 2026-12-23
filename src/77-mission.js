@@ -52,7 +52,6 @@ LP.mission = (() => {
     state.evidence.push(item);
     state.score += Number.isFinite(score) ? score : 120;
     renderEvidence();
-    if (state.mode === 'codec') LP.commandDeck?.syncEvidence?.(state.evidence);
     LP.audio?.cue?.('objective');
     return item;
   }
@@ -108,7 +107,7 @@ LP.mission = (() => {
   function updateSupport(who, status, key) {
     const raven = who === 'RAVEN';
     if (ui.supportName) ui.supportName.textContent = who;
-    if (ui.supportFrequency) ui.supportFrequency.textContent = raven ? '141.12' : who === '???' ? '---.--' : '140.85';
+    if (ui.supportFrequency) ui.supportFrequency.textContent = raven ? '151.94' : who === '???' ? '---.--' : '147.30';
     if (ui.supportNode) ui.supportNode.textContent = raven ? 'GROUND' : who === '???' ? 'NULL' : 'SKY';
     if (ui.supportStatus) ui.supportStatus.textContent = status || 'LIVE';
     if (ui.supportKey) ui.supportKey.textContent = key || 'NONE';
@@ -122,9 +121,8 @@ LP.mission = (() => {
   }
 
   function start({ intercepted = false, answered = false } = {}) {
-    const codecMode = !!LP.commandDeck;
     Object.assign(state, {
-      active: true, complete: false, phase: codecMode ? 'command' : 'acquire', mode: codecMode ? 'codec' : 'receiver',
+      active: true, complete: false, phase: 'acquire',
       startedAt: performance.now(), phaseAt: performance.now(),
       objectiveNo: 1, score: 500, suspicion: 0, alert: 'NORMAL', alerts: 0, evidence: [],
       lock: null, lockAt: 0, lastTune: performance.now(), lastTuneBurst: 0, tuneBursts: 0,
@@ -136,17 +134,16 @@ LP.mission = (() => {
     LP.easter?.setBox?.(false, false);
     if (ui.unknown) ui.unknown.classList.add('locked');
     if (ui.dossierSeed) ui.dossierSeed.textContent = `DAILY SEED ${state.seed} // IONOSPHERE LIVE`;
-    renderEvidence(); reflectAlert(true); setObjective(codecMode ? 'ANSWER THE PRIORITY CALL' : 'ACQUIRE ANY ACTIVE CARRIER AND HOLD', 1);
+    renderEvidence(); reflectAlert(true); setObjective('ACQUIRE ANY ACTIVE CARRIER AND HOLD', 1);
     updateSupport('VESPER', 'LIVE', 'NONE');
     if (ui.tacticalState) ui.tacticalState.textContent = 'SEARCHING';
     if (ui.tacticalDetail) ui.tacticalDetail.textContent = 'NO TRACE';
     if (ui.tacticalFoot) ui.tacticalFoot.innerHTML = '*PIGEON STATUS<br>UNCONFIRMED';
-    LP.commandDeck?.start?.({ intercepted, answered });
     setTimeout(() => {
-      if (!state.active || !['acquire', 'command'].includes(state.phase)) return;
+      if (!state.active || state.phase !== 'acquire') return;
       const line = intercepted
-        ? 'You answered before the call was transmitted. Do not mention that in the report. Choose an ingress route and question every instruction.'
-        : 'Operation Night Glass is live. Enter the relay, recover the control file, and answer priority calls. Command says this is routine, which is why I am concerned.';
+        ? 'You answered before the call was transmitted. Do not mention that in the report. Find a carrier, hold it, and question every instruction.'
+        : 'Operation Night Glass is live. Sweep the band, hold any carrier you find, and answer priority calls. Command says this is routine, which is why I am concerned.';
       showCall('VESPER', line, intercepted ? 'CALL RECEIVED -00:02' : 'MISSION START', {
         autoAnswer: answered,
         /* Let the 520 ms title handoff clear before the codec answers itself;
@@ -156,7 +153,7 @@ LP.mission = (() => {
         onChoice(value) {
           if (value === 'PIGEON') {
             addEvidence('FAUNA BULLETIN', 'COMMAND REFUSES TO DEFINE PIGEON');
-            setTimeout(() => showCall('RAVEN', 'The pigeon is not part of the mission. It has attended every briefing.', 'UNSOLICITED CLARIFICATION', { frequency: '141.12' }), 180);
+            setTimeout(() => showCall('RAVEN', 'The pigeon is not part of the mission. It has attended every briefing.', 'UNSOLICITED CLARIFICATION', { frequency: '151.94' }), 180);
           }
         },
       });
@@ -199,7 +196,7 @@ LP.mission = (() => {
       setTimeout(() => { if (state.phase === 'trace') setObjective(real, 3); }, 850);
     }, 600);
     showCall('RAVEN', 'Vesper will tell you to hold position. Do not. Spin the dial hard enough to expose whoever is following your VFO.', 'UNAUTHORIZED OVERRIDE', {
-      frequency: '141.12',
+      frequency: '151.94',
       choices: [{ label: 'FOLLOW RAVEN', value: 'RAVEN' }, { label: 'OBEY VESPER', value: 'VESPER' }],
       onChoice(value) {
         state.decision = value;
@@ -220,7 +217,7 @@ LP.mission = (() => {
       choices: [{ label: 'DEPLOY BOX', value: 'BOX' }, { label: 'QUESTION PROCUREMENT', value: 'REFUSE' }],
       onChoice(value) {
         if (value === 'BOX') LP.easter?.setBox?.(true, false);
-        else setTimeout(() => showCall('RAVEN', 'Procurement has entered the channel. Get in the box.', 'BUDGET EMERGENCY', { frequency: '141.12' }), 160);
+        else setTimeout(() => showCall('RAVEN', 'Procurement has entered the channel. Get in the box.', 'BUDGET EMERGENCY', { frequency: '151.94' }), 160);
       },
     });
   }
@@ -259,7 +256,7 @@ LP.mission = (() => {
     if (value === 'VESPER') {
       showCall('VESPER', 'High band. Nine-five-three-eight. The distress signal is not asking for help. Confirm that yourself.', 'FINAL OBJECTIVE', { key: 'EMBER' });
     } else {
-      showCall('RAVEN', 'Ground band. Three-three-eight-eight. The forecast contains coordinates for a room with no doors.', 'FINAL OBJECTIVE', { frequency: '141.12', key: 'MOTH' });
+      showCall('RAVEN', 'Ground band. Three-three-eight-eight. The forecast contains coordinates for a room with no doors.', 'FINAL OBJECTIVE', { frequency: '151.94', key: 'MOTH' });
     }
   }
 
@@ -273,7 +270,7 @@ LP.mission = (() => {
       ? 'You were never assigned to Operation Night Glass. Your log proves you completed it. Decide which fact to transmit.'
       : 'Command confirms your log is empty. I can see every entry. Decide whether to send it anyway.';
     showCall(who, line, 'FINAL TRANSMISSION', {
-      frequency: who === 'RAVEN' ? '141.12' : '140.85', corrupt: true,
+      frequency: who === 'RAVEN' ? '151.94' : '147.30', corrupt: true,
       choices: [{ label: 'TRANSMIT LOG', value: 'TRANSMIT' }, { label: 'BURN EVIDENCE', value: 'BURN' }],
       onChoice(value) {
         state.ending = value === 'TRANSMIT'
@@ -286,9 +283,9 @@ LP.mission = (() => {
 
   function rankFor(score, ending) {
     if (ending === 'POWER') return ['CARDBOARD', 'CORRUGATED NON-COMPLIANCE'];
-    if (score >= 1500 && state.alerts <= 1) return ['FOXHOUND', 'SILENT SPECTRUM OPERATIVE'];
-    if (score >= 1250) return ['GECKO', 'TACTICAL FREQUENCY SPECIALIST'];
-    if (score >= 950) return ['CAPYBARA', 'ACCEPTABLE LISTENING POSTURE'];
+    if (score >= 1500 && state.alerts <= 1) return ['EIGHTH LISTENER', 'SILENT SPECTRUM OPERATIVE'];
+    if (score >= 1250) return ['NIGHT SHIFT', 'TACTICAL FREQUENCY SPECIALIST'];
+    if (score >= 950) return ['GOOD EARS', 'ACCEPTABLE LISTENING POSTURE'];
     return ['PIGEON', 'COMPROMISED BY LOCAL FAUNA'];
   }
 
@@ -315,7 +312,6 @@ LP.mission = (() => {
     if (ui.debriefEnding) ui.debriefEnding.textContent = state.ending;
     if (ui.debriefSeed) ui.debriefSeed.textContent = `MISSION SEED ${state.seed} // REPORT TIMESTAMP ${new Date(LP.now() + 11000).toISOString().slice(11, 19)}Z`;
     LP.audio?.cue?.('complete');
-    LP.commandDeck?.missionEnded?.();
     setObjective('OPERATION COMPLETE // REPORT FILED', 8);
     setTimeout(() => {
       LP.comms?.hide?.();
@@ -338,7 +334,7 @@ LP.mission = (() => {
       evade: who === 'VESPER' ? 'Box. Stillness. Four seconds.' : 'The box is humiliating. That is why it works.',
       final: who === 'VESPER' ? 'Complete the marked acquisition.' : 'The last frequency is a choice disguised as an instruction.',
     };
-    showCall(who, lines[state.phase] || 'The mission file is changing faster than I can read it.', `MEMORY ${who === 'VESPER' ? '01' : '02'}`, { frequency: who === 'RAVEN' ? '141.12' : '140.85' });
+    showCall(who, lines[state.phase] || 'The mission file is changing faster than I can read it.', `MEMORY ${who === 'VESPER' ? '01' : '02'}`, { frequency: who === 'RAVEN' ? '151.94' : '147.30' });
   }
   function openComms() { contact(state.decision === 'RAVEN' ? 'RAVEN' : 'VESPER'); }
 
@@ -346,12 +342,11 @@ LP.mission = (() => {
     state.boxOn = !!on; state.boxAt = on ? performance.now() : 0;
     if (ui.boxStealth) ui.boxStealth.textContent = on ? 'CAMOUFLAGE INTEGRITY 00%' : 'CAMOUFLAGE INTEGRITY 00%';
     if (!state.active) return;
-    if (state.mode === 'codec') return;
     if (on) {
       state.lastTune = performance.now();
       if (ui.tacticalState) ui.tacticalState.textContent = 'CAMOUFLAGED';
       if (ui.tacticalDetail) ui.tacticalDetail.textContent = 'PROBABLY A BOX';
-      if (state.phase !== 'evade') showCall('RAVEN', 'You deployed the box without tactical need. Excellent initiative. Poor ventilation.', 'ITEM EQUIPPED', { frequency: '141.12' });
+      if (state.phase !== 'evade') showCall('RAVEN', 'You deployed the box without tactical need. Excellent initiative. Poor ventilation.', 'ITEM EQUIPPED', { frequency: '151.94' });
     } else if (state.phase === 'evade') {
       state.boxAt = 0; if (ui.tacticalState) ui.tacticalState.textContent = 'TRACE ACTIVE';
     }
@@ -386,16 +381,6 @@ LP.mission = (() => {
 
   function tick(dt, now) {
     if (!state.active || state.complete) return;
-    if (state.mode === 'codec') {
-      if (now - state.lastHud > 250) {
-        state.lastHud = now;
-        const t = stamp();
-        if (ui.clock) ui.clock.textContent = t;
-        if (ui.compactClock) ui.compactClock.textContent = t;
-        if (ui.compactTags) ui.compactTags.textContent = pad2(state.evidence.length);
-      }
-      return;
-    }
     const lock = LP.log?.lockedOn || null;
     if (lock !== state.lock) { state.lock = lock; state.lockAt = now; }
     const held = lock ? now - state.lockAt : 0;
@@ -431,23 +416,8 @@ LP.mission = (() => {
     if (!state.active) return null;
     return addEvidence(label, detail, score);
   }
-  function commandUpdate({ objective, no, suspicion, score, evidence } = {}) {
-    if (!state.active || state.mode !== 'codec') return;
-    if (objective) setObjective(objective, no);
-    if (Number.isFinite(suspicion)) setSuspicion(suspicion);
-    /* Evidence and its award are one transaction. Adding `score` first and
-       then calling addEvidence() used to award every codec discovery twice. */
-    if (evidence?.label) addEvidence(evidence.label, evidence.detail, score);
-    else if (Number.isFinite(score)) state.score += score;
-  }
-  function commandFinish(code, ending) {
-    if (state.mode !== 'codec') return;
-    if (ending) state.ending = ending;
-    finish(code);
-  }
   $('debrief-continue')?.addEventListener('click', () => {
     if (ui.debrief) ui.debrief.hidden = true;
-    LP.commandDeck?.archive?.();
     document.body.classList.add('free-listen');
     setObjective('FREE LISTENING // COMMAND CHANNEL CLOSED', 0);
     $('dial')?.focus();
@@ -459,7 +429,7 @@ LP.mission = (() => {
 
   LP.ticker.add(tick);
   return {
-    start, contact, openComms, onBox, noteTune, dialPanic, finish, noteEvidence, commandUpdate, commandFinish,
+    start, contact, openComms, onBox, noteTune, dialPanic, finish, noteEvidence,
     get active() { return state.active && !state.complete; },
     get phase() { return state.phase; },
     get tags() { return state.evidence.length; },

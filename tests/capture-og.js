@@ -1,38 +1,9 @@
-const { chromium } = require('playwright');
-const path = require('path');
-
-const ROOT = path.resolve(__dirname, '..');
-const URL = 'file://' + path.join(ROOT, 'index.html');
-
+/* Shoots og-card.jpg (1200x630) from the running game. */
+const { chromium } = require('playwright'), path = require('path'), R = path.resolve(__dirname, '..');
 (async () => {
-  const browser = await chromium.launch(process.env.CHROME_PATH
-    ? { executablePath: process.env.CHROME_PATH }
-    : {});
-  const page = await browser.newPage({
-    viewport: { width: 1200, height: 630 },
-    deviceScaleFactor: 1,
-  });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(URL);
-  await page.click('#mission-start');
-  /* The title click now answers the first call directly. Capture the new
-     playable camera-spine set piece rather than another generic codec panel. */
-  await page.getByRole('button', { name: 'ACKNOWLEDGE', exact: true }).waitFor({ state: 'visible', timeout: 5000 });
-  await page.getByRole('button', { name: 'ACKNOWLEDGE', exact: true }).click();
-  await page.getByRole('button', { name: /COOLANT PIPE/ }).click();
-  await page.getByRole('button', { name: /INCOMING CALL/ }).waitFor({ state: 'visible', timeout: 5000 });
-  await page.getByRole('button', { name: /INCOMING CALL/ }).click();
-  await page.getByRole('button', { name: 'TRUST RAVEN', exact: true }).click();
-  await page.waitForFunction(() => document.getElementById('command-deck')?.dataset.phase === 'crossing');
-  await page.waitForTimeout(180);
-  await page.screenshot({
-    path: path.join(ROOT, 'og-card.jpg'),
-    type: 'jpeg',
-    quality: 91,
-  });
-  await browser.close();
-  console.log('captured: og-card.jpg 1200x630');
-})().catch((error) => {
-  console.error('CAPTURE FAILURE:', error);
-  process.exit(1);
-});
+  const b = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto('file://' + path.join(R, 'index.html')); await p.waitForTimeout(700);
+  await p.evaluate(() => { NG.test = 1; NG.go.mount(NG.LEVELS[1]); const S = NG.sim; S.grace = 99; S.player.x = 14; S.player.z = 10; S.f = S.guards[0].f; }); await p.waitForTimeout(1200);
+  await p.evaluate(() => { document.getElementById('play').style.visibility = 'hidden'; document.getElementById('hud').hidden = true; document.getElementById('hud').style.display = 'none'; document.querySelector('canvas').style.transform = 'translateX(240px) scale(1.25)'; const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99;background:linear-gradient(90deg,#020709 270px,rgba(2,7,9,.72) 480px,rgba(2,7,9,0) 760px);padding:64px 60px;display:flex;flex-direction:column;justify-content:flex-end'; const l = document.querySelector('#title h1').cloneNode(true); l.style.cssText = 'font-size:150px;margin:0 0 22px'; const t = document.createElement('p'); t.textContent = 'The radio is your only weapon.'; t.style.cssText = 'font-size:29px;color:#e8efe9;margin:0'; d.append(l, t); d.id = 'title'; document.getElementById('title').id = ''; document.body.append(d); });
+  await p.waitForTimeout(900); await p.screenshot({ path: path.join(R, 'og-card.jpg'), type: 'jpeg', quality: 88 }); await b.close(); console.log('captured og-card.jpg');
+})();

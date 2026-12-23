@@ -86,7 +86,7 @@
       const count = LP.mission && LP.mission.active ? LP.mission.tags : new Set(LP.log.entries.map(x => x.id)).size;
       tags.textContent = String(count).padStart(2, '0');
     }
-    if (!idleCall && LP.engaged && !LP.commandDeck?.active && now - lastActivity > 45000) {
+    if (!idleCall && LP.engaged && now - lastActivity > 45000) {
       idleCall = true;
       call('???', 'You have been staring at static for forty-five seconds. Excellent. The simulation says you are ready for management.', 'WELLNESS CHECK');
     }

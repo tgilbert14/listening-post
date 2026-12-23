@@ -289,12 +289,6 @@
      and OS chords pass through untouched, and Enter/Space still belong to
      whatever chip is focused. */
   addEventListener('keydown', (e) => {
-    /* The command deck has its own arrow-key navigation and item shortcuts.
-       Keep the receiver's global map dormant until the operator deliberately
-       enters SIGINT LAB; otherwise one keypress both moves codec focus and
-       silently tunes the hidden VFO. */
-    if (document.body.classList.contains('command-mode')
-        && !document.body.classList.contains('signal-lab')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return; /* never hijack a chord */
     if (e.isComposing || e.keyCode === 229) return; /* mid-IME composition is not a shortcut (WCAG 2.1.4) */
     if (e.key === 'Escape' && !card.hidden) { showCard(false); return; }

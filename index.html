@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://tgilbert14.github.io/listening-post/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A lone operative with a radio pack creeps past torchlight on a rain-soaked offshore platform.">
+<meta property="og:image:alt" content="A lone operative with a radio pack creeps past torchlight on an offshore platform.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tgilbert14.github.io/listening-post/og-card.jpg">
 <link rel="canonical" href="https://tgilbert14.github.io/listening-post/">
@@ -87,6 +87,8 @@ kbd { font: inherit; font-weight: 700; color: var(--ink); background: var(--sig)
 @media (max-width: 760px) and (orientation: portrait) { .where b { font-size: 19px; } .where span { max-width: 42vw; font-size: 13px; } #alarm { font-size: 19px; } .meter s, #cells { width: 78px; } #call { flex-direction: column; justify-content: flex-end; align-items: stretch; } #callface { width: min(74vw, 40vh); align-self: center; } .calltext { flex: none; padding: 0 20px 26px; min-height: 45vh; } #calline { min-height: 5.6em; } .score { gap: 16px; } .score > b { font-size: 88px; } #bark .face { width: 58px; height: 58px; } #t-key, #t-box { bottom: 158px; } [data-t=next], [data-t=prev] { bottom: 258px; } #t-act { bottom: 328px; } #stick { bottom: 158px; } }
 @media (max-height: 460px) { #title { flex-direction: row; align-items: center; } #title header > p:first-child, #record { display: none; } h1 { font-size: 88px; } .tag { margin-top: 1em; } #calline { min-height: 0; font-size: 17px; } #callface { width: 74vh; } .calltext { min-height: 0; padding-bottom: 20px; } .touching #tuner { height: 44px; } #t-key { bottom: 22px; } #t-box { bottom: 22px; } [data-t=next], [data-t=prev] { bottom: 122px; } #t-act { bottom: 192px; } #stick { bottom: 40px; } .touching #radio { width: 40vw; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+#mainmenu a, #mainmenu button { white-space: nowrap; }
 
 </style>
 </head>
@@ -1626,7 +1628,7 @@ NG.ui = (() => {
     const over2 = async (f) => { await f(); title(); };
     const first = at ? go('Continue', NG.LEVELS[at].name, () => campaign(at)) : go('Start the operation', '', () => campaign(0)); if (at) go('Start over', '', () => campaign(0)); if (save.sector) go('Sectors', '', sectors);
     go('Numbers Floor', d ? `today: ${d.letter} ${d.score}` : 'a new one every day', daily); go('Tapes', `${save.tapes.length} of ${Object.keys(NG.TAPES).length}`, () => over2(() => U.tapes(save.tapes))); go('Controls', '', () => over2(U.controls)); go('Settings', '', () => over2(U.settings));
-    if (!NG.single) { const a = U.mk('a', '', 'The receiver'); a.href = 'receiver.html'; a.append(U.mk('small', '', 'a working shortwave set')); m.append(a); }
+    if (!NG.single) { const a = U.mk('a', '', 'The receiver'); a.href = 'receiver.html'; a.append(U.mk('small', '', 'shortwave set')); m.append(a); }
     $('record').textContent = save.rank ? `Last filed rank: ${save.rank}. Endings found: ${save.endings.length} of 3.` : 'Headphones recommended.'; first.focus({ preventScroll: true });
   }
   NG.res = 1; NG.go = { campaign, daily, title, save, mount: (L, o) => { mount(L, o); $('title').hidden = true; $('play').hidden = false; view = {}; state = 'play'; done = () => {}; U.reflect(); } }; title(); requestAnimationFrame(frame);

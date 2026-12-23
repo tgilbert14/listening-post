@@ -1,40 +1,92 @@
+# NIGHT GLASS
+
+**A stealth game where the radio is your only weapon.**
+
+![The operative keys a guard's headset in the coolant spine](og-card.jpg)
+
+**Play:** https://tgilbert14.github.io/listening-post/ (any browser with WebGL2, desktop or phone)
+
+You are alone on an offshore listening platform in the rain. You have no gun. You have a radio
+pack, and everything on the platform is listening to something. Find what it listens to, tune to
+it, and key the mic.
+
+| Tune to | Key the mic and |
+|---|---|
+| a guard | his headset screams and he is out of it for a few seconds. Less each time |
+| a camera | it loops |
+| a radio door | it opens, if a numbers station has told you its frequency |
+| a loudspeaker | everyone walks over to see who is there |
+| an Ear | the thing that hunts by sound goes deaf |
+
+Every transmission costs one of three cells and raises the **trace**. Fill the trace and they
+sweep the sector for you. Transmitting is the strongest thing you can do and the loudest.
+
+There is also a cardboard box. Thunder covers your footsteps. In one sector, something repeats
+everything you did eleven seconds ago. There is a pigeon, and you can report to it.
+
+- **Six sectors**, a boss you fight by out-talking him, and three endings
+- **The Numbers Floor**: a new generated floor every day, the same one for everybody, with a
+  result you can paste to a friend
+- **Ten tapes**, letter grades, a final rank, three difficulties
+- Keyboard, mouse, touch and gamepad. Reduced motion is respected
+- One HTML file of about 235 KB. No engine, no libraries, no audio files, no network calls
+
+## Controls
+
+| | Keyboard and mouse | Touch | Gamepad |
+|---|---|---|---|
+| Move / creep | `WASD`, hold `Shift` to creep | left stick, halfway to creep | left stick, `RT` |
+| Tune | `Q` / `E`, mouse wheel, or click a thing | arrows, or drag the dial | `LB` / `RB` |
+| Key the mic | `Space` | KEY | `A` |
+| Hush a guard from behind | `F` | HUSH | `X` |
+| Cardboard box | `B` | BOX | `Y` |
+| Pause / mute | `Esc` / `M` | II | `Start` |
+
+## Releasing it
+
+```
+node build.js --dist
+```
+
+`dist/index.html` is the whole game in one file that requests nothing. Zip it and upload it to
+itch.io as an HTML project ("This file will be played in the browser", 1280 x 720, fullscreen and
+mobile friendly on). `og-card.jpg` works as the cover. The Pages site is also an installable PWA.
+
+## How it is built
+
+`src/game/` concatenates in number order:
+
+| File | What it is |
+|---|---|
+| `10-core` `20-levels` `30-sim` | rules and maps. No DOM, so node can play them |
+| `40-gl` `45-scene` | the WebGL2 renderer and the models |
+| `50-audio` | every sound and all the music, synthesised |
+| `55-story` `60-ui` `70-main` | calls, menus, input, saving |
+
+The renderer casts torchlight by walking the same height grid the guards look along. If a torch
+is lighting you, its owner can see you. If you are in shadow, he cannot.
+
+`tools/make-assets.js` bakes the portraits and icons.
+
+## Tests
+
+```
+node tests/verify-sim.js      # map audits, rules, and a bot that plays every sector and 30 daily floors
+node build.js --dist && node tests/verify-game.js   # the game in a real browser
+node tests/verify-phase0.js   # receiver: state honesty, a11y, storage poisoning (also phase1-3)
+node tests/verify-regress.js  # receiver: the live paths static checks miss
+```
+
+CI rebuilds, fails if the committed pages drift from source, and runs all of them. See
+[`tests/README.md`](tests/README.md).
+
+---
+
 # The Listening Post
 
-**The call is for you.**
-**A tactical codec operation hidden inside a haunted shortwave receiver.**
-
-An interactive showcase by [Desert Data Labs](https://desertdatalabs.com), now rebuilt around
-**Operation Night Glass**: a compact, branching command-deck mission inspired by the visual and
-dramatic grammar of late-1990s and early-2000s stealth games. Answer priority calls, choose an
-infiltration route, decide which handler to trust, spoof an identity, break visual contact, and
-file an after-action report that may have been written before you arrived.
-
-The default experience is no longer a tuning exercise. It is a three-panel tactical interface:
-live surveillance feed, full codec console, and a dossier that records trace exposure and contradictory
-evidence. Four original low-poly contacts occupy the memory slots — Vesper, Raven, Director Zero,
-and a pigeon with implausible administrative clearance. Calls branch, ambient advice gets stranger,
-the commander notices the page around the mission, and the cardboard box remains objectively
-perfect camouflage.
-
-The director's-cut pass turns that atmosphere into play. A four-scene, deliberately crunchy
-surveillance atlas follows the operation from the rain-soaked relay through the coolant corridor,
-camera airlock, and impossible archive. The player must cross a live sweeping camera in three
-timed moves, or force an opening with a jammer, timing assist, or one-use **BOX CRAWL**. Trace now
-changes the scan rhythm and presentation. A priority call rings while the player is still inside
-the box; Director Zero later mirrors the operator portrait, quotes the viewport, remembers prior
-runs, and opens a future-dated **SAVE / DO NOT SAVE / TURN OFF CONSOLE** interruption. TRANSMIT,
-BURN, and PIGEON now end with different callers and visual states.
-
-The sound language is generated at runtime with WebAudio: contact-specific looping codec rings,
-handshake tones, text ticks, choice chirps, box thumps, alerts, save tones, and an adaptive mission
-bed that tightens with trace exposure. It all runs through the remembered sound and volume path.
-There are no sampled game sounds.
-
-The original receiver survives as the optional **SIGINT LAB** and as post-mission free listening.
-It is still rendered procedurally in canvas and WebAudio. One signal model drives both waterfall
-and sound, so what you see is what you hear: CW beats against the BFO, sideband flips the pitch
-sense, ionospheric conditions change with the day, and broadband lightning crosses the glass and
-speaker together.
+`receiver.html` is the original: a working shortwave set, and the one Vesper sits at. It has its
+own small mission, and afterwards you can simply listen. One signal model drives both the
+waterfall and the sound, so what you see is what you hear.
 
 The band is **inhabited**. Under the named stations runs an underbrush of dozens of minor
 signals — weak CW ragchews, drifting carriers, splatter — seeded fresh each day, never named,
@@ -84,25 +136,10 @@ exports as **ADIF** — the real amateur-radio interchange format, openable in a
 as a **QSL card** image. Log enough of the band and, once, every station keys the same sign-off
 in unison — the net acknowledging a new listener.
 
-The receiver **installs**: it is a PWA with a service worker, so you can add it to a home screen
-and it runs at 3 AM with the wire cut. A **volume** knob rides beside the chips, and its setting
+A **volume** knob rides beside the chips, and its setting
 is remembered.
 
-**Live:** https://tgilbert14.github.io/listening-post/
-
-## Mission controls
-
-| Verb | Pointer | Keys |
-|---|---|---|
-| Answer a priority call | ANSWER panel | `Enter` |
-| Choose a response or field action | response / action button | arrows, then `Enter` |
-| Cross a surveillance window | HOLD / MOVE / JAM / BOX CRAWL | arrows, then `Enter` |
-| Call Vesper / return from SIGINT | codec memory / RETURN button | `C` / `Esc` |
-| Equip the cardboard box | CARDBOARD / TYPE A | `B` |
-| Toggle generated sound | SOUND // ON/OFF | — |
-| Enter optional receiver | SIGINT LAB | — |
-
-## SIGINT lab controls
+### Receiver controls
 
 | Verb | Pointer | Keys |
 |---|---|---|
@@ -119,29 +156,10 @@ The keyboard map works from anywhere on the page, not just the dial. Every chip 
 with `aria-pressed` / `aria-expanded`; the dial is a real slider that speaks its frequency and any
 locked signal; a polite live region announces tuning, locks, and log entries.
 
-## Build & test
+**Developers:** append `?dev` to the receiver URL for a clock-warp slider with live flags for the
+day's seeded events. Night-only traffic is otherwise unauditable by day.
 
-```
-node build.js                 # src/ fragments -> index.html (+ fragment.html, headless)
-node tests/verify-phase0.js   # 17 checks: fling regression, state honesty, a11y, storage poisoning
-node tests/verify-phase1.js   # real ITA2 Baudot round-trip, 170 Hz shift, space weather
-node tests/verify-phase2.js   # the cipher decode, THE PIPS/JAMMER/WARNING, ADIF, retune
-node tests/verify-phase3.js   # Robot 36 frame law, the warp clock, the ?dev workshop
-node tests/verify-regress.js  # the live paths static checks miss (SSTV scheduler, ticker, ghost gate)
-node tests/verify-command.js  # codec mission branches, box, debrief, SIGINT lab, mobile reflow
-```
-
-Fragments concatenate in order: tokens → shell → command deck → body → boot → title → band →
-audio → waterfall → SSTV → WEFAX → interact → log → comms → Easter eggs → mission → command
-story → arrival. The build fails loudly if any `__PLACEHOLDER__` survives. CI
-(`.github/workflows/verify.yml`) rebuilds, fails on any drift from the committed `index.html`,
-and gates on all six suites. See [`tests/README.md`](tests/README.md).
-
-**Developers:** append `?dev` to the URL for a workshop bar — a clock-warp slider (night-only and
-rare-seeded traffic is otherwise unauditable by day) with live flags for the day's seeded events
-(K-index, flare, sporadic-E, jammer, echo night, and the rest). Real listeners never see it.
-
-## House rules it honors
+### House rules the receiver honours
 
 - THE JOURNEY IS VISUAL (and audible). The room holds one headline and a handful of chips;
   the only prose the fiction allows itself is what the stations transmit.

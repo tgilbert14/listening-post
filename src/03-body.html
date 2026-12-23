@@ -1,160 +1,26 @@
-<a class="sr-only skip" href="#command-deck">Skip to mission control</a>
+<a class="sr-only skip" href="#dial">Skip to the tuning dial</a>
 
 <section class="title-screen" id="title-screen" aria-labelledby="title-logo">
   <div class="title-grid" aria-hidden="true"></div>
   <div class="title-dossier">
     <p class="title-studio">DESERT DATA LABS // SIMULATION 02</p>
-    <p class="title-class">TOP SECRET · SIGNAL INTELLIGENCE</p>
-    <h1 id="title-logo">NIGHT<br>GLASS</h1>
-    <p class="title-genre">TACTICAL CODEC ACTION</p>
+    <p class="title-class">A WORKING SHORTWAVE SET</p>
+    <h1 id="title-logo">LISTENING<br>POST</h1>
+    <p class="title-genre">THREE BANDS · ONE PIGEON</p>
     <div class="title-mission">
-      <span>MISSION / 01</span>
+      <span>THE ROOM VESPER SITS IN</span>
       <strong>THE CALL IS FOR YOU</strong>
-      <small>Answer command. Choose an ingress. Question every instruction. Do not trust the pigeon.</small>
+      <small>Tune the band. Hold a carrier. Every station is transmitting right now. Do not trust the pigeon.</small>
     </div>
-    <button class="title-intercept" id="title-intercept" aria-label="Answer an incoming call on frequency 140.85">
-      <span>INCOMING CALL</span><strong>140.85</strong><small>PTT // UNKNOWN ORIGIN</small>
+    <button class="title-intercept" id="title-intercept" aria-label="Answer an incoming call on frequency 147.30">
+      <span>INCOMING CALL</span><strong>147.30</strong><small>PTT // UNKNOWN ORIGIN</small>
     </button>
     <button id="mission-start">ANSWER THE CALL <kbd>ENTER</kbd></button>
+    <a class="title-game" href="./">PLAY NIGHT GLASS, THE GAME</a>
     <p class="title-record" id="title-record" aria-live="polite"></p>
-    <p class="title-legal">UNAUTHORIZED LISTENING IS EXTREMELY ENCOURAGED · BUILD 140.85</p>
+    <p class="title-legal">UNAUTHORIZED LISTENING IS EXTREMELY ENCOURAGED · BUILD 147.30</p>
   </div>
 </section>
-
-<section class="command-deck" id="command-deck" aria-labelledby="ops-title" hidden>
-  <div class="ops-static" aria-hidden="true"></div>
-  <header class="ops-topbar">
-    <div>
-      <span class="ops-mark">DDL // FOX UNIT</span>
-      <h1 id="ops-title">NIGHT GLASS</h1>
-    </div>
-    <p><b id="ops-alert">NORMAL</b> · LIVE OPERATION · <time id="ops-clock">00:00</time></p>
-  </header>
-
-  <div class="ops-grid">
-    <aside class="ops-field" aria-labelledby="ops-field-title">
-      <div class="ops-section-head">
-        <span>01</span>
-        <div><small>TACTICAL DISPLAY</small><h2 id="ops-field-title">FIELD FEED</h2></div>
-      </div>
-      <div class="ops-camera" id="ops-camera" role="img" aria-label="Surveillance feed: offshore relay exterior">
-        <div class="ops-camera-image" aria-hidden="true"></div>
-        <i class="ops-camera-cone" id="ops-camera-cone" aria-hidden="true"></i>
-        <i class="ops-field-unit" id="ops-field-unit" aria-hidden="true"></i>
-        <div class="ops-camera-hud">
-          <span id="ops-camera-id">CAM 04 // LIVE</span>
-          <b id="ops-camera-state">NO VISUAL</b>
-        </div>
-        <div class="ops-crossing" id="ops-crossing" hidden>
-          <span>CAMERA SPINE <b id="ops-crossing-count">0 / 3</b></span>
-          <i><b id="ops-crossing-progress"></b></i>
-        </div>
-      </div>
-      <p class="ops-prompt" id="ops-action-prompt">AWAITING COMMAND CHANNEL</p>
-      <div class="ops-actions" id="ops-actions" aria-label="Available mission actions">
-        <button type="button" disabled><span>--</span>NO ACTIONS AVAILABLE<small>ANSWER THE CALL</small></button>
-      </div>
-      <div class="ops-feedline">
-        <span>CAM 04</span>
-        <strong id="ops-location">OFFSHORE RELAY // SUBLEVEL 2</strong>
-        <small id="ops-weather">VIS 12M · HUMIDITY 91% · PIGEON 1</small>
-      </div>
-    </aside>
-
-    <section class="ops-codec" aria-labelledby="ops-speaker">
-      <div class="ops-link">
-        <figure class="ops-portrait ops-caller face-vesper" id="ops-caller-portrait" aria-label="VESPER">
-          <figcaption id="ops-caller-label">VESPER</figcaption>
-        </figure>
-        <div class="ops-frequency">
-          <div class="ops-ptt"><b>PTT</b><span id="ops-call-state">STANDBY</span></div>
-          <div class="ops-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <strong id="ops-frequency">140.85</strong>
-          <small>▼ MEMORY &nbsp;&nbsp;&nbsp; ◀ SECURE ▶</small>
-        </div>
-        <figure class="ops-portrait ops-player" id="ops-player-portrait" aria-label="FIELD UNIT">
-          <figcaption>FIELD // YOU</figcaption>
-        </figure>
-      </div>
-
-      <div class="ops-dialogue">
-        <div class="ops-dialogue-head">
-          <p id="ops-speaker">SYSTEM</p>
-          <span id="ops-status">ENCRYPTED CHANNEL READY</span>
-        </div>
-        <p class="ops-message" id="ops-message">A priority call is entering the secure buffer.</p>
-        <p class="sr-only" id="ops-announcer" role="status" aria-live="polite"></p>
-        <div class="ops-responses" id="ops-responses" aria-label="Codec responses"></div>
-        <button class="ops-answer" id="ops-answer" type="button" hidden>
-          <span>INCOMING CALL</span>
-          <strong id="ops-answer-frequency">140.85</strong>
-          <small>ANSWER <kbd>ENTER</kbd></small>
-        </button>
-      </div>
-
-      <nav class="ops-memory" aria-label="Codec memory">
-        <button type="button" data-ops-contact="VESPER" class="active"><span>01</span><b>VESPER</b><small>140.85</small></button>
-        <button type="button" data-ops-contact="RAVEN"><span>02</span><b>RAVEN</b><small>141.12</small></button>
-        <button type="button" data-ops-contact="ZERO"><span>03</span><b>ZERO</b><small>140.96</small></button>
-        <button type="button" data-ops-contact="PIGEON"><span>04</span><b>PIGEON</b><small>141.80</small></button>
-      </nav>
-      <p class="ops-link-state"><span>●</span> BONE-CONDUCTION LINK // THE OTHER PARTY MAY BE FICTIONAL</p>
-    </section>
-
-    <aside class="ops-mission" aria-labelledby="ops-mission-title">
-      <div class="ops-section-head">
-        <span>02</span>
-        <div><small>LIVE DOSSIER</small><h2 id="ops-mission-title">MISSION DATA</h2></div>
-      </div>
-      <div class="ops-objective">
-        <small>CURRENT OBJECTIVE</small>
-        <strong id="ops-objective">ANSWER THE PRIORITY CALL</strong>
-        <p id="ops-objective-detail">Command insists this is routine.</p>
-      </div>
-      <div class="ops-trace">
-        <div><span>TRACE EXPOSURE</span><b id="ops-trace-value">00%</b></div>
-        <div class="ops-trace-bars" id="ops-trace-bars" aria-label="Trace exposure 0 percent">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-      </div>
-      <div class="ops-evidence">
-        <div><span>EVIDENCE</span><b id="ops-evidence-count">00</b></div>
-        <ol id="ops-evidence"><li>NO MATERIAL RECOVERED</li></ol>
-      </div>
-      <div class="ops-kit">
-        <span>FIELD EQUIPMENT</span>
-        <button id="ops-box" type="button"><b>□</b> CARDBOARD / TYPE A<small>STEALTH?</small></button>
-        <button id="ops-dossier" type="button"><b>▤</b> MISSION FILE<small id="ops-file-state">CLASSIFIED</small></button>
-        <button id="ops-lab" type="button"><b>⌁</b> SIGINT LAB<small>OPTIONAL RADIO</small></button>
-      </div>
-    </aside>
-  </div>
-
-  <footer class="ops-footer">
-    <p><kbd>↑↓</kbd> SELECT &nbsp; <kbd>ENTER</kbd> CONFIRM &nbsp; <kbd>C</kbd> CODEC MEMORY &nbsp; <kbd>B</kbd> BOX</p>
-    <div>
-      <button id="ops-sound" type="button">SOUND // ON</button>
-      <button id="ops-help" type="button">MISSION HELP</button>
-    </div>
-  </footer>
-
-  <section class="ops-system-menu" id="ops-system-menu" role="dialog" aria-modal="true" aria-labelledby="ops-system-title" hidden>
-    <div class="ops-system-frame">
-      <p>LOCAL MEMORY // SLOT 00 // FILE ORIGIN: THIS DEVICE</p>
-      <div class="ops-system-console" aria-hidden="true">
-        <div class="ops-system-face face-zero"></div>
-        <div><span>PTT</span><strong>140.96</strong><small>FUTURE RECORD</small></div>
-        <div class="ops-system-face ops-system-you"></div>
-      </div>
-      <h2 id="ops-system-title">SAVE MISSION REPORT?</h2>
-      <p id="ops-system-copy">A completed report already exists. Its timestamp is eleven seconds from now.</p>
-      <div class="ops-system-choices" id="ops-system-choices"></div>
-      <small id="ops-system-foot">FILE NG-01 // OVERWRITE MEMORY?</small>
-    </div>
-  </section>
-</section>
-
-<button class="ops-return" id="ops-return" type="button" hidden>RETURN TO COMMAND DECK <kbd>C</kbd></button>
 
 <header class="masthead">
   <p class="eyebrow"><span class="live-dot"></span> Desert Data Labs · Tactical Signal Unit</p>
@@ -179,7 +45,7 @@
     <div class="rail-portrait rail-vesper" id="support-portrait" aria-hidden="true"></div>
     <p class="rail-label">SUPPORT LINK</p>
     <strong id="support-name">VESPER</strong>
-    <span id="support-frequency">140.85</span>
+    <span id="support-frequency">147.30</span>
     <dl><div><dt>NODE</dt><dd id="support-node">SKY</dd></div><div><dt>STATUS</dt><dd id="support-status">LIVE</dd></div><div><dt>KEY</dt><dd id="support-key">NONE</dd></div></dl>
   </aside>
 
@@ -246,7 +112,7 @@
         <li>Some of the band only wakes after dark. <em>Your</em> dark — and some nights, something crosses that isn't there the next.</li>
         <li><strong>Field equipment</strong> — COMMS offers advice. BOX offers a box. Command insists both are mission-critical.</li>
       </ul>
-      <p class="sig">FILED BY VESPER // 140.85</p>
+      <p class="sig">FILED BY VESPER // 147.30</p>
       <button id="card-close" class="qsl-close">Back to the band</button>
     </div>
   </section>
@@ -288,7 +154,7 @@
         <div class="codec-center">
           <div class="codec-ptt"><b>PTT</b><small id="codec-status">INCOMING</small></div>
           <div class="codec-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="codec-frequency" id="codec-frequency">140.85</div>
+          <div class="codec-frequency" id="codec-frequency">147.30</div>
           <div class="codec-memory"><span>▼ mem.</span><span>◀ tune ▶</span></div>
         </div>
         <div class="codec-portrait portrait-field"><span>RAVEN</span></div>
@@ -299,12 +165,12 @@
         <div class="codec-choices" id="codec-choices" aria-label="Call responses"></div>
       </div>
       <nav class="codec-directory" aria-label="Codec memory">
-        <button type="button" data-codec-contact="VESPER"><span>01</span> VESPER <b>140.85</b></button>
-        <button type="button" data-codec-contact="RAVEN"><span>02</span> RAVEN <b>141.12</b></button>
+        <button type="button" data-codec-contact="VESPER"><span>01</span> VESPER <b>147.30</b></button>
+        <button type="button" data-codec-contact="RAVEN"><span>02</span> RAVEN <b>151.94</b></button>
         <button type="button" data-codec-contact="UNKNOWN" id="codec-unknown"><span>03</span> ??? <b>---.--</b></button>
       </nav>
       <div class="codec-actions">
-        <span>● SECURE LINK / 140.85</span>
+        <span>● SECURE LINK / 147.30</span>
         <button id="codec-close">END <kbd>ESC</kbd></button>
       </div>
     </div>

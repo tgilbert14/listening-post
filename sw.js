@@ -1,16 +1,14 @@
-/* THE LISTENING POST — service worker. Cache the receiver and comms portraits, serve
-   it, refresh it in the background. The receiver works with the wire cut. */
-const CACHE = 'listening-post-v8';
+/* Service worker. Both pages are self-contained, so caching them is caching the
+   game: it plays with the wire cut. */
+const CACHE = 'listening-post-v9';
 const PAGES = [
   './',
   './index.html',
+  './receiver.html',
   './manifest.webmanifest',
-  './operator-comms.png',
-  './codec-cast.png',
-  './operator-comms-crunch.png',
-  './codec-cast-crunch.png',
-  './field-scenes-crunch.png',
-  './og-card.jpg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable.png',
 ];
 
 self.addEventListener('install', (e) => {
@@ -33,7 +31,8 @@ self.addEventListener('fetch', (e) => {
     caches.match(e.request).then((hit) => {
       const refresh = fetch(e.request)
         .then((res) => {
-          if (res && res.ok) caches.open(CACHE).then((c) => c.put(e.request, res.clone()));
+          /* clone now: by the time the cache opens, the page has read the body */
+          if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
           return res;
         })
         .catch(() => hit);

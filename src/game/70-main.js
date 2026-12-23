@@ -130,7 +130,7 @@
     const over2 = async (f) => { await f(); title(); };
     const first = at ? go('Continue', NG.LEVELS[at].name, () => campaign(at)) : go('Start the operation', '', () => campaign(0)); if (at) go('Start over', '', () => campaign(0)); if (save.sector) go('Sectors', '', sectors);
     go('Numbers Floor', d ? `today: ${d.letter} ${d.score}` : 'a new one every day', daily); go('Tapes', `${save.tapes.length} of ${Object.keys(NG.TAPES).length}`, () => over2(() => U.tapes(save.tapes))); go('Controls', '', () => over2(U.controls)); go('Settings', '', () => over2(U.settings));
-    if (!NG.single) { const a = U.mk('a', '', 'The receiver'); a.href = 'receiver.html'; a.append(U.mk('small', '', 'a working shortwave set')); m.append(a); }
+    if (!NG.single) { const a = U.mk('a', '', 'The receiver'); a.href = 'receiver.html'; a.append(U.mk('small', '', 'shortwave set')); m.append(a); }
     $('record').textContent = save.rank ? `Last filed rank: ${save.rank}. Endings found: ${save.endings.length} of 3.` : 'Headphones recommended.'; first.focus({ preventScroll: true });
   }
   NG.res = 1; NG.go = { campaign, daily, title, save, mount: (L, o) => { mount(L, o); $('title').hidden = true; $('play').hidden = false; view = {}; state = 'play'; done = () => {}; U.reflect(); } }; title(); requestAnimationFrame(frame);
