@@ -82,6 +82,14 @@ CI rebuilds, fails if the committed pages drift from source, and runs all of the
 
 ---
 
+# Night one (prototype)
+
+`night.html` is a separate prototype, not linked from the game: one ten-minute shift alone at the
+radio. Tune in, turn the loop to see where a voice is really coming from, check it against the
+register, and decide who gets the only lifeboat. Source is in `src/night/`.
+
+---
+
 # The Listening Post
 
 `receiver.html` is the original: a working shortwave set, and the one Vesper sits at. It has its

@@ -15,6 +15,8 @@ node verify-regress.js   # the LIVE paths static checks miss: the SSTV audio sch
                          #   volume-0 persistence, Space activation, jammer/net agreement
 node verify-sim.js       # the game's rules in plain node, no browser: map audits, rule checks, a bot
                          #   with human reaction times on every sector and 30 daily floors
+node verify-night.js     # night one (night.html): bots with different habits, plus the story's own logic
+node verify-night-page.js # night one through its real controls, on a desk and two phone shapes
 node verify-game.js      # the game in Chromium: keyboard campaign to an ending, death and retry,
                          #   touch layouts, the --dist file, the receiver handoff
 ```

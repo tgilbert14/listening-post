@@ -1,0 +1,20 @@
+<canvas id="win" aria-hidden="true"></canvas>
+<div id="top" hidden><b id="clock">23:00</b><span id="boat"></span><button id="pass" type="button" hidden>Let time pass</button><button id="mute" type="button" aria-pressed="false">Mute</button></div>
+<main id="desk" hidden>
+  <section id="mapbox" aria-label="Chart and loop antenna">
+    <canvas id="map" tabindex="0" role="slider" aria-label="Loop antenna bearing" aria-valuemin="0" aria-valuemax="359"></canvas>
+    <p id="loopread"></p>
+  </section>
+  <section id="radio" aria-label="Receiver">
+    <div id="glass"><canvas id="fall" tabindex="0" role="slider" aria-label="Tuning, kilohertz" aria-valuemin="6600" aria-valuemax="6700"></canvas></div>
+    <p id="live"></p>
+    <div id="dialrow"><b id="freq"></b><div id="dial" aria-hidden="true"></div><canvas id="meter" aria-hidden="true"></canvas></div>
+    <nav id="papers" aria-label="Papers on the desk"></nav>
+  </section>
+  <section id="slip" aria-label="Message slip"><h2 id="who"></h2><p id="bear"></p><ol id="heard" aria-live="polite"></ol><div id="acts"></div></section>
+</main>
+<aside id="sheet" hidden><button id="shut" type="button">Put it down</button><div id="sheetbody"></div></aside>
+<aside id="phone" role="status" aria-live="polite" hidden><i></i><p><b></b><span></span></p><button type="button" id="hang">Hang up</button></aside>
+<aside id="door" role="dialog" aria-labelledby="doortext" hidden><p id="doortext"></p><div></div></aside>
+<section id="cover"><div><h1>The Listening Post</h1><p>Night one of a prototype. Ten minutes, headphones, lights off.</p><button id="begin" type="button">Take the night shift</button></div></section>
+<section id="dawn" hidden><div></div></section>
