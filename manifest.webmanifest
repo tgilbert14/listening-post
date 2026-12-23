@@ -1,19 +1,19 @@
 {
-  "name": "The Listening Post",
-  "short_name": "Listening Post",
-  "description": "A playable tactical codec operation hidden inside a haunted shortwave receiver.",
-  "start_url": ".",
-  "scope": ".",
+  "name": "NIGHT GLASS",
+  "short_name": "NIGHT GLASS",
+  "description": "A stealth game where the radio is your only weapon.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
   "orientation": "any",
-  "background_color": "#050807",
-  "theme_color": "#050807",
+  "categories": ["games"],
+  "background_color": "#04090b",
+  "theme_color": "#04090b",
   "icons": [
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050807'/%3E%3Crect x='6' y='22' width='52' height='30' rx='4' fill='none' stroke='%236fdd8b' stroke-width='4'/%3E%3Cpath d='M14 36 h6 M26 36 h10 M42 36 h8' stroke='%236fdd8b' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 22 L48 8' stroke='%23d9a441' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

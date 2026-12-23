@@ -21,14 +21,11 @@
     LP.audio?.cue?.(intercepted ? 'open' : 'codec');
     setTimeout(() => {
       screen.hidden = true;
-      const target = LP.commandDeck
-        ? document.querySelector('#ops-answer:not([hidden]), #ops-responses button, #ops-actions button:not([disabled]), #ops-help')
-        : document.getElementById('dial');
-      target?.focus();
+      document.getElementById('dial')?.focus();
     }, LP.rm.matches ? 0 : 520);
     LP.say(intercepted
-      ? 'Secure call intercepted and connected. Choose a response, then follow the live field objective.'
-      : 'Operation Night Glass active. Answer secure calls, choose field actions, and watch trace exposure.');
+      ? 'Secure call intercepted and connected. Choose a response, then follow the objective.'
+      : 'Operation Night Glass active. Answer secure calls, tune the band, and watch the trace level.');
     if (LP.mission) LP.mission.start({ intercepted, answered });
   }
   /* The cover button already says ANSWER THE CALL. Treat that gesture as the

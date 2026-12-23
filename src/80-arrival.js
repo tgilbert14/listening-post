@@ -21,9 +21,6 @@
         const t0 = performance.now();
         let lastSet = from;
         const glide = () => {
-          /* The receiver is scenery while the command deck owns input. Do not
-             let its first-visit teaching glide mutate hidden mission state. */
-          if (document.body.classList.contains('command-mode') || LP.commandDeck?.active) return false;
           if (Math.abs(LP.rx.vfo - lastSet) > 0.001) return false; /* the visitor took the dial: theirs */
           const p = Math.min(1, (performance.now() - t0) / 2600);
           lastSet = from + (to - from) * (1 - Math.pow(1 - p, 3));
@@ -40,7 +37,6 @@
     }
 
     setTimeout(() => {
-      if (document.body.classList.contains('command-mode') || LP.commandDeck?.active) return;
       LP.say(`A shortwave receiver, three bands. Arrow keys tune; 1, 2, 3 change band; L opens the station log. Currently ${landing.toFixed(1)} kilohertz.`);
     }, 1400);
 

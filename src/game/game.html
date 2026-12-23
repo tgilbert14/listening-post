@@ -1,0 +1,54 @@
+<main id="game">
+  <canvas id="glass" tabindex="-1" aria-label="NIGHT GLASS, a real-time stealth game. Radio captions are announced as text."></canvas>
+  <canvas id="hud" aria-hidden="true"></canvas>
+
+  <div id="play" hidden>
+    <div class="where"><b id="sector"></b><span id="goal"></span></div>
+    <div class="state">
+      <b id="alarm">QUIET</b><span id="clock"></span>
+      <div class="meter" title="Trace"><i>TRACE</i><s><u id="trace"></u></s></div>
+      <div class="meter" title="Battery"><i>MIC</i><em id="cells"><q></q><q></q><q></q></em></div>
+    </div>
+    <p id="hint" role="status" aria-live="polite"></p>
+    <div id="bark" role="status" aria-live="polite"><i class="face"></i><p><b></b><span></span></p></div>
+    <div id="radio">
+      <div id="lockline"><b id="lockname">— — —</b><span id="chat"></span></div>
+      <canvas id="tuner" aria-hidden="true"></canvas>
+      <div id="verb"></div>
+    </div>
+    <button id="pausebtn" type="button" aria-label="Pause">II</button>
+    <div id="touch" hidden>
+      <div id="stick"><i></i></div>
+      <button type="button" data-t="act" id="t-act" hidden>HUSH</button>
+      <button type="button" data-t="box" id="t-box">BOX</button>
+      <button type="button" data-t="prev" aria-label="Previous signal">◀</button>
+      <button type="button" data-t="next" aria-label="Next signal">▶</button>
+      <button type="button" data-t="key" id="t-key">KEY</button>
+    </div>
+  </div>
+
+  <section id="title">
+    <header>
+      <p>Desert Data Labs presents</p>
+      <h1 aria-label="Night Glass"><span>NIGHT</span><span>GLASS</span></h1>
+      <p class="tag">Everything on this platform is listening.<br>Find its frequency. Say something loud.</p>
+    </header>
+    <nav id="mainmenu" aria-label="Main menu"></nav>
+    <footer id="record"></footer>
+  </section>
+
+  <section id="call" role="dialog" aria-modal="true" aria-labelledby="callname" hidden>
+    <figure id="callface" class="face"></figure>
+    <div class="calltext">
+      <p class="callhead"><b id="callname"></b><span id="callfreq"></span><canvas id="scope" width="220" height="34" aria-hidden="true"></canvas></p>
+      <p id="calline" aria-live="polite"></p>
+      <div id="callopts"></div>
+    </div>
+  </section>
+
+  <section id="card" role="dialog" aria-modal="true" aria-labelledby="cardtitle" hidden>
+    <div class="sheet"><h2 id="cardtitle"></h2><div id="cardbody"></div><nav id="cardnav"></nav></div>
+  </section>
+  <div id="fade" aria-hidden="true"></div>
+</main>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#04090b;color:#cfe;font:18px monospace;text-align:center">NIGHT GLASS is a real-time game and needs JavaScript.</p></noscript>

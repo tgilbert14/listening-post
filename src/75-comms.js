@@ -42,17 +42,9 @@
     LP.audio?.cue?.('codec');
   }
   function show(data = intro, state = 'CONNECTED', options = {}) {
-    /* During an active codec-first operation, calls belong inside the command
-       deck. The full-screen legacy modal remains available in the optional
-       SIGINT lab and for non-mission listening. */
-    if (LP.commandDeck?.active
-        && !document.body.classList.contains('signal-lab')
-        && !options.legacy) {
-      return LP.commandDeck.incoming(data[0], data[1], state, options);
-    }
     previousFocus = document.activeElement;
     speaker.textContent = data[0]; msg.textContent = data[1]; status.textContent = state;
-    if (frequency) frequency.textContent = options.frequency || (data[0] === 'RAVEN' ? '141.12' : data[0] === '???' ? '---.--' : '140.85');
+    if (frequency) frequency.textContent = options.frequency || (data[0] === 'RAVEN' ? '151.94' : data[0] === '???' ? '---.--' : '147.30');
     panel.classList.toggle('corrupted-call', !!options.corrupt);
     portraits.forEach(p => p.classList.toggle('speaking', p.querySelector('span')?.textContent === data[0]));
     if (choices) {
@@ -96,7 +88,7 @@
     const contact = button.dataset.codecContact;
     if (LP.mission && LP.mission.active) LP.mission.contact(contact);
     else if (contact === 'VESPER') show(intro, 'MEMORY 01');
-    else if (contact === 'RAVEN') show(['RAVEN', 'This is Raven. I am in a radio cabinet. The cabinet has excellent operational acoustics.'], 'MEMORY 02', { frequency: '141.12' });
+    else if (contact === 'RAVEN') show(['RAVEN', 'This is Raven. I am in a radio cabinet. The cabinet has excellent operational acoustics.'], 'MEMORY 02', { frequency: '151.94' });
     else show(['???', 'NO CARRIER. THE EMPTY MEMORY IS STILL LISTENING.'], 'MEMORY 03', { frequency: '---.--', corrupt: true });
   }));
 
