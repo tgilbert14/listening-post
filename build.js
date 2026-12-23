@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // THE LISTENING POST — single-file concatenation build (MITHRIL playbook §2.13).
-// node build.js         →  index.html (the game) + receiver.html (the shortwave set)
+// node build.js         →  index.html (night one) + glass.html (Night Glass) + receiver.html (the shortwave set)
 // node build.js --dist  →  also dist/, a folder ready to zip for itch.io and similar
 // Fails loudly if any __PLACEHOLDER__ survives.
 const fs = require('fs');
@@ -52,14 +52,14 @@ const game = (single) => `<!doctype html>
 ${single ? '' : `<meta property="og:title" content="NIGHT GLASS">
 <meta property="og:description" content="${DESC}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${SITE}">
+<meta property="og:url" content="${SITE}glass.html">
 <meta property="og:image" content="${SITE}og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A lone operative with a radio pack creeps past torchlight on an offshore platform.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE}og-card.jpg">
-<link rel="canonical" href="${SITE}">
+<link rel="canonical" href="${SITE}glass.html">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -116,9 +116,9 @@ if (leftover) {
   process.exit(1);
 }
 
-fs.writeFileSync(path.join(__dirname, 'index.html'), game(false));
+fs.writeFileSync(path.join(__dirname, 'glass.html'), game(false));
 fs.writeFileSync(path.join(__dirname, 'receiver.html'), page);
-/* ---- 3. night one: night.html, the radio-operator prototype. Not linked from the game yet ---- */
+/* ---- 3. night one: index.html, the front door. night.html only forwards to it ---- */
 const nread = (f) => fs.readFileSync(path.join(SRC, 'night', f), 'utf8');
 const nimg = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(SRC, 'night', f)).toString('base64');
 const night = `<!doctype html>
@@ -128,7 +128,7 @@ const night = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Listening Post: night one</title>
 <meta name="description" content="One night alone at a coastal radio post. Tune in, take a bearing, and decide who gets the lifeboat.">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="${SITE}">
 <meta name="theme-color" content="#080c12">
 <style>
 ${nread('night.css')}
@@ -142,9 +142,10 @@ ${['10-story', '20-shift', '30-sound', '40-room', '50-main'].map((f) => nread(f 
 </script>
 </body>
 </html>`;
-fs.writeFileSync(path.join(__dirname, 'night.html'), night);
+fs.writeFileSync(path.join(__dirname, 'index.html'), night);
+fs.writeFileSync(path.join(__dirname, 'night.html'), '<!doctype html><meta charset="utf-8"><title>The Listening Post: night one</title><meta http-equiv="refresh" content="0; url=./"><a href="./">Night one</a>\n');
 const kb = (n) => (Buffer.byteLength(n, 'utf8') / 1024).toFixed(1) + ' KB';
-console.log(`built: index.html ${kb(game(false))} (game js ${kb(gameJs)}) · receiver.html ${kb(page)}`);
+console.log(`built: index.html ${kb(night)} (night one) · glass.html ${kb(game(false))} (game js ${kb(gameJs)}) · receiver.html ${kb(page)}`);
 if (process.argv.includes('--dist')) {
   fs.mkdirSync(path.join(__dirname, 'dist'), { recursive: true });
   fs.writeFileSync(path.join(__dirname, 'dist', 'index.html'), game(true));

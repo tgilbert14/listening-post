@@ -16,7 +16,7 @@ const talk = async (p) => { const t = Date.now(); let s = await st(p); while (Da
   const open = async (f, o) => { const c = await b.newContext(o), p = await c.newPage(); p.on('pageerror', (e) => errs.push(f + ': ' + e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(f + ': ' + m.text()); }); await p.goto(url(f)); await p.waitForTimeout(500); return p; };
 
   const campaign = async () => {
-    const p = await open('index.html', { viewport: { width: 800, height: 450 } });
+    const p = await open('glass.html', { viewport: { width: 800, height: 450 } });
     await p.evaluate(() => { NG.test = 1; });
     check('the title comes up over a live WebGL2 scene', (await st(p)).title && await p.evaluate(() => !!document.querySelector('canvas').getContext('webgl2')));
     await p.keyboard.press('Enter');
@@ -48,13 +48,13 @@ const talk = async (p) => { const t = Date.now(); let s = await st(p); while (Da
   const fast = async () => {
     const c = await b.newContext({ viewport: { width: 320, height: 200 } }), p = await c.newPage(); p.on('pageerror', (e) => errs.push('fast: ' + e.message));
     await p.addInitScript(() => { let cb = null, now = 0; window.requestAnimationFrame = (f) => { cb = f; return 1; }; window.__tick = (n) => { while (n--) { const f = cb; now += 1000 / 240; f(now); } }; });
-    await p.goto(url('index.html')); await p.waitForTimeout(400);
+    await p.goto(url('glass.html')); await p.waitForTimeout(400);
     const got = await p.evaluate(() => { NG.test = 1; NG.go.mount(NG.LEVELS[0]); __tick(9); const S = NG.sim, step = S.step; let n = 0; S.step = (dt, i) => { if (i.key) n++; return step(dt, i); }; for (let i = 0; i < 12; i++) { dispatchEvent(new KeyboardEvent('keydown', { key: ' ' })); dispatchEvent(new KeyboardEvent('keyup', { key: ' ' })); __tick(5); } return n; });
     check('no tap is lost on a 240 Hz screen', got === 12, `${got} of 12 arrived`); await c.close();
   };
   const phones = async () => {
     for (const [n, w, h] of [['portrait', 390, 664], ['landscape', 750, 342]]) {
-      const p = await open('index.html', { viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
+      const p = await open('glass.html', { viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
       const fits = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
       const a = await fits(); await p.evaluate(() => { NG.test = 1; NG.go.mount(NG.LEVELS ? NG.LEVELS[1] : NG.levels[1]); }); await p.waitForTimeout(700);
       const hits = await p.evaluate(() => { const q = [...document.querySelectorAll('[data-t], #stick')].filter((e) => e.getClientRects().length).map((e) => [e.dataset.t || 'stick', e.getBoundingClientRect()]); const bad = []; q.forEach(([x, r], i) => { if (r.left < 0 || r.right > innerWidth || r.bottom > innerHeight || r.width < 40) bad.push(x); q.slice(i + 1).forEach(([y, s]) => { if (r.left < s.right - 1 && s.left < r.right - 1 && r.top < s.bottom - 1 && s.top < r.bottom - 1) bad.push(x + '/' + y); }); }); return { n: q.length, bad }; });

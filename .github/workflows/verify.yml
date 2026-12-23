@@ -16,7 +16,7 @@ jobs:
       - name: Build
         run: node build.js
       - name: Committed artifact matches source
-        run: git diff --exit-code -- index.html receiver.html night.html
+        run: git diff --exit-code -- index.html glass.html receiver.html night.html
       - name: Simulation suite (maps, rules, bot playthroughs)
         run: node tests/verify-sim.js && node tests/verify-night.js
       - name: Install Playwright + Chromium

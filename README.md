@@ -4,7 +4,9 @@
 
 ![The operative keys a guard's headset in the coolant spine](og-card.jpg)
 
-**Play:** https://tgilbert14.github.io/listening-post/ (any browser with WebGL2, desktop or phone)
+**Play:** https://tgilbert14.github.io/listening-post/glass.html (any browser with WebGL2, desktop or phone)
+
+The front page of the site, https://tgilbert14.github.io/listening-post/, is now **night one** (see below).
 
 You are alone on an offshore listening platform in the rain. You have no gun. You have a radio
 pack, and everything on the platform is listening to something. Find what it listens to, tune to
@@ -84,7 +86,7 @@ CI rebuilds, fails if the committed pages drift from source, and runs all of the
 
 # Night one (prototype)
 
-`night.html` is night one: one ten-minute shift alone at the radio. Tune in, turn the loop to see
+`index.html` is night one, the front door of the site: one ten-minute shift alone at the radio. Tune in, turn the loop to see
 where a voice is really coming from, check it against the list of boats, ask Command when unsure,
 and decide who gets the only lifeboat. Source is in `src/night/`.
 
