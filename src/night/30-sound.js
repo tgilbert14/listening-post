@@ -5,6 +5,7 @@ LP.makeSound = () => {
   const bp = (f, q, to, type = 'bandpass') => { const n = C.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; n.connect(to); return n; }, osc = (f, to, type = 'sine') => { const o = C.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(); return o; };
   function init() {
     if (C) { if (C.state === 'suspended') C.resume(); return; } const K = globalThis.AudioContext || globalThis.webkitAudioContext; if (!K) return; C = new K(); const comp = C.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 14; comp.attack.value = .002; comp.release.value = .16; comp.connect(g(.72, C.destination)); out = g(muted ? 0 : .8, comp);
+    for (const [k, b64] of Object.entries(LP.SFX || {})) { const raw = atob(b64), u = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i); C.decodeAudioData(u.buffer).then(b => { samples[k] = b; }, () => {}); }
     const buf = C.createBuffer(1, C.sampleRate * 3, C.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; N.buf = buf; const noise = (to) => { const s = C.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(to); s.start(); };
     N.sea = g(.1, out); noise(bp(260, .4, N.sea, 'lowpass')); N.rain = g(.018, out); noise(bp(4200, .4, N.rain));
     N.duck = g(1, out); N.hiss = g(0, N.duck); noise(N.hf = bp(1500, .5, N.hiss)); const lo = bp(330, .6, N.duck, 'highpass'), hi = N.hi = bp(3000, .7, lo, 'lowpass');
@@ -33,7 +34,8 @@ LP.makeSound = () => {
     launch() { blip(174, 0, 1.6, .22, 'sawtooth'); blip(175.5, .02, 1.6, .2, 'sawtooth'); }, on() { thud(0, 1200, .08, .7); blip(60, .02, 1.8, .3, 'triangle', out, 120); blip(300, .3, 2.2, .04, 'sine', out, 5200); }, off() { blip(1400, 0, .7, .15, 'sine', out, 40); thud(0, 900, .2, .4); },
     key() { thud(0, 2600, .03, .35); blip(1250, 0, .025, .05, 'square'); }, sing() { blip(240, .1, 1.1, .2, 'triangle', N.mic, 520); blip(520, 1.15, .9, .2, 'triangle', N.mic, 210); }, breath() { thud(.2, 900, 1.3, .16, out, 'bandpass'); thud(1.8, 700, 1.4, .13, out, 'bandpass'); },
     find() { [523, 659, 784, 1047].forEach((f, i) => blip(f, i * .09, .5, .05, 'triangle')); }, slap() { thud(0, 1500, .3, 1.1); }, ham() { for (let i = 0; i < 9; i++) thud(.3 + i * .32, 700, .12, .5); }, dread() { blip(56, 0, 4, .5, 'sine', out, 38); } };
-  const play = (k) => { if (C) FX[k](); };
+  const samples = {}, LOUD = { ring: .5, knock: .9, thunder: .8, dread: .8, on: .6, tape: .5 };
+  const play = (k) => { if (!C) return; const b = samples[k]; if (!b) { FX[k]?.(); return; } const s = C.createBufferSource(); s.buffer = b; s.connect(g(LOUD[k] || .6, out)); s.start(); };
   /* what is going on behind whoever is talking */
   function bed(s, c, dt) {
     const u = performance.now() / 1000, b = s && s.bed, sway = .5 + .5 * Math.sin(u * 1.7); set(N.bed.gain, b ? c : 0, .08); set(N.eng.gain, b === 'engine' ? .11 + .02 * Math.sin(u * 23) : 0, .05);

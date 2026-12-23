@@ -1,2647 +1,2792 @@
 {
 "ann|And finally, a dog in Leeds can now say sausages. It will not say anything else.": [
 0,
-15984,
-5.33
+19980,
+6.66
 ],
 "ann|Remain indoors. Do not open the door to anyone you love.": [
-15984,
-10260,
-3.42
+19980,
+13824,
+4.61
 ],
 "ann|The Prime Minister says the tide will be back by the weekend.": [
-26244,
-10692,
-3.56
+33804,
+8640,
+2.88
 ],
 "ann|The news at six, tomorrow evening.": [
-36936,
-6264,
-2.09
+42444,
+7992,
+2.66
 ],
 "ann|The sea has been recalled. Please return any sea you have at home.": [
-43200,
-11988,
-4.0
+50436,
+13284,
+4.43
 ],
 "ann|The search off Skerry Nine has been called off. Nobody had asked for one.": [
-55188,
+63720,
 13932,
 4.64
 ],
 "ann|This is not a test. This was the test.": [
-69120,
-7344,
-2.45
+77652,
+11880,
+3.96
 ],
 "ann|This message will repeat until it is true.": [
-76464,
-7668,
-2.56
+89532,
+8856,
+2.95
 ],
 "blok|...Is that Susan?": [
-84132,
-3456,
-1.15
+98388,
+3672,
+1.22
 ],
 "blok|For the fridge freezer, Dorothy. What is the capital of France?": [
-87588,
-9828,
-3.28
+102060,
+12852,
+4.28
 ],
 "blok|I didn’t like to ask.": [
-97416,
-3888,
-1.3
+114912,
+6048,
+2.02
 ],
 "blok|I just wondered if you’d like to go to the pictures on Friday.": [
-101304,
-9936,
-3.31
+120960,
+10476,
+3.49
 ],
 "blok|It was, Dorothy. It was.": [
-111240,
-4428,
-1.48
-],
-"blok|I’m at the pier. There’s nobody here.": [
-115668,
-5616,
-1.87
-],
-"blok|The big tin.": [
-121284,
-3132,
-1.04
-],
-"blok|You buried the cat.": [
-124416,
-3780,
-1.26
-],
-"cast|And now the forecast for shipping, and for you.": [
-128196,
-9180,
-3.06
-],
-"cast|Black Tooth is struck off. Eleven remain.": [
-137376,
-9504,
-3.17
-],
-"cast|Black Tooth, are you there? ... Black Tooth?": [
-146880,
-7884,
-2.63
-],
-"cast|Black Tooth. Rough. Three, occasionally four.": [
-154764,
-9072,
-3.02
-],
-"cast|Far Light, are you there?": [
-163836,
-5832,
-1.94
-],
-"cast|Fog. Fog. Good. Fog. Four. Fog.": [
-169668,
-8424,
-2.81
-],
-"cast|Gull Bank. Asleep by three. Remember that.": [
-178092,
-9720,
-3.24
-],
-"cast|Noted. You answered very quickly.": [
-187812,
+131436,
 7776,
 2.59
 ],
+"blok|I’m at the pier. There’s nobody here.": [
+139212,
+8856,
+2.95
+],
+"blok|The big tin.": [
+148068,
+4860,
+1.62
+],
+"blok|You buried the cat.": [
+152928,
+5292,
+1.76
+],
+"cast|And now the forecast for shipping, and for you.": [
+158220,
+9828,
+3.28
+],
+"cast|Black Tooth is struck off. Eleven remain.": [
+168048,
+9288,
+3.1
+],
+"cast|Black Tooth, are you there? ... Black Tooth?": [
+177336,
+8316,
+2.77
+],
+"cast|Black Tooth. Rough. Three, occasionally four.": [
+185652,
+13716,
+4.57
+],
+"cast|Far Light, are you there?": [
+199368,
+5076,
+1.69
+],
+"cast|Fog. Fog. Good. Fog. Four. Fog.": [
+204444,
+15984,
+5.33
+],
+"cast|Gull Bank. Asleep by three. Remember that.": [
+220428,
+10368,
+3.46
+],
+"cast|Noted. You answered very quickly.": [
+230796,
+7884,
+2.63
+],
 "cast|Roll call of lights. Answer when called.": [
-195588,
+238680,
 8748,
 2.92
 ],
 "cast|Skerry Nine, are you there?": [
-204336,
-6588,
-2.2
+247428,
+5616,
+1.87
 ],
 "cast|Skerry Nine. Door, backing northerly. Operator, variable.": [
-210924,
-11880,
-3.96
+253044,
+15012,
+5.0
 ],
 "cast|Skerry Nine. One extra. Rising slowly.": [
-222804,
-9396,
-3.13
+268056,
+10368,
+3.46
 ],
 "cast|St Orrin. Vinegar. Chips, imminent.": [
-232200,
-8208,
-2.74
+278424,
+11772,
+3.92
 ],
 "cast|That completes the forecast. Don’t look behind you. Goodnight.": [
-240408,
-11556,
-3.85
+290196,
+11772,
+3.92
 ],
 "cast|The Sisters. Quiet. Quiet at last.": [
-251964,
-8100,
-2.7
-],
-"cast|The Sisters. Weeping, later good.": [
-260064,
-7668,
-2.56
-],
-"cast|The last one took four days.": [
-267732,
-6912,
-2.3
-],
-"chess|And tell your friend not to stand so close. It’s put me off all night.": [
-274644,
-14256,
-4.75
-],
-"chess|At my age? ... Pawn to the kettle.": [
-288900,
-7560,
-2.52
-],
-"chess|Bishop to... no. No, he’d like that.": [
-296460,
-9180,
-3.06
-],
-"chess|Far Light to Marlow. Knight takes bishop. Your move, Marlow.": [
-305640,
+301968,
 12204,
 4.07
 ],
-"chess|Far Light to Marlow. Oh, well played. Well played, sir.": [
-317844,
-12744,
-4.25
+"cast|The Sisters. Weeping, later good.": [
+314172,
+10044,
+3.35
 ],
-"chess|Far Light to Skerry Nine. I have been over it three times. You’ve won.": [
-330588,
+"cast|The last one took four days.": [
+324216,
+7236,
+2.41
+],
+"chess|And tell your friend not to stand so close. It’s put me off all night.": [
+331452,
+11448,
+3.82
+],
+"chess|At my age? ... Pawn to the kettle.": [
+342900,
+9072,
+3.02
+],
+"chess|Bishop to... no. No, he’d like that.": [
+351972,
+11772,
+3.92
+],
+"chess|Far Light to Marlow. Knight takes bishop. Your move, Marlow.": [
+363744,
 13608,
 4.54
 ],
+"chess|Far Light to Marlow. Oh, well played. Well played, sir.": [
+377352,
+16200,
+5.4
+],
+"chess|Far Light to Skerry Nine. I have been over it three times. You’ve won.": [
+393552,
+14364,
+4.79
+],
 "chess|Here. Still here.": [
-344196,
-5292,
-1.76
+407916,
+6048,
+2.02
 ],
 "chess|I am sitting down. I need to lie down.": [
-349488,
+413964,
 9396,
 3.13
 ],
 "chess|I didn’t think you’d answer. You’re very good tonight.": [
-358884,
-10152,
-3.38
+423360,
+8748,
+2.92
 ],
 "chess|It was. Same time tomorrow?": [
-369036,
-7344,
-2.45
-],
-"chess|It wasn’t until you said it.": [
-376380,
-6048,
-2.02
-],
-"chess|I’ll have to look at the board from the other side. Of the glass.": [
-382428,
-11880,
-3.96
-],
-"chess|I’ll put him down as thinking.": [
-394308,
-5616,
-1.87
-],
-"chess|I’ve a lighthouse. It’s all I’ve got.": [
-399924,
-7776,
-2.59
-],
-"chess|I’ve put my king in the sea. It’s traditional.": [
-407700,
-10044,
-3.35
-],
-"chess|Marlow? You always did sulk after a bishop.": [
-417744,
-9288,
-3.1
-],
-"chess|Only it’s been eleven days, and I’ve run out of soup.": [
-427032,
-10692,
-3.56
-],
-"chess|Queen to the... good God.": [
-437724,
-6696,
-2.23
-],
-"chess|Twenty years I’ve waited for somebody to try that. I need to sit down.": [
-444420,
-15336,
-5.11
-],
-"chess|What do you mean, look behind him?": [
-459756,
-6804,
-2.27
-],
-"chess|Yes. He said that last time, too.": [
-466560,
-7884,
-2.63
-],
-"child|Dad does it better.": [
-474444,
-5616,
-1.87
-],
-"child|Good. Do you know any jokes?": [
-480060,
-5940,
-1.98
-],
-"child|Hello? Is this the right button? This is Petrel.": [
-486000,
-9612,
-3.2
-],
-"child|I know one. What’s brown and sticky? ... A stick.": [
-495612,
-9072,
-3.02
-],
-"child|I know you’re in the hut.": [
-504684,
-6156,
-2.05
-],
-"child|It says Cold Deep on the map. There’s two of us.": [
-510840,
-9612,
-3.2
-],
-"child|I’m counting. I got to four hundred.": [
-520452,
-7668,
-2.56
-],
-"child|I’m only the one who counts.": [
-528120,
+432108,
 6372,
 2.12
 ],
-"child|Just the sea. And something big. I think it’s nice.": [
-534492,
-9504,
-3.17
+"chess|It wasn’t until you said it.": [
+438480,
+4644,
+1.55
 ],
-"child|My dad’s hit his head and he won’t wake up.": [
-543996,
-8532,
-2.84
+"chess|I’ll have to look at the board from the other side. Of the glass.": [
+443124,
+12096,
+4.03
 ],
-"child|Ninety-eight. Ninety-nine. A hundred. Coming, ready or not.": [
-552528,
-11664,
-3.89
-],
-"child|No. Somebody else found you first.": [
-564192,
-7452,
-2.48
-],
-"child|Okay. I’m staying. I’ve got Dad’s hand.": [
-571644,
-8316,
-2.77
-],
-"child|That’s not hiding. That’s just sitting.": [
-579960,
-7884,
-2.63
-],
-"child|There’s a boat coming? Okay. Okay.": [
-587844,
-7884,
-2.63
-],
-"child|There’s water on the floor. It’s quite a lot of water.": [
-595728,
-10584,
-3.53
-],
-"child|Two. Me and my dad.": [
-606312,
-5940,
-1.98
-],
-"child|Will you stay as well?": [
-612252,
-6156,
-2.05
-],
-"chip|...and I said to her, that’s not a seal, Margaret.": [
-618408,
-7992,
-2.66
-],
-"chip|And whatever he’s having. He says he’s under the pier.": [
-626400,
-8208,
-2.74
-],
-"chip|Hello? Is that the Sea View Fish Bar?": [
-634608,
-6480,
-2.16
-],
-"chip|Lovely. We’re out on the Sisters. You can’t miss us, we’ve got all the lamps on.": [
-641088,
-13392,
-4.46
-],
-"chip|No. We’ve got salt.": [
-654480,
-4428,
-1.48
-],
-"chip|Shillings. They’re a bit wet.": [
-658908,
+"chess|I’ll put him down as thinking.": [
+455220,
 4968,
 1.66
 ],
+"chess|I’ve a lighthouse. It’s all I’ve got.": [
+460188,
+6264,
+2.09
+],
+"chess|I’ve put my king in the sea. It’s traditional.": [
+466452,
+10584,
+3.53
+],
+"chess|Marlow? You always did sulk after a bishop.": [
+477036,
+11232,
+3.74
+],
+"chess|Only it’s been eleven days, and I’ve run out of soup.": [
+488268,
+11988,
+4.0
+],
+"chess|Queen to the... good God.": [
+500256,
+7884,
+2.63
+],
+"chess|Twenty years I’ve waited for somebody to try that. I need to sit down.": [
+508140,
+14472,
+4.82
+],
+"chess|What do you mean, look behind him?": [
+522612,
+7452,
+2.48
+],
+"chess|Yes. He said that last time, too.": [
+530064,
+8964,
+2.99
+],
+"child|Dad does it better.": [
+539028,
+6480,
+2.16
+],
+"child|Good. Do you know any jokes?": [
+545508,
+7236,
+2.41
+],
+"child|Hello? Is this the right button? This is Petrel.": [
+552744,
+11124,
+3.71
+],
+"child|I know one. What’s brown and sticky? ... A stick.": [
+563868,
+11124,
+3.71
+],
+"child|I know you’re in the hut.": [
+574992,
+5508,
+1.84
+],
+"child|It says Cold Deep on the map. There’s two of us.": [
+580500,
+11340,
+3.78
+],
+"child|I’m counting. I got to four hundred.": [
+591840,
+6804,
+2.27
+],
+"child|I’m only the one who counts.": [
+598644,
+4752,
+1.58
+],
+"child|Just the sea. And something big. I think it’s nice.": [
+603396,
+14472,
+4.82
+],
+"child|My dad’s hit his head and he won’t wake up.": [
+617868,
+9720,
+3.24
+],
+"child|Ninety-eight. Ninety-nine. A hundred. Coming, ready or not.": [
+627588,
+15660,
+5.22
+],
+"child|No. Somebody else found you first.": [
+643248,
+9180,
+3.06
+],
+"child|Okay. I’m staying. I’ve got Dad’s hand.": [
+652428,
+10260,
+3.42
+],
+"child|That’s not hiding. That’s just sitting.": [
+662688,
+8532,
+2.84
+],
+"child|There’s a boat coming? Okay. Okay.": [
+671220,
+11232,
+3.74
+],
+"child|There’s water on the floor. It’s quite a lot of water.": [
+682452,
+11448,
+3.82
+],
+"child|Two. Me and my dad.": [
+693900,
+6912,
+2.3
+],
+"child|Will you stay as well?": [
+700812,
+4536,
+1.51
+],
+"chip|...and I said to her, that’s not a seal, Margaret.": [
+705348,
+10044,
+3.35
+],
+"chip|And whatever he’s having. He says he’s under the pier.": [
+715392,
+10908,
+3.64
+],
+"chip|Hello? Is that the Sea View Fish Bar?": [
+726300,
+8532,
+2.84
+],
+"chip|Lovely. We’re out on the Sisters. You can’t miss us, we’ve got all the lamps on.": [
+734832,
+16200,
+5.4
+],
+"chip|No. We’ve got salt.": [
+751032,
+6156,
+2.05
+],
+"chip|Shillings. They’re a bit wet.": [
+757188,
+6588,
+2.2
+],
 "chip|There’s five of us tonight. Plenty of vinegar.": [
-663876,
-7560,
-2.52
+763776,
+9720,
+3.24
+],
+"chip|There’s room down here. It’s lovely. Come and see.": [
+773496,
+8532,
+2.84
 ],
 "chip|Two cod, one haddock and a mushy peas, please.": [
-671436,
+782028,
 8316,
 2.77
 ],
 "chip|Well, I’m quite distressed. I’ve had no tea.": [
-679752,
-7884,
-2.63
-],
-"chip|We’ve got ever such a lot of salt.": [
-687636,
-5292,
-1.76
-],
-"cmd|A fishing boat. How thorough of you.": [
-692928,
-8532,
-2.84
-],
-"cmd|Command does not run the lifeboat. You do.": [
-701460,
-10152,
-3.38
-],
-"cmd|Did you take the order? One should always take the order.": [
-711612,
-11124,
-3.71
-],
-"cmd|Do not count the windows.": [
-722736,
-6156,
-2.05
-],
-"cmd|Four, you say. The register says three. Keep your door shut.": [
-728892,
-13176,
-4.39
-],
-"cmd|He has won eleven games against you. You started tonight.": [
-742068,
-12420,
-4.14
-],
-"cmd|He was told to stop counting. Leave yours on.": [
-754488,
-11016,
-3.67
-],
-"cmd|I am told a ham has been won on this frequency. Explain the ham.": [
-765504,
-14796,
-4.93
-],
-"cmd|I gave you an order about the Ida Grey. It was a short order.": [
-780300,
-13392,
-4.46
-],
-"cmd|Marlow still owes us a bishop. Carry on.": [
-793692,
-9612,
-3.2
-],
-"cmd|Numbers. Good. Do not try to read them.": [
-803304,
-8856,
-2.95
-],
-"cmd|Permission denied. Keep looking at it.": [
-812160,
-8964,
-2.99
-],
-"cmd|She used your station’s name. Interesting. Do not read them.": [
-821124,
-13500,
-4.5
-],
-"cmd|Somebody has to listen to them. It may as well be you.": [
-834624,
-11880,
-3.96
-],
-"cmd|That broadcast is not due yet. Forget it until it is.": [
-846504,
-13500,
-4.5
-],
-"cmd|That is a private call. Stay on it.": [
-860004,
-8640,
-2.88
-],
-"cmd|That is a private call. You should be ashamed. What are they having for tea?": [
-868644,
-15120,
-5.04
-],
-"cmd|That is a whale. Whales are not a matter for Command. Yet.": [
-883764,
+790344,
 13068,
 4.36
 ],
-"cmd|That number was disconnected two years ago. Did she say anything else?": [
-896832,
-14580,
-4.86
+"chip|We’ve got ever such a lot of salt.": [
+803412,
+7992,
+2.66
 ],
-"cmd|Then you noticed. The last one did not. Do not send. Do not speak to it.": [
-911412,
-15228,
-5.08
+"cmd|A fishing boat. How thorough of you.": [
+811404,
+8208,
+2.74
 ],
-"cmd|There has been no forecast since March. What did it say about me?": [
-926640,
-14364,
-4.79
-],
-"cmd|There is no upstairs at that address.": [
-941004,
-8316,
-2.77
-],
-"cmd|There is nothing on that frequency. There is nobody else on Skerry Nine. Leave the set on.": [
-949320,
-18900,
-6.3
-],
-"cmd|We have been looking for that transmitter for thirty years. Did you like the song?": [
-968220,
-14688,
-4.9
-],
-"cmd|We have eleven hundred hours of those two. It does not get anywhere.": [
-982908,
-13716,
-4.57
-],
-"cmd|We know about the bingo. We have a card.": [
-996624,
-9180,
-3.06
-],
-"cmd|You did not hear that. It was not eleven times.": [
-1005804,
-10476,
-3.49
-],
-"cmd|You were not meant to receive that for some years.": [
-1016280,
+"cmd|Command does not run the lifeboat. You do.": [
+819612,
 9936,
 3.31
 ],
+"cmd|Did you take the order? One should always take the order.": [
+829548,
+10692,
+3.56
+],
+"cmd|Do not count the windows.": [
+840240,
+5832,
+1.94
+],
+"cmd|Four, you say. The register says three. Keep your door shut.": [
+846072,
+15120,
+5.04
+],
+"cmd|He has won eleven games against you. You started tonight.": [
+861192,
+11880,
+3.96
+],
+"cmd|He was told to stop counting. Leave yours on.": [
+873072,
+10044,
+3.35
+],
+"cmd|I am told a ham has been won on this frequency. Explain the ham.": [
+883116,
+13608,
+4.54
+],
+"cmd|I gave you an order about the Ida Grey. It was a short order.": [
+896724,
+11880,
+3.96
+],
+"cmd|Marlow still owes us a bishop. Carry on.": [
+908604,
+9396,
+3.13
+],
+"cmd|Marlow was found on the eleventh. That is not Marlow. Do not send. Do not speak to it.": [
+918000,
+19980,
+6.66
+],
+"cmd|Numbers. Good. Do not try to read them.": [
+937980,
+10800,
+3.6
+],
+"cmd|Permission denied. Keep looking at it.": [
+948780,
+8100,
+2.7
+],
+"cmd|She used your station’s name. Interesting. Do not read them.": [
+956880,
+14364,
+4.79
+],
+"cmd|Somebody has to listen to them. It may as well be you.": [
+971244,
+10044,
+3.35
+],
+"cmd|That broadcast is not due yet. Forget it until it is.": [
+981288,
+11448,
+3.82
+],
+"cmd|That is a private call. Stay on it.": [
+992736,
+8208,
+2.74
+],
+"cmd|That is a private call. You should be ashamed. What are they having for tea?": [
+1000944,
+14904,
+4.97
+],
+"cmd|That is a whale. Whales are not a matter for Command. Yet.": [
+1015848,
+15336,
+5.11
+],
+"cmd|That number was disconnected two years ago. Did she say anything else?": [
+1031184,
+13392,
+4.46
+],
+"cmd|Then you noticed. The last one did not. Do not send. Do not speak to it.": [
+1044576,
+19008,
+6.34
+],
+"cmd|There has been no forecast since March. What did it say about me?": [
+1063584,
+13284,
+4.43
+],
+"cmd|There is no upstairs at that address.": [
+1076868,
+7668,
+2.56
+],
+"cmd|There is nothing on that frequency. There is nobody else on Skerry Nine. Leave the set on.": [
+1084536,
+17820,
+5.94
+],
+"cmd|We have been looking for that transmitter for thirty years. Did you like the song?": [
+1102356,
+14364,
+4.79
+],
+"cmd|We have eleven hundred hours of those two. It does not get anywhere.": [
+1116720,
+13824,
+4.61
+],
+"cmd|We know about the bingo. We have a card.": [
+1130544,
+8424,
+2.81
+],
+"cmd|You did not hear that. It was not eleven times.": [
+1138968,
+11556,
+3.85
+],
+"cmd|You were not meant to receive that for some years.": [
+1150524,
+9396,
+3.13
+],
 "cox|...There were four of them.": [
-1026216,
+1159920,
 4104,
 1.37
 ],
 "cox|Constance to Skerry Nine. We have them.": [
-1030320,
-7668,
-2.56
-],
-"cox|Four. I counted them in myself.": [
-1037988,
-5724,
-1.91
-],
-"cox|Heron’s gone down but we got all four off. Cold, but talking.": [
-1043712,
-11232,
-3.74
-],
-"cox|Leave the door on the latch, would you?": [
-1054944,
-5940,
-1.98
-],
-"cox|We’ll put them in at your slip. They can walk up and get warm.": [
-1060884,
-9720,
-3.24
-],
-"crab|...It’s gone now. I don’t love that.": [
-1070604,
-5616,
-1.87
-],
-"crab|And there’s a pigeon on my wheelhouse. It’s been looking at me since Tuesday.": [
-1076220,
-10584,
-3.53
-],
-"crab|Anyway. Goodnight, whoever you are.": [
-1086804,
-5940,
-1.98
-],
-"crab|I thought it was you.": [
-1092744,
-4104,
-1.37
-],
-"crab|It says you’ll know when it’s time.": [
-1096848,
-5292,
-1.76
-],
-"crab|It’s got a little radio.": [
-1102140,
-4968,
-1.66
-],
-"crab|Just a lamp. Somebody holding it. Not moving.": [
-1107108,
-7344,
-2.45
-],
-"crab|Not out loud. That’d be mad.": [
-1114452,
-5724,
-1.91
-],
-"crab|Oystercatcher here, just talking to stay awake.": [
-1120176,
-7668,
-2.56
-],
-"crab|There’s a light on your slipway, Skerry Nine. Did you know?": [
-1127844,
+1164024,
 8316,
 2.77
 ],
+"cox|Four. I counted them in myself.": [
+1172340,
+7884,
+2.63
+],
+"cox|Heron’s gone down but we got all four off. Cold, but talking.": [
+1180224,
+15012,
+5.0
+],
+"cox|Leave the door on the latch, would you?": [
+1195236,
+5724,
+1.91
+],
+"cox|We’ll put them in at your slip. They can walk up and get warm.": [
+1200960,
+9828,
+3.28
+],
+"crab|...It’s gone now. I don’t love that.": [
+1210788,
+8208,
+2.74
+],
+"crab|And there’s a pigeon on my wheelhouse. It’s been looking at me since Tuesday.": [
+1218996,
+13932,
+4.64
+],
+"crab|Anyway. Goodnight, whoever you are.": [
+1232928,
+9504,
+3.17
+],
+"crab|I thought it was you.": [
+1242432,
+6696,
+2.23
+],
+"crab|It says you’ll know when it’s time.": [
+1249128,
+6912,
+2.3
+],
+"crab|It’s got a little radio.": [
+1256040,
+5400,
+1.8
+],
+"crab|Just a lamp. Somebody holding it. Not moving.": [
+1261440,
+9612,
+3.2
+],
+"crab|Not out loud. That’d be mad.": [
+1271052,
+8424,
+2.81
+],
+"crab|Oystercatcher here, just talking to stay awake.": [
+1279476,
+9936,
+3.31
+],
+"crab|There’s a light on your slipway, Skerry Nine. Did you know?": [
+1289412,
+10260,
+3.42
+],
 "crab|Your way.": [
-1136160,
-3564,
-1.19
+1299672,
+3024,
+1.01
+],
+"deep|Marlow isn’t here any more. We are.": [
+1302696,
+7452,
+2.48
+],
+"deep|Sit down. Put the headphones on. We saved you the chair.": [
+1310148,
+11340,
+3.78
+],
+"deep|We have been listening to you all night.": [
+1321488,
+7344,
+2.45
+],
+"deep|You have a lovely voice. We are going to wear it.": [
+1328832,
+9180,
+3.06
 ],
 "dj|And this is for the new voice on Skerry Nine, who is sitting up very straight.": [
-1139724,
-23004,
-7.67
+1338012,
+14472,
+4.82
 ],
 "dj|Even the one about the horse.": [
-1162728,
-7236,
-2.41
+1352484,
+5400,
+1.8
 ],
 "dj|Here it is.": [
-1169964,
+1357884,
 4104,
 1.37
 ],
 "dj|Is there anything you’d like to hear?": [
-1174068,
+1361988,
 8856,
 2.95
 ],
 "dj|That was eleven minutes of a gate.": [
-1182924,
-9504,
-3.17
+1370844,
+7344,
+2.45
 ],
 "dj|That was for anyone who is awake.": [
-1192428,
-9288,
-3.1
+1378188,
+6696,
+2.23
 ],
 "dj|There’s only one. It frightens people.": [
-1201716,
-11232,
-3.74
+1384884,
+8856,
+2.95
 ],
 "dj|They’re all about the sea, darling.": [
-1212948,
-8100,
-2.7
+1393740,
+7020,
+2.34
 ],
 "dot|Are you still there?": [
-1221048,
-4536,
-1.51
+1400760,
+3564,
+1.19
 ],
 "dot|He’s had my good scissors again.": [
-1225584,
-6588,
-2.2
+1404324,
+7020,
+2.34
 ],
 "dot|I know I did. He’s had his tea and he’s gone up.": [
-1232172,
-8532,
-2.84
+1411344,
+11772,
+3.92
 ],
 "dot|Is it Paris?": [
-1240704,
+1423116,
 3888,
 1.3
 ],
 "dot|The cat’s come back.": [
-1244592,
+1427004,
 4536,
 1.51
 ],
 "dot|Then who’s that cutting, Jean?": [
-1249128,
-6372,
-2.12
+1431540,
+6696,
+2.23
 ],
 "dot|What’s the difference?": [
-1255500,
-4536,
-1.51
+1438236,
+4320,
+1.44
 ],
 "dot|Which arm?": [
-1260036,
-3564,
-1.19
+1442556,
+3348,
+1.12
 ],
 "dot|You don’t have to talk. Just don’t hang up.": [
-1263600,
-6912,
-2.3
+1445904,
+8964,
+2.99
 ],
 "harb|Birds, walking.": [
-1270512,
-5076,
-1.69
+1454868,
+5508,
+1.84
 ],
 "harb|Every night, Father. He’s very cheerful now.": [
-1275588,
-9180,
-3.06
+1460376,
+10152,
+3.38
 ],
 "harb|He rang eleven times. I let it ring. I thought he’d been drinking.": [
-1284768,
-12420,
-4.14
+1470528,
+15120,
+5.04
 ],
 "harb|He wanted somebody to say his name. That’s all. He said he’d started to forget whose it was.": [
-1297188,
-16632,
-5.54
+1485648,
+17928,
+5.98
 ],
 "harb|I was on the harbour desk, Father. The night Marlow rang.": [
-1313820,
-11556,
-3.85
+1503576,
+10476,
+3.49
 ],
 "harb|Request permission to stop looking at it.": [
-1325376,
-8748,
-2.92
+1514052,
+8208,
+2.74
 ],
 "harb|Station North, routine report.": [
-1334124,
-7776,
-2.59
-],
-"harb|Wind, none. Sea, none. Sky, pending.": [
-1341900,
-9180,
-3.06
-],
-"high|...and if you have lost a leg, please see Brian at the interval.": [
-1351080,
-9396,
-3.13
-],
-"high|As old as the sea, 90.": [
-1360476,
-6048,
-2.02
-],
-"high|HOUSE! Skerry Nine takes the ham!": [
-1366524,
-6372,
-2.12
-],
-"high|It’s in your cupboard, love. It’s always been in your cupboard.": [
-1372896,
-9180,
-3.06
-],
-"high|Key of the door. Best not. 21.": [
-1382076,
+1522260,
 7344,
 2.45
 ],
+"harb|Wind, none. Sea, none. Sky, pending.": [
+1529604,
+16200,
+5.4
+],
+"high|...and if you have lost a leg, please see Brian at the interval.": [
+1545804,
+11772,
+3.92
+],
+"high|As old as the sea, 90.": [
+1557576,
+8856,
+2.95
+],
+"high|HOUSE! Skerry Nine takes the ham!": [
+1566432,
+8748,
+2.92
+],
+"high|It’s in your cupboard, love. It’s always been in your cupboard.": [
+1575180,
+10800,
+3.6
+],
+"high|Key of the door. Best not. 21.": [
+1585980,
+14688,
+4.9
+],
 "high|Legs of the lighthouse, 11.": [
-1389420,
-6588,
-2.2
+1600668,
+7560,
+2.52
 ],
 "high|One lonely gull, number 1.": [
-1396008,
-6156,
-2.05
+1608228,
+8964,
+2.99
 ],
 "high|Skerries Bingo! Eyes down, keepers. First line wins the ham.": [
-1402164,
-11124,
-3.71
+1617192,
+14688,
+4.9
 ],
 "high|That is a FALSE HOUSE, Skerry Nine.": [
-1413288,
-6912,
-2.3
+1631880,
+8424,
+2.81
 ],
 "high|There’s a silence going round eleven lighthouses. I hope you’re pleased.": [
-1420200,
-12420,
-4.14
+1640304,
+14904,
+4.97
 ],
 "high|Two drowned ducks, 22.": [
-1432620,
-6372,
-2.12
+1655208,
+8964,
+2.99
 ],
 "high|Two fat buoys, 88.": [
-1438992,
-5832,
-1.94
+1664172,
+7776,
+2.59
 ],
 "high|Unlucky for Marlow, 13.": [
-1444824,
-6156,
-2.05
+1671948,
+7992,
+2.66
 ],
 "high|Was she worth it? 76.": [
-1450980,
+1679940,
 6372,
 2.12
 ],
 "hus|...There’s somebody on this line.": [
-1457352,
-5724,
-1.91
+1686312,
+5832,
+1.94
 ],
 "hus|I can hear her from here.": [
-1463076,
-5292,
-1.76
+1692144,
+5616,
+1.87
 ],
 "hus|I haven’t hung up since March.": [
-1468368,
-5940,
-1.98
-],
-"hus|It’s the radio hut. Ask them. Ask them if they can hear her.": [
-1474308,
-12744,
-4.25
-],
-"hus|I’m here.": [
-1487052,
-3132,
-1.04
-],
-"hus|She likes your voice. She’s stopped.": [
-1490184,
-7452,
-2.48
-],
-"hus|That’s not them.": [
-1497636,
-4104,
-1.37
-],
-"hus|Then you’re not listening properly.": [
-1501740,
-6588,
-2.2
-],
-"hus|There. There! You see?": [
-1508328,
-4536,
-1.51
-],
-"hus|You’ll wake the baby.": [
-1512864,
-4428,
-1.48
-],
-"jean|Car four, there’s a fare waiting at the pier.": [
-1517292,
-7452,
-2.48
-],
-"jean|Did you get the big tin or the little tin?": [
-1524744,
-7344,
-2.45
-],
-"jean|He can’t have, he’s here with me.": [
-1532088,
+1697760,
 6156,
 2.05
 ],
-"jean|He says he’s in the back, love.": [
-1538244,
-6264,
-2.09
+"hus|It’s the radio hut. Ask them. Ask them if they can hear her.": [
+1703916,
+12852,
+4.28
 ],
-"jean|Knit two, purl two, slip one. How long do you want the arm?": [
-1544508,
-9288,
-3.1
+"hus|I’m here.": [
+1716768,
+2808,
+0.94
 ],
-"jean|Respect, Dorothy. That’s the difference.": [
-1553796,
-6804,
-2.27
+"hus|She likes your voice. She’s stopped.": [
+1719576,
+8316,
+2.77
 ],
-"jean|The big tin of what?": [
-1560600,
-4968,
-1.66
-],
-"jean|The long one.": [
-1565568,
+"hus|That’s not them.": [
+1727892,
 3888,
 1.3
 ],
-"jean|Then you fold it. You don’t stir it, you fold it.": [
-1569456,
-7992,
-2.66
+"hus|Then you’re not listening properly.": [
+1731780,
+6048,
+2.02
 ],
-"joan|...Peter, you’ve left the gas on.": [
-1577448,
-6804,
-2.27
+"hus|There. There! You see?": [
+1737828,
+7020,
+2.34
 ],
-"joan|You’ve reached Peter and Joan. We can’t come to the telephone.": [
-1584252,
-11556,
-3.85
+"hus|You’ll wake the baby.": [
+1744848,
+5076,
+1.69
 ],
-"low|All four of us off to bed.": [
-1595808,
-6156,
-2.05
+"jean|Car four, there’s a fare waiting at the pier.": [
+1749924,
+9504,
+3.17
 ],
-"low|Give us a shout if you can hear this.": [
-1601964,
-7560,
-2.52
+"jean|Did you get the big tin or the little tin?": [
+1759428,
+8748,
+2.92
 ],
-"low|Gull Bank. We are sinking. Four aboard.": [
-1609524,
-8856,
-2.95
+"jean|He can’t have, he’s here with me.": [
+1768176,
+7668,
+2.56
 ],
-"low|Ha! It speaks. Good evening, Skerry Nine.": [
-1618380,
-9288,
-3.1
+"jean|He says he’s in the back, love.": [
+1775844,
+5616,
+1.87
 ],
-"low|I liked that. I have been practising it.": [
-1627668,
-7992,
-2.66
+"jean|Knit two, purl two, slip one. How long do you want the arm?": [
+1781460,
+14148,
+4.72
 ],
-"low|Is there a new one yet? Up on the Nine?": [
-1635660,
-8532,
-2.84
+"jean|Respect, Dorothy. That’s the difference.": [
+1795608,
+10044,
+3.35
 ],
-"low|It was the chatty bit that worried us.": [
-1644192,
-7884,
-2.63
+"jean|The big tin of what?": [
+1805652,
+5940,
+1.98
 ],
-"low|It’s following the boat now.": [
-1652076,
-5292,
-1.76
-],
-"low|Marlow? Quiet. Then very chatty. Then quiet.": [
-1657368,
-10584,
-3.53
-],
-"low|Mayday, mayday, mayday. This is Gannet, Gannet, Gannet.": [
-1667952,
-12096,
-4.03
-],
-"low|No.": [
-1680048,
-2484,
-0.83
-],
-"low|One. But it looked at us. We put it back.": [
-1682532,
-8208,
-2.74
-],
-"low|Right you are. Same as the last one, then.": [
-1690740,
-9072,
-3.02
-],
-"low|Say it again.": [
-1699812,
+"jean|The long one.": [
+1811592,
 3672,
 1.22
 ],
-"low|Send the boat. Say you are sending the boat. Say it.": [
-1703484,
-10044,
-3.35
-],
-"low|Skerry Nine, Gannet. We’re in. Tied up at St Orrin.": [
-1713528,
-11232,
-3.74
-],
-"low|Skerry Nine, Skerry Nine, this is Gannet. Radio check.": [
-1724760,
+"jean|Then you fold it. You don’t stir it, you fold it.": [
+1815264,
 12312,
 4.1
 ],
+"joan|...Peter, you’ve left the gas on.": [
+1827576,
+7344,
+2.45
+],
+"joan|You’ve reached Peter and Joan. We can’t come to the telephone.": [
+1834920,
+11340,
+3.78
+],
+"low|All four of us off to bed.": [
+1846260,
+6264,
+2.09
+],
+"low|Give us a shout if you can hear this.": [
+1852524,
+6480,
+2.16
+],
+"low|Gull Bank. We are sinking. Four aboard.": [
+1859004,
+11448,
+3.82
+],
+"low|Ha! It speaks. Good evening, Skerry Nine.": [
+1870452,
+10152,
+3.38
+],
+"low|I liked that. I have been practising it.": [
+1880604,
+8748,
+2.92
+],
+"low|Is there a new one yet? Up on the Nine?": [
+1889352,
+7992,
+2.66
+],
+"low|It was the chatty bit that worried us.": [
+1897344,
+7668,
+2.56
+],
+"low|It’s following the boat now.": [
+1905012,
+4320,
+1.44
+],
+"low|Marlow? Quiet. Then very chatty. Then quiet.": [
+1909332,
+16200,
+5.4
+],
+"low|Mayday, mayday, mayday. This is Gannet, Gannet, Gannet.": [
+1925532,
+15120,
+5.04
+],
+"low|No.": [
+1940652,
+2376,
+0.79
+],
+"low|Not one fish. Not one. Not one.": [
+1943028,
+8208,
+2.74
+],
+"low|One. But it looked at us. We put it back.": [
+1951236,
+11124,
+3.71
+],
+"low|Right you are. Same as the last one, then.": [
+1962360,
+7884,
+2.63
+],
+"low|Say it again.": [
+1970244,
+5832,
+1.94
+],
+"low|Send the boat. Say you are sending the boat. Say it.": [
+1976076,
+13068,
+4.36
+],
+"low|Skerry Nine, Gannet. We’re in. Tied up at St Orrin.": [
+1989144,
+12744,
+4.25
+],
+"low|Skerry Nine, Skerry Nine, this is Gannet. Radio check.": [
+2001888,
+12636,
+4.21
+],
 "low|Thank you.": [
-1737072,
-3132,
-1.04
+2014524,
+2592,
+0.86
 ],
 "low|Thank you. Thank you. Thank you.": [
-1740204,
-6588,
-2.2
+2017116,
+9180,
+3.06
 ],
 "low|That’s us off the air until tomorrow. Goodnight.": [
-1746792,
-9612,
-3.2
+2026296,
+9720,
+3.24
 ],
 "low|We’ll pack it in about two and run for harbour. I’ll call when we’re tied up.": [
-1756404,
-14472,
-4.82
+2036016,
+13716,
+4.57
 ],
 "low|We’re on Gull Bank with four aboard and not one fish.": [
-1770876,
-10800,
-3.6
+2049732,
+11988,
+4.0
 ],
 "low|You know my voice, Skerry Nine. You heard me earlier.": [
-1781676,
-10584,
-3.53
+2061720,
+11232,
+3.74
 ],
 "low|You know my voice, Skerry Nine. You said good evening.": [
-1792260,
-10908,
-3.64
+2072952,
+11772,
+3.92
 ],
 "low|You said,": [
-1803168,
-2916,
-0.97
+2084724,
+3024,
+1.01
 ],
 "low|You’re new. The other fellow never said good evening either.": [
-1806084,
-10692,
-3.56
+2087748,
+11016,
+3.67
 ],
-"mid|...No, the boy’s here. That’s Danny. There’s nobody else.": [
-1816776,
-10044,
-3.35
+"mar|Ask me something else. I like it when you talk.": [
+2098764,
+9288,
+3.1
 ],
-"mid|Boat’s coming? She’s coming! We’ll keep the lamp lit.": [
-1826820,
+"mar|But there is something out there that isn’t people. It has no voice of its own. So it borrows.": [
+2108052,
+20088,
+6.7
+],
+"mar|Don’t talk to it. Every word you give it, it keeps.": [
+2128140,
+12312,
+4.1
+],
+"mar|I can hear you breathing.": [
+2140452,
+5400,
+1.8
+],
+"mar|If you’re hearing this, they’ve given you my chair.": [
+2145852,
 9828,
 3.28
 ],
+"mar|It has mine now. So if I call you tonight": [
+2155680,
+10260,
+3.42
+],
+"mar|It will sound like somebody you trust. Turn the loop. A person comes from somewhere. It comes from everywhere.": [
+2165940,
+23112,
+7.7
+],
+"mar|I’m in the water off the Sisters. I can see your light.": [
+2189052,
+10044,
+3.35
+],
+"mar|Send the boat. Please. It is so cold. Say you are sending the boat.": [
+2199096,
+16092,
+5.36
+],
+"mar|Skerry Nine. Skerry Nine. This is Marlow.": [
+2215188,
+12528,
+4.18
+],
+"mar|Testing. Marlow, Skerry Nine. The eleventh of November.": [
+2227716,
+12960,
+4.32
+],
+"mar|Thank you.": [
+2240676,
+3024,
+1.01
+],
+"mar|Thank you. Thank you. Thank you.": [
+2243700,
+9396,
+3.13
+],
+"mar|The eleventh. It is always the eleventh.": [
+2253096,
+7128,
+2.38
+],
+"mar|The job is simple. People call. You find where they are. You send the boat.": [
+2260224,
+15552,
+5.18
+],
+"mar|You’ve heard my tape. You know me. I sat where you’re sitting.": [
+2275776,
+12744,
+4.25
+],
+"mid|...No, the boy’s here. That’s Danny. There’s nobody else.": [
+2288520,
+12528,
+4.18
+],
+"mid|Boat’s coming? She’s coming! We’ll keep the lamp lit.": [
+2301048,
+10908,
+3.64
+],
 "mid|Four of us.": [
-1836648,
+2311956,
 3996,
 1.33
 ],
 "mid|Heron, off Black Tooth. Three aboard. Still here.": [
-1840644,
-10476,
-3.49
+2315952,
+12960,
+4.32
 ],
 "mid|How many are in there?": [
-1851120,
+2328912,
 4968,
 1.66
 ],
 "mid|Is anybody there? Please. Anybody.": [
-1856088,
-8208,
-2.74
+2333880,
+10044,
+3.35
 ],
 "mid|It’s a pump, mate. It’s having the same night as everybody else.": [
-1864296,
-10800,
-3.6
+2343924,
+12204,
+4.07
 ],
 "mid|Just one.": [
-1875096,
-3456,
-1.15
+2356128,
+3348,
+1.12
 ],
 "mid|Lovely.": [
-1878552,
-2916,
-0.97
+2359476,
+2592,
+0.86
 ],
 "mid|Mayday, mayday, mayday. This is Heron, Heron, Heron.": [
-1881468,
-10692,
-3.56
+2362068,
+13824,
+4.61
 ],
 "mid|Oh, thank God. Thank God. Danny, there’s someone there.": [
-1892160,
+2375892,
+16632,
+5.54
+],
+"mid|That’s Danny. That’s the boy.": [
+2392524,
+7020,
+2.34
+],
+"mid|There’s always a new one. Shh. The light’s come on.": [
+2399544,
+11448,
+3.82
+],
+"mid|Three of us aboard. We have maybe an hour.": [
+2410992,
 10152,
 3.38
 ],
-"mid|That’s Danny. That’s the boy.": [
-1902312,
-6264,
-2.09
-],
-"mid|There’s always a new one. Shh. The light’s come on.": [
-1908576,
-9612,
-3.2
-],
-"mid|Three of us aboard. We have maybe an hour.": [
-1918188,
-8424,
-2.81
-],
 "mid|Three of us.": [
-1926612,
+2421144,
 4104,
 1.37
 ],
 "mid|Three. Me, Danny and the boy. Three. Off Black Tooth.": [
-1930716,
-10476,
-3.49
+2425248,
+17172,
+5.72
 ],
 "mid|We’re holding, Skerry Nine. Three aboard. Please hurry.": [
-1941192,
-10908,
-3.64
+2442420,
+11988,
+4.0
 ],
 "mid|We’re off Black Tooth. Engine room’s flooding. Pump’s gone.": [
-1952100,
-11556,
-3.85
+2454408,
+11340,
+3.78
 ],
 "mid|We’re off the Heron. The boat put us ashore. It’s bitter out here. Can we come in?": [
-1963656,
-13392,
-4.46
+2465748,
+21276,
+7.09
 ],
 "mid|We’re off the Heron. We walked.": [
-1977048,
+2487024,
 6588,
 2.2
 ],
 "num|38. 45.": [
-1983636,
-6480,
-2.16
+2493612,
+10260,
+3.42
 ],
 "num|60. 22. 31.": [
-1990116,
-7344,
-2.45
+2503872,
+16632,
+5.54
 ],
 "num|60. 22. 64. 71.": [
-1997460,
-9504,
-3.17
+2520504,
+20088,
+6.7
 ],
 "num|90. 83. 22. 52.": [
-2006964,
-9180,
-3.06
+2540592,
+18036,
+6.01
 ],
 "num|At the third stroke, it will be four o’clock, for the last time.": [
-2016144,
-11448,
-3.82
+2558628,
+12960,
+4.32
 ],
 "num|At the third stroke, it will be later than you think.": [
-2027592,
-9936,
-3.31
+2571588,
+10044,
+3.35
 ],
 "num|At the third stroke, there will be no more strokes.": [
-2037528,
-9180,
-3.06
+2581632,
+8424,
+2.81
 ],
 "num|Attention, Skerry Nine.": [
-2046708,
+2590056,
 6480,
 2.16
 ],
 "num|Attention. Attention.": [
-2053188,
-6372,
-2.12
+2596536,
+6264,
+2.09
 ],
 "num|End of message.": [
-2059560,
-5400,
-1.8
+2602800,
+2808,
+0.94
 ],
 "num|Seven. Seven. Seven. Sorry. Seven.": [
-2064960,
-8640,
-2.88
+2605608,
+15984,
+5.33
 ],
 "num|Thank you for holding.": [
-2073600,
-5508,
-1.84
+2621592,
+6156,
+2.05
 ],
 "old|Do you hear that, lads? It’s coming.": [
-2079108,
-8532,
-2.84
-],
-"old|Don’t tell the lads.": [
-2087640,
-5832,
-1.94
-],
-"old|Is it? ... Is it much later?": [
-2093472,
+2627748,
 7128,
 2.38
 ],
+"old|Don’t tell the lads.": [
+2634876,
+4428,
+1.48
+],
+"old|Is it? ... Is it much later?": [
+2639304,
+7344,
+2.45
+],
 "old|Is the boat coming?": [
-2100600,
-5616,
-1.87
+2646648,
+3672,
+1.22
 ],
 "old|It’s been so long since anybody came.": [
-2106216,
-10368,
-3.46
-],
-"old|It’s sixty-one. It’s the eleventh. Why would you ask me that?": [
-2116584,
-13932,
-4.64
-],
-"old|Mayday, mayday. This is the coaster Ida Grey.": [
-2130516,
-11988,
-4.0
-],
-"old|Nobody ever said yes before.": [
-2142504,
-9720,
-3.24
-],
-"old|She’s coming, lads. I can see her light.": [
-2152224,
-10044,
-3.35
-],
-"old|Thank you, Skerry Nine. We’ll turn in now.": [
-2162268,
-10260,
-3.42
-],
-"old|We are on the Sisters. She is going over. Five of us.": [
-2172528,
-13068,
-4.36
-],
-"old|We can see your light. We have been able to see your light for so long.": [
-2185596,
-14040,
-4.68
-],
-"old|Why does everybody ask me that?": [
-2199636,
-8532,
-2.84
-],
-"orb|Is anybody still broadcasting? Anybody at all?": [
-2208168,
-9828,
-3.28
-],
-"orb|It didn’t take long.": [
-2217996,
-5184,
-1.73
-],
-"orb|I’ll wave when I come over.": [
-2223180,
-6264,
-2.09
-],
-"orb|I’m not sure any more. I was told to count the lights.": [
-2229444,
-9612,
-3.2
-],
-"orb|I’ve been round nine times now and all the lights are out.": [
-2239056,
-9936,
-3.31
-],
-"orb|Keep it on. Whatever it says to you, keep it on.": [
-2248992,
-8532,
-2.84
-],
-"orb|Oh, thank God. Thank God. I thought I’d dreamed you.": [
-2257524,
-9720,
-3.24
-],
-"orb|Please don’t switch it off.": [
-2267244,
-6264,
-2.09
-],
-"orb|There’s one left. A little one, on the coast.": [
-2273508,
-8208,
-2.74
-],
-"priest|And every one of them shall be ringing.": [
-2281716,
-7236,
-2.41
-],
-"priest|And on the last night the sea shall give up its telephones.": [
-2288952,
-11016,
-3.67
-],
-"priest|And what did he want?": [
-2299968,
-4644,
-1.55
-],
-"priest|Brethren, do not pick up.": [
-2304612,
-7452,
-2.48
-],
-"priest|Has he rung since?": [
-2312064,
-5292,
-1.76
-],
-"priest|The collection this week is for the roof.": [
-2317356,
+2650320,
 8424,
 2.81
 ],
-"ves|... You say it exactly the same way every time.": [
-2325780,
-8316,
-2.77
+"old|It’s sixty-one. It’s the eleventh. Why would you ask me that?": [
+2658744,
+12960,
+4.32
 ],
-"ves|...It was going so well.": [
-2334096,
-4860,
-1.62
+"old|Mayday, mayday. This is the coaster Ida Grey.": [
+2671704,
+11016,
+3.67
 ],
-"ves|...You’re getting quite good at this.": [
-2338956,
-5508,
-1.84
+"old|Nobody ever said yes before.": [
+2682720,
+5076,
+1.69
 ],
-"ves|Already? Marlow took a week. Well, I’ll tell you anyway. Nobody ever listens to me.": [
-2344464,
-13716,
-4.57
+"old|She’s coming, lads. I can see her light.": [
+2687796,
+8100,
+2.7
 ],
-"ves|Am I? What a lovely thing to say.": [
-2358180,
-6696,
-2.23
-],
-"ves|And did you say anything? ... Oh, love. Well, it’s got that now.": [
-2364876,
-10152,
-3.38
-],
-"ves|And if I ring you later, ask me what I had for my tea. It was egg. Goodnight, love.": [
-2375028,
-14472,
-4.82
-],
-"ves|Anything? No? The same all the way round?": [
-2389500,
-7668,
-2.56
-],
-"ves|Anyway! There’s biscuits.": [
-2397168,
-5292,
-1.76
-],
-"ves|Constance found them safe and very surprised. The coxswain would like a word with you some time.": [
-2402460,
-16092,
-5.36
-],
-"ves|Constance says there’s nothing on the Sisters. Flat water. They brought back a lifejacket. It’s stencilled 1961 and it’s still wet.": [
-2418552,
-26352,
-8.78
-],
-"ves|Cooee! Over here!": [
-2444904,
-4320,
-1.44
-],
-"ves|Down a bit. Towards the harbour. I’m in my kitchen.": [
-2449224,
-8748,
-2.92
-],
-"ves|Good. Now turn the loop to St Orrin, at the bottom of the chart. Hear me come up?": [
-2457972,
-12852,
-4.28
-],
-"ves|Good. Now we can talk.": [
-2470824,
-5184,
-1.73
-],
-"ves|He answered one.": [
-2476008,
-4212,
-1.4
-],
-"ves|Hello, Skerry Nine. I’m Vesper. I do days. Have we done this before?": [
-2480220,
-11664,
-3.89
-],
-"ves|Hello, hello, so sorry, the bus. It’s Vesper, I do days. Have you found the set? I’ll show you how it works.": [
-2491884,
-18900,
-6.3
-],
-"ves|Hello? Skerry Nine? Oh, there you are. I’m Vesper. I do days.": [
-2510784,
+"old|Thank you, Skerry Nine. We’ll turn in now.": [
+2695896,
 10584,
 3.53
 ],
-"ves|If a voice is the same all the way round, it isn’t coming from anywhere. Be polite. Don’t give it anything.": [
-2521368,
-17496,
-5.83
+"old|We are on the Sisters. She is going over. Five of us.": [
+2706480,
+11988,
+4.0
 ],
-"ves|It does do that. It likes to be first.": [
-2538864,
-7020,
-2.34
-],
-"ves|It’s Vesper. I’m at home, I’ve just had St Orrin on the line. Constance has stopped answering. All five of them. And they say Gannet is tied up in the harbour. Has been for an hour.": [
-2545884,
-29700,
-9.9
-],
-"ves|It’s only Vesper. Poor Gannet’s in trouble. You ought to send the boat, quick as you like.": [
-2575584,
+"old|We can see your light. We have been able to see your light for so long.": [
+2718468,
 15012,
 5.0
 ],
-"ves|No, I didn’t, love. I’ve only just got my coat off.": [
-2590596,
-9828,
-3.28
+"old|Why does everybody ask me that?": [
+2733480,
+6372,
+2.12
 ],
-"ves|Now turn the loop, on the chart, until I’m at my loudest. That’s how you tell where a person is.": [
-2600424,
-15552,
-5.18
-],
-"ves|Oh, I’m quite close.": [
-2615976,
-4644,
-1.55
-],
-"ves|Oh, don’t do that.": [
-2620620,
-4536,
-1.51
-],
-"ves|Oh, is that your telephone? Don’t get that.": [
-2625156,
-8208,
-2.74
-],
-"ves|Oh, that’s very good.": [
-2633364,
-4644,
-1.55
-],
-"ves|Oh. Oh, no. It’s doing me now.": [
-2638008,
-5832,
-1.94
-],
-"ves|Perfect. Thank you.": [
-2643840,
-4752,
-1.58
-],
-"ves|Put the phone down and come and find me on the set. Six, six, two, two.": [
-2648592,
-12312,
-4.1
-],
-"ves|Right, quick lesson. I’ll hop along the dial, and you come and find me. Ready? Off I go.": [
-2660904,
-14580,
-4.86
-],
-"ves|Right. Well. Do think.": [
-2675484,
-4968,
-1.66
-],
-"ves|Round you go. La, la, la.": [
-2680452,
-5832,
-1.94
-],
-"ves|St Orrin rang. Constance has the Petrel in tow. A man with a split head and a girl of nine who won’t let go of the radio. Well done, you.": [
-2686284,
-24624,
-8.21
-],
-"ves|Tea. Yes. I had tea. I had it in my mouth.": [
-2710908,
-8316,
-2.77
-],
-"ves|Testing, testing. One, two. I hate this bit.": [
-2719224,
-8532,
-2.84
-],
-"ves|That’s everybody, love. That’s the job. You listen to everybody, and you try not to take it home.": [
-2727756,
-15660,
-5.22
-],
-"ves|That’s what a person sounds like. A person comes from somewhere.": [
-2743416,
-11232,
-3.74
-],
-"ves|There you are! Every bright line on that glass is somebody talking. Mostly it’s about fish.": [
-2754648,
-15552,
-5.18
-],
-"ves|There’s biscuits.": [
-2770200,
-4212,
-1.4
-],
-"ves|There’s one lifeboat, and it’s gone two hours at a time. So find them, place them, look them up in the register. Then decide.": [
-2774412,
-20736,
-6.91
-],
-"ves|Well, never mind the loop. You won’t want the loop. If anybody says mayday, just send the boat. Don’t think about it.": [
-2795148,
-18576,
-6.19
-],
-"ves|What did I tell you about the boat?": [
-2813724,
-5940,
-1.98
-],
-"ves|You switched it off.": [
-2819664,
-4536,
-1.51
-],
-"ves|You’ll have found the set, then. It was already on, wasn’t it?": [
-2824200,
-9720,
-3.24
-],
-"ves|You’ve a lovely voice, you know. Say something else.": [
-2833920,
-7668,
-2.56
-],
-"wha|Count the windows, love.": [
-2841588,
-7236,
-2.41
-],
-"wha|I think it’s us. I think they’ve found us.": [
-2848824,
+"orb|Is anybody still broadcasting? Anybody at all?": [
+2739852,
 10044,
 3.35
 ],
-"wha|They can’t see out. Not with the light on.": [
-2858868,
+"orb|It didn’t take long.": [
+2749896,
+4212,
+1.4
+],
+"orb|I’ll wave when I come over.": [
+2754108,
+4860,
+1.62
+],
+"orb|I’m not sure any more. I was told to count the lights.": [
+2758968,
+12096,
+4.03
+],
+"orb|I’ve been round nine times now and all the lights are out.": [
+2771064,
 11880,
 3.96
 ],
+"orb|Keep it on. Whatever it says to you, keep it on.": [
+2782944,
+11340,
+3.78
+],
+"orb|Oh, thank God. Thank God. I thought I’d dreamed you.": [
+2794284,
+15228,
+5.08
+],
+"orb|Please don’t switch it off.": [
+2809512,
+6372,
+2.12
+],
+"orb|There’s one left. A little one, on the coast.": [
+2815884,
+10692,
+3.56
+],
+"priest|And every one of them shall be ringing.": [
+2826576,
+7560,
+2.52
+],
+"priest|And on the last night the sea shall give up its telephones.": [
+2834136,
+11880,
+3.96
+],
+"priest|And what did he want?": [
+2846016,
+5616,
+1.87
+],
+"priest|Brethren, do not pick up.": [
+2851632,
+6912,
+2.3
+],
+"priest|Has he rung since?": [
+2858544,
+4752,
+1.58
+],
+"priest|The collection this week is for the roof.": [
+2863296,
+7560,
+2.52
+],
+"wha|Count the windows, love.": [
+2870856,
+6372,
+2.12
+],
+"wha|I think it’s us. I think they’ve found us.": [
+2877228,
+9396,
+3.13
+],
+"wha|They can’t see out. Not with the light on.": [
+2886624,
+8424,
+2.81
+],
 "wha|They’re at the set again. Same chair.": [
-2870748,
-10260,
-3.42
+2895048,
+7344,
+2.45
 ],
 "wha|They’re holding their breath.": [
-2881008,
-5400,
-1.8
+2902392,
+5184,
+1.73
 ],
 "whb|...Hello.": [
-2886408,
+2907576,
 3132,
 1.04
 ],
 "whb|Don’t tell them.": [
-2889540,
-4536,
-1.51
+2910708,
+3672,
+1.22
 ],
 "whb|Don’t wave.": [
-2894076,
-4104,
-1.37
+2914380,
+3996,
+1.33
 ],
 "whb|I love it when they do that.": [
-2898180,
-6804,
-2.27
-],
-"whb|Now count them from outside.": [
-2904984,
-7128,
-2.38
-],
-"whb|They’ve stopped turning the dial. They’ve gone ever so still.": [
-2912112,
-15984,
-5.33
-],
-"wid|Hello, love. Only me. I know you can’t pick up.": [
-2928096,
-9180,
-3.06
-],
-"wid|I did the bins. You’d have been proud of me.": [
-2937276,
-7560,
-2.52
-],
-"wid|I only ring to hear you on the machine. I think I’ve nearly worn you out.": [
-2944836,
-12636,
-4.21
-],
-"wid|I thought you’d never ask.": [
-2957472,
-6156,
-2.05
-],
-"wid|It’s two years on Sunday. I’ve bought a cake. I don’t know why I’ve bought a cake.": [
-2963628,
-12744,
-4.25
-],
-"wid|This is her father. I’ll wear my blue jacket.": [
-2976372,
-8208,
-2.74
-],
-"wife|Don’t you tell me to keep my voice down.": [
-2984580,
-6480,
-2.16
-],
-"wife|Don’t you tell me to keep my voice down. There’s nobody for nine miles.": [
-2991060,
-12096,
-4.03
-],
-"wife|Don’t. Please don’t tell him that.": [
-3003156,
+2918376,
 5724,
 1.91
 ],
-"wife|I know you can. I can hear her as well. That’s what frightens me.": [
-3008880,
-10368,
-3.46
+"whb|Now count them from outside.": [
+2924100,
+5940,
+1.98
 ],
-"wife|I went up to look. I know. I know there’s no room up there.": [
-3019248,
+"whb|They’ve stopped turning the dial. They’ve gone ever so still.": [
+2930040,
+12312,
+4.1
+],
+"wid|Hello, love. Only me. I know you can’t pick up.": [
+2942352,
+10584,
+3.53
+],
+"wid|I did the bins. You’d have been proud of me.": [
+2952936,
+8316,
+2.77
+],
+"wid|I only ring to hear you on the machine. I think I’ve nearly worn you out.": [
+2961252,
+13716,
+4.57
+],
+"wid|I thought you’d never ask.": [
+2974968,
+5508,
+1.84
+],
+"wid|It’s two years on Sunday. I’ve bought a cake. I don’t know why I’ve bought a cake.": [
+2980476,
+17172,
+5.72
+],
+"wid|This is her father. I’ll wear my blue jacket.": [
+2997648,
 9072,
 3.02
 ],
+"wife|Don’t you tell me to keep my voice down.": [
+3006720,
+9072,
+3.02
+],
+"wife|Don’t you tell me to keep my voice down. There’s nobody for nine miles.": [
+3015792,
+15552,
+5.18
+],
+"wife|Don’t. Please don’t tell him that.": [
+3031344,
+9396,
+3.13
+],
+"wife|I know you can. I can hear her as well. That’s what frightens me.": [
+3040740,
+15768,
+5.26
+],
+"wife|I went up to look. I know. I know there’s no room up there.": [
+3056508,
+14256,
+4.75
+],
 "wife|It was warm.": [
-3028320,
+3070764,
 3240,
 1.08
 ],
 "wife|I’ve lived here six years, Mum, I know how many stairs there are.": [
-3031560,
-11340,
-3.78
+3074004,
+12744,
+4.25
 ],
 "wife|Mum, it’s me. He’s asleep. I can’t talk loud.": [
-3042900,
-8964,
-2.99
+3086748,
+13932,
+4.64
 ],
 "wife|Thank you. Oh, thank you.": [
-3051864,
-5076,
-1.69
+3100680,
+8208,
+2.74
 ],
 "wife|There isn’t a baby, Colin.": [
-3056940,
-4860,
-1.62
-],
-"wife|There was a cot. I put my hand in it.": [
-3061800,
-6264,
-2.09
-],
-"wife|They’re just breathing. Colin, they’re just breathing at us.": [
-3068064,
-9396,
-3.13
-],
-"wife|Who is that? How long have you been listening?": [
-3077460,
-7236,
-2.41
-],
-"you0|Any salt with that?": [
-3084696,
-5184,
-1.73
-],
-"you0|Can you see anything outside?": [
-3089880,
-6372,
-2.12
-],
-"you0|Constance, say again. How many?": [
-3096252,
-6480,
-2.16
-],
-"you0|Could you keep the noise down?": [
-3102732,
+3108888,
 6156,
 2.05
 ],
+"wife|There was a cot. I put my hand in it.": [
+3115044,
+8856,
+2.95
+],
+"wife|They’re just breathing. Colin, they’re just breathing at us.": [
+3123900,
+12204,
+4.07
+],
+"wife|Who is that? How long have you been listening?": [
+3136104,
+8964,
+2.99
+],
+"wil|... You say it exactly the same way every time.": [
+3145068,
+10476,
+3.49
+],
+"wil|...It was going so well.": [
+3155544,
+5940,
+1.98
+],
+"wil|...You’re getting quite good at this.": [
+3161484,
+5832,
+1.94
+],
+"wil|Already? Marlow took a week. Well, I’ll tell you anyway. Nobody ever listens to me.": [
+3167316,
+20304,
+6.77
+],
+"wil|Am I? What a lovely thing to say.": [
+3187620,
+9504,
+3.17
+],
+"wil|And did you say anything? ... Oh, no. Well, it’s got that now.": [
+3197124,
+15444,
+5.15
+],
+"wil|And if I ring you later, ask me what I had for my tea. It was egg. It won’t know that. Goodnight.": [
+3212568,
+22464,
+7.49
+],
+"wil|Anything? No? The same all the way round?": [
+3235032,
+11232,
+3.74
+],
+"wil|Anyway. There’s biscuits.": [
+3246264,
+6804,
+2.27
+],
+"wil|Constance found them safe and very surprised. The coxswain would like a word with you some time.": [
+3253068,
+20304,
+6.77
+],
+"wil|Constance says there’s nothing on the Sisters. Flat water. They brought back a lifejacket. It’s stencilled 1961 and it’s still wet.": [
+3273372,
+30132,
+10.04
+],
+"wil|Cooee! Over here!": [
+3303504,
+4644,
+1.55
+],
+"wil|Down a bit. Towards the harbour. I’m in my kitchen.": [
+3308148,
+11448,
+3.82
+],
+"wil|Good. Now turn the loop to St Orrin, at the bottom of the chart. Hear me come up?": [
+3319596,
+17712,
+5.9
+],
+"wil|Good. Now we can talk.": [
+3337308,
+6588,
+2.2
+],
+"wil|He answered it. Then he went down to the water to meet it.": [
+3343896,
+12744,
+4.25
+],
+"wil|Hello, Skerry Nine. I’m William. I do days. Have we done this before?": [
+3356640,
+16416,
+5.47
+],
+"wil|Hello, hello, so sorry, the bus. It’s William, I do days. Have you found the set? I’ll show you how it works.": [
+3373056,
+24624,
+8.21
+],
+"wil|Hello? Skerry Nine? Oh, there you are. I’m William. I do days.": [
+3397680,
+17280,
+5.76
+],
+"wil|I do days. I do days. I do days.": [
+3414960,
+9720,
+3.24
+],
+"wil|If a voice is the same all the way round, it isn’t coming from anywhere. Be polite. Don’t give it anything.": [
+3424680,
+23112,
+7.7
+],
+"wil|It does do that. It likes to know who’s come.": [
+3447792,
+10260,
+3.42
+],
+"wil|It’s William. Constance has stopped answering. All five. They reached the Sisters and there was nobody in the water. There was a chair.": [
+3458052,
+30348,
+10.12
+],
+"wil|It’s William. I’ve just had St Orrin on the line. Constance has stopped answering. All five of them. And they say Gannet is tied up in the harbour. Has been for an hour.": [
+3488400,
+34560,
+11.52
+],
+"wil|It’s only William. Poor Gannet’s in trouble. You ought to send the boat, quick as you like.": [
+3522960,
+18144,
+6.05
+],
+"wil|No, I didn’t. I’ve only just got my coat off.": [
+3541104,
+9828,
+3.28
+],
+"wil|Now turn the loop, on the chart, until I’m at my loudest. That’s how you tell where a person is.": [
+3550932,
+19116,
+6.37
+],
+"wil|Oh, I’m quite close. I can see your light.": [
+3570048,
+10152,
+3.38
+],
+"wil|Oh, don’t do that.": [
+3580200,
+5616,
+1.87
+],
+"wil|Oh, is that your telephone? Don’t get that. Stay with me.": [
+3585816,
+13068,
+4.36
+],
+"wil|Oh, that’s very good.": [
+3598884,
+6372,
+2.12
+],
+"wil|Oh. Oh, no. It’s doing me now.": [
+3605256,
+11772,
+3.92
+],
+"wil|Perfect. Thank you.": [
+3617028,
+5832,
+1.94
+],
+"wil|Put the phone down and come and find me on the set. Six, six, two, two.": [
+3622860,
+15120,
+5.04
+],
+"wil|Right, quick lesson. I’ll hop along the dial, and you come and find me. Ready? Off I go.": [
+3637980,
+19224,
+6.41
+],
+"wil|Right. Well. Do think.": [
+3657204,
+8208,
+2.74
+],
+"wil|Round you go. La, la, la.": [
+3665412,
+7236,
+2.41
+],
+"wil|St Orrin rang. Constance has the Petrel in tow. A man with a split head and a girl of nine who won’t let go of the radio. Well done, you.": [
+3672648,
+31536,
+10.51
+],
+"wil|Tea. Yes. I had tea. I had it in my mouth.": [
+3704184,
+13068,
+4.36
+],
+"wil|Testing, testing. One, two. I hate this bit.": [
+3717252,
+14148,
+4.72
+],
+"wil|That’s everybody. That’s the job. You listen to everybody, and you try not to take it home.": [
+3731400,
+20412,
+6.8
+],
+"wil|That’s what a person sounds like. A person comes from somewhere.": [
+3751812,
+12960,
+4.32
+],
+"wil|There you are! Every bright line on that glass is somebody talking. Mostly it’s about fish.": [
+3764772,
+21492,
+7.16
+],
+"wil|There’s biscuits.": [
+3786264,
+4536,
+1.51
+],
+"wil|There’s one lifeboat, and it’s gone two hours at a time. So find them, place them, look them up in the register. Then decide.": [
+3790800,
+27540,
+9.18
+],
+"wil|Well, never mind the loop. You won’t want the loop. If anybody says mayday, just send the boat. Don’t think about it.": [
+3818340,
+24408,
+8.14
+],
+"wil|What did I tell you about the boat?": [
+3842748,
+6804,
+2.27
+],
+"wil|You switched it off.": [
+3849552,
+4644,
+1.55
+],
+"wil|You’ll have found the set, then. It was already on, wasn’t it?": [
+3854196,
+11232,
+3.74
+],
+"wil|You’ve a lovely voice, you know. Say something else.": [
+3865428,
+10476,
+3.49
+],
+"you0|Any salt with that?": [
+3875904,
+4320,
+1.44
+],
+"you0|Can you see anything outside?": [
+3880224,
+6264,
+2.09
+],
+"you0|Constance, say again. How many?": [
+3886488,
+7992,
+2.66
+],
+"you0|Could you keep the noise down?": [
+3894480,
+5400,
+1.8
+],
 "you0|Eleven o’clock.": [
-3108888,
+3899880,
 4860,
 1.62
 ],
 "you0|Five o’clock.": [
-3113748,
+3904740,
 4212,
 1.4
 ],
 "you0|Four o’clock.": [
-3117960,
-4104,
-1.37
+3908952,
+3456,
+1.15
 ],
 "you0|Gannet, keep this channel clear.": [
-3122064,
-6480,
-2.16
+3912408,
+7236,
+2.41
 ],
 "you0|Gannet, the boat is on its way.": [
-3128544,
-6480,
-2.16
+3919644,
+7344,
+2.45
 ],
 "you0|Gave away a ham.": [
-3135024,
+3926988,
 4968,
 1.66
 ],
 "you0|Good evening, Gannet. Loud and clear.": [
-3139992,
-7560,
-2.52
+3931956,
+7992,
+2.66
 ],
 "you0|Held the key and said nothing.": [
-3147552,
-6372,
-2.12
+3939948,
+7020,
+2.34
 ],
 "you0|Heron, I hear you. Hold on.": [
-3153924,
-5940,
-1.98
+3946968,
+7776,
+2.59
 ],
 "you0|Heron, how many aboard?": [
-3159864,
-5616,
-1.87
+3954744,
+6156,
+2.05
 ],
 "you0|House!": [
-3165480,
-3024,
-1.01
+3960900,
+2592,
+0.86
 ],
 "you0|How many aboard?": [
-3168504,
-4644,
-1.55
+3963492,
+4320,
+1.44
 ],
 "you0|How will you be paying?": [
-3173148,
-5184,
-1.73
+3967812,
+4752,
+1.58
 ],
 "you0|I can’t hear a baby.": [
-3178332,
-5292,
-1.76
+3972564,
+5508,
+1.84
 ],
 "you0|I said,": [
-3183624,
+3978072,
 2808,
 0.94
 ],
 "you0|I said, “Best of three?”": [
-3186432,
-5400,
-1.8
+3980880,
+4860,
+1.62
 ],
 "you0|I said, “Good game.”": [
-3191832,
-4644,
-1.55
+3985740,
+5616,
+1.87
 ],
 "you0|Ida Grey, what year is it?": [
-3196476,
-6156,
-2.05
-],
-"you0|Is everything all right there?": [
-3202632,
-6264,
-2.09
-],
-"you0|Is that a real move?": [
-3208896,
-5292,
-1.76
-],
-"you0|Is the pump completely dead?": [
-3214188,
-6372,
-2.12
-],
-"you0|It said something?": [
-3220560,
-4428,
-1.48
-],
-"you0|It turned itself on.": [
-3224988,
-5076,
-1.69
-],
-"you0|It’s later than that.": [
-3230064,
-5184,
-1.73
-],
-"you0|I’d rather not.": [
-3235248,
-4428,
-1.48
-],
-"you0|I’ll think about it.": [
-3239676,
-4860,
-1.62
-],
-"you0|I’m here. This is Skerry Nine.": [
-3244536,
-6264,
-2.09
-],
-"you0|I’m not going anywhere.": [
-3250800,
-5400,
-1.8
-],
-"you0|Kept the door shut.": [
-3256200,
-4860,
-1.62
-],
-"you0|Lifeboat sent to Far Light.": [
-3261060,
-6588,
-2.2
-],
-"you0|Lifeboat sent to Gannet.": [
-3267648,
-5940,
-1.98
-],
-"you0|Lifeboat sent to Heron.": [
-3273588,
-5940,
-1.98
-],
-"you0|Lifeboat sent to Ida Grey.": [
-3279528,
-6588,
-2.2
-],
-"you0|Lifeboat sent to Oystercatcher.": [
-3286116,
+3991356,
 7128,
 2.38
 ],
+"you0|Is everything all right there?": [
+3998484,
+4860,
+1.62
+],
+"you0|Is that a real move?": [
+4003344,
+4968,
+1.66
+],
+"you0|Is the pump completely dead?": [
+4008312,
+6588,
+2.2
+],
+"you0|It said something?": [
+4014900,
+4104,
+1.37
+],
+"you0|It turned itself on.": [
+4019004,
+4752,
+1.58
+],
+"you0|It’s later than that.": [
+4023756,
+6480,
+2.16
+],
+"you0|I’d rather not.": [
+4030236,
+4320,
+1.44
+],
+"you0|I’ll think about it.": [
+4034556,
+5616,
+1.87
+],
+"you0|I’m here. This is Skerry Nine.": [
+4040172,
+8424,
+2.81
+],
+"you0|I’m not going anywhere.": [
+4048596,
+5292,
+1.76
+],
+"you0|Kept the door shut.": [
+4053888,
+3132,
+1.04
+],
+"you0|Lifeboat sent to Far Light.": [
+4057020,
+6372,
+2.12
+],
+"you0|Lifeboat sent to Gannet.": [
+4063392,
+5616,
+1.87
+],
+"you0|Lifeboat sent to Heron.": [
+4069008,
+5616,
+1.87
+],
+"you0|Lifeboat sent to Ida Grey.": [
+4074624,
+6480,
+2.16
+],
+"you0|Lifeboat sent to Marlow.": [
+4081104,
+5832,
+1.94
+],
+"you0|Lifeboat sent to Oystercatcher.": [
+4086936,
+6804,
+2.27
+],
 "you0|Lifeboat sent to Petrel.": [
-3293244,
-6048,
-2.02
+4093740,
+5832,
+1.94
 ],
 "you0|Lifeboat sent to a hungry woman.": [
-3299292,
+4099572,
 7128,
 2.38
 ],
 "you0|Lifeboat sent to a whale.": [
-3306420,
-6156,
-2.05
+4106700,
+6048,
+2.02
 ],
 "you0|Lifeboat sent to the bingo.": [
-3312576,
+4112748,
+6048,
+2.02
+],
+"you0|Lifeboat sent to the weather man.": [
+4118796,
 6264,
 2.09
 ],
-"you0|Lifeboat sent to the weather man.": [
-3318840,
-6696,
-2.23
-],
 "you0|Lifeboat sent to undefined.": [
-3325536,
+4125060,
 6696,
 2.23
 ],
 "you0|Madam, this is a distress frequency.": [
-3332232,
-7992,
-2.66
+4131756,
+8748,
+2.92
 ],
 "you0|Marlow’s gone, I’m afraid.": [
-3340224,
-6264,
-2.09
+4140504,
+6372,
+2.12
 ],
 "you0|Midnight.": [
-3346488,
-3456,
-1.15
+4146876,
+2916,
+0.97
 ],
 "you0|No. First night.": [
-3349944,
-4644,
-1.55
+4149792,
+5616,
+1.87
 ],
 "you0|Not one fish?": [
-3354588,
-4428,
-1.48
+4155408,
+5076,
+1.69
 ],
 "you0|One minute to five. Operator turned round.": [
-3359016,
-8532,
-2.84
+4160484,
+10044,
+3.35
 ],
 "you0|One o’clock.": [
-3367548,
-4104,
-1.37
+4170528,
+3240,
+1.08
 ],
 "you0|One visitor. Still here.": [
-3371652,
-5940,
-1.98
+4173768,
+7128,
+2.38
 ],
 "you0|Opened the door.": [
-3377592,
+4180896,
 4428,
 1.48
 ],
 "you0|Queen to the window.": [
-3382020,
-4860,
-1.62
+4185324,
+4428,
+1.48
 ],
 "you0|Report the pigeon’s intentions.": [
-3386880,
-6912,
-2.3
+4189752,
+6696,
+2.23
 ],
 "you0|Send it, and don’t think.": [
-3393792,
-5292,
-1.76
+4196448,
+6480,
+2.16
 ],
 "you0|Skerry Nine. Night log.": [
-3399084,
-5832,
-1.94
+4202928,
+7128,
+2.38
 ],
 "you0|Skerry Nine. Still here.": [
-3404916,
-5616,
-1.87
+4210056,
+7020,
+2.34
 ],
 "you0|Something about the sea.": [
-3410532,
+4217076,
 5508,
 1.84
 ],
 "you0|Something cheerful.": [
-3416040,
-4968,
-1.66
+4222584,
+4536,
+1.51
 ],
 "you0|Such as?": [
-3421008,
+4227120,
+3348,
+1.12
+],
+"you0|Take your time.": [
+4230468,
 3672,
 1.22
 ],
-"you0|Take your time.": [
-3424680,
-4428,
-1.48
-],
 "you0|The boat is coming.": [
-3429108,
-4644,
-1.55
+4234140,
+3132,
+1.04
 ],
 "you0|This is Skerry Nine.": [
-3433752,
-4968,
-1.66
+4237272,
+5508,
+1.84
 ],
 "you0|Three o’clock.": [
-3438720,
+4242780,
 4212,
 1.4
 ],
 "you0|Twenty minutes, love.": [
-3442932,
-5292,
-1.76
+4246992,
+6048,
+2.02
 ],
 "you0|Two o’clock.": [
-3448224,
-3996,
-1.33
+4253040,
+3348,
+1.12
 ],
 "you0|We can hear you breathing.": [
-3452220,
-5616,
-1.87
+4256388,
+5724,
+1.91
 ],
 "you0|What did you have for your tea?": [
-3457836,
-5616,
-1.87
+4262112,
+4320,
+1.44
 ],
 "you0|What happened to Marlow?": [
-3463452,
-5400,
-1.8
+4266432,
+4644,
+1.55
 ],
 "you0|What light on the slipway?": [
-3468852,
+4271076,
+5724,
+1.91
+],
+"you0|What was the last fellow like?": [
+4276800,
 5940,
 1.98
 ],
-"you0|What was the last fellow like?": [
-3474792,
-6156,
-2.05
-],
-"you0|What’s the pay like?": [
-3480948,
+"you0|What’s the date, Marlow?": [
+4282740,
 4968,
 1.66
 ],
+"you0|What’s the pay like?": [
+4287708,
+4320,
+1.44
+],
 "you0|Where are you calling from?": [
-3485916,
-5184,
-1.73
+4292028,
+4752,
+1.58
 ],
 "you0|Where are you?": [
-3491100,
-4212,
-1.4
+4296780,
+3456,
+1.15
 ],
 "you0|Which way did it go?": [
-3495312,
-5292,
-1.76
+4300236,
+4644,
+1.55
 ],
 "you0|Who is this?": [
-3500604,
+4304880,
 3996,
 1.33
 ],
 "you0|Who were all those people?": [
-3504600,
+4308876,
 5292,
 1.76
 ],
 "you0|Who’s that behind you?": [
-3509892,
-5508,
-1.84
+4314168,
+4428,
+1.48
 ],
 "you0|Yes, I’m getting the hang of it.": [
-3515400,
+4318596,
+6912,
+2.3
+],
+"you0|Yes. I can hear her.": [
+4325508,
+5832,
+1.94
+],
+"you0|Yes. The boat is coming.": [
+4331340,
 6156,
 2.05
 ],
-"you0|Yes. I can hear her.": [
-3521556,
-4860,
-1.62
-],
-"you0|Yes. The boat is coming.": [
-3526416,
-5508,
-1.84
-],
 "you0|Yes. What did you have for your tea?": [
-3531924,
-6372,
-2.12
+4337496,
+7992,
+2.66
 ],
 "you0|You already did.": [
-3538296,
-4752,
-1.58
-],
-"you0|You did it right. Stay by the radio.": [
-3543048,
-7020,
-2.34
-],
-"you0|You found me.": [
-3550068,
-3888,
-1.3
-],
-"you0|You said I had a lovely voice.": [
-3553956,
-6264,
-2.09
-],
-"you0|You’re just as loud everywhere.": [
-3560220,
-6372,
-2.12
-],
-"you0|You’re not Gannet.": [
-3566592,
+4345488,
 4320,
 1.44
 ],
-"you1|Any salt with that?": [
-3570912,
-5616,
-1.87
+"you0|You did it right. Stay by the radio.": [
+4349808,
+9936,
+3.31
 ],
-"you1|Can you see anything outside?": [
-3576528,
+"you0|You found me.": [
+4359744,
+3456,
+1.15
+],
+"you0|You said I had a lovely voice.": [
+4363200,
 7020,
 2.34
 ],
+"you0|You’re just as loud everywhere.": [
+4370220,
+7452,
+2.48
+],
+"you0|You’re not Gannet.": [
+4377672,
+3348,
+1.12
+],
+"you1|Any salt with that?": [
+4381020,
+4968,
+1.66
+],
+"you1|Can you see anything outside?": [
+4385988,
+6372,
+2.12
+],
 "you1|Constance, say again. How many?": [
-3583548,
-6804,
-2.27
+4392360,
+8640,
+2.88
 ],
 "you1|Could you keep the noise down?": [
-3590352,
-6588,
-2.2
+4401000,
+5616,
+1.87
 ],
 "you1|Eleven o’clock.": [
-3596940,
+4406616,
 5184,
 1.73
 ],
 "you1|Five o’clock.": [
-3602124,
+4411800,
 4428,
 1.48
 ],
 "you1|Four o’clock.": [
-3606552,
-4320,
-1.44
+4416228,
+3780,
+1.26
 ],
 "you1|Gannet, keep this channel clear.": [
-3610872,
-6912,
-2.3
+4420008,
+7560,
+2.52
 ],
 "you1|Gannet, the boat is on its way.": [
-3617784,
-6804,
-2.27
+4427568,
+7452,
+2.48
 ],
 "you1|Gave away a ham.": [
-3624588,
+4435020,
 5076,
 1.69
 ],
 "you1|Good evening, Gannet. Loud and clear.": [
-3629664,
-7560,
-2.52
-],
-"you1|Held the key and said nothing.": [
-3637224,
+4440096,
 6804,
 2.27
 ],
+"you1|Held the key and said nothing.": [
+4446900,
+7560,
+2.52
+],
 "you1|Heron, I hear you. Hold on.": [
-3644028,
-5940,
-1.98
+4454460,
+8424,
+2.81
 ],
 "you1|Heron, how many aboard?": [
-3649968,
-6156,
-2.05
+4462884,
+6696,
+2.23
 ],
 "you1|House!": [
-3656124,
-3240,
-1.08
+4469580,
+2808,
+0.94
 ],
 "you1|How many aboard?": [
-3659364,
-5184,
-1.73
+4472388,
+4536,
+1.51
 ],
 "you1|How will you be paying?": [
-3664548,
+4476924,
+4968,
+1.66
+],
+"you1|I can’t hear a baby.": [
+4481892,
 5724,
 1.91
 ],
-"you1|I can’t hear a baby.": [
-3670272,
-5832,
-1.94
-],
 "you1|I said,": [
-3676104,
+4487616,
 3240,
 1.08
 ],
 "you1|I said, “Best of three?”": [
-3679344,
+4490856,
+6372,
+2.12
+],
+"you1|I said, “Good game.”": [
+4497228,
 5940,
 1.98
 ],
-"you1|I said, “Good game.”": [
-3685284,
-4860,
-1.62
-],
 "you1|Ida Grey, what year is it?": [
-3690144,
-6480,
-2.16
-],
-"you1|Is everything all right there?": [
-3696624,
+4503168,
 6588,
 2.2
 ],
+"you1|Is everything all right there?": [
+4509756,
+5292,
+1.76
+],
 "you1|Is that a real move?": [
-3703212,
-5940,
-1.98
+4515048,
+5184,
+1.73
 ],
 "you1|Is the pump completely dead?": [
-3709152,
-6696,
-2.23
+4520232,
+6588,
+2.2
 ],
 "you1|It said something?": [
-3715848,
+4526820,
 4968,
 1.66
 ],
 "you1|It turned itself on.": [
-3720816,
-5400,
-1.8
+4531788,
+5292,
+1.76
 ],
 "you1|It’s later than that.": [
-3726216,
-5616,
-1.87
+4537080,
+5184,
+1.73
 ],
 "you1|I’d rather not.": [
-3731832,
+4542264,
+4536,
+1.51
+],
+"you1|I’ll think about it.": [
+4546800,
+4752,
+1.58
+],
+"you1|I’m here. This is Skerry Nine.": [
+4551552,
+8640,
+2.88
+],
+"you1|I’m not going anywhere.": [
+4560192,
+5508,
+1.84
+],
+"you1|Kept the door shut.": [
+4565700,
 4644,
 1.55
 ],
-"you1|I’ll think about it.": [
-3736476,
-5292,
-1.76
-],
-"you1|I’m here. This is Skerry Nine.": [
-3741768,
-6372,
-2.12
-],
-"you1|I’m not going anywhere.": [
-3748140,
-5832,
-1.94
-],
-"you1|Kept the door shut.": [
-3753972,
-5292,
-1.76
-],
 "you1|Lifeboat sent to Far Light.": [
-3759264,
+4570344,
+6480,
+2.16
+],
+"you1|Lifeboat sent to Gannet.": [
+4576824,
+6048,
+2.02
+],
+"you1|Lifeboat sent to Heron.": [
+4582872,
+6264,
+2.09
+],
+"you1|Lifeboat sent to Ida Grey.": [
+4589136,
 6696,
 2.23
 ],
-"you1|Lifeboat sent to Gannet.": [
-3765960,
-6372,
-2.12
+"you1|Lifeboat sent to Marlow.": [
+4595832,
+5940,
+1.98
 ],
-"you1|Lifeboat sent to Heron.": [
-3772332,
-6372,
-2.12
-],
-"you1|Lifeboat sent to Ida Grey.": [
-3778704,
+"you1|Lifeboat sent to Oystercatcher.": [
+4601772,
 6912,
 2.3
 ],
-"you1|Lifeboat sent to Oystercatcher.": [
-3785616,
-7452,
-2.48
-],
 "you1|Lifeboat sent to Petrel.": [
-3793068,
+4608684,
 6264,
 2.09
 ],
 "you1|Lifeboat sent to a hungry woman.": [
-3799332,
+4614948,
 7452,
 2.48
 ],
 "you1|Lifeboat sent to a whale.": [
-3806784,
-6264,
-2.09
+4622400,
+8424,
+2.81
 ],
 "you1|Lifeboat sent to the bingo.": [
-3813048,
+4630824,
+6588,
+2.2
+],
+"you1|Lifeboat sent to the weather man.": [
+4637412,
+4968,
+1.66
+],
+"you1|Lifeboat sent to undefined.": [
+4642380,
 6696,
 2.23
 ],
-"you1|Lifeboat sent to the weather man.": [
-3819744,
-7020,
-2.34
-],
-"you1|Lifeboat sent to undefined.": [
-3826764,
-6912,
-2.3
-],
 "you1|Madam, this is a distress frequency.": [
-3833676,
-8316,
-2.77
+4649076,
+9288,
+3.1
 ],
 "you1|Marlow’s gone, I’m afraid.": [
-3841992,
-6480,
-2.16
+4658364,
+6804,
+2.27
 ],
 "you1|Midnight.": [
-3848472,
-3564,
-1.19
+4665168,
+3348,
+1.12
 ],
 "you1|No. First night.": [
-3852036,
-4860,
-1.62
+4668516,
+5940,
+1.98
 ],
 "you1|Not one fish?": [
-3856896,
-4860,
-1.62
+4674456,
+6696,
+2.23
 ],
 "you1|One minute to five. Operator turned round.": [
-3861756,
-8856,
-2.95
+4681152,
+10260,
+3.42
 ],
 "you1|One o’clock.": [
-3870612,
-4212,
-1.4
+4691412,
+3672,
+1.22
 ],
 "you1|One visitor. Still here.": [
-3874824,
-6264,
-2.09
+4695084,
+7668,
+2.56
 ],
 "you1|Opened the door.": [
-3881088,
+4702752,
 4536,
 1.51
 ],
 "you1|Queen to the window.": [
-3885624,
-5400,
-1.8
+4707288,
+4752,
+1.58
 ],
 "you1|Report the pigeon’s intentions.": [
-3891024,
+4712040,
+6912,
+2.3
+],
+"you1|Send it, and don’t think.": [
+4718952,
+6804,
+2.27
+],
+"you1|Skerry Nine. Night log.": [
+4725756,
 7344,
 2.45
 ],
-"you1|Send it, and don’t think.": [
-3898368,
+"you1|Skerry Nine. Still here.": [
+4733100,
+6264,
+2.09
+],
+"you1|Something about the sea.": [
+4739364,
 5724,
 1.91
 ],
-"you1|Skerry Nine. Night log.": [
-3904092,
-6156,
-2.05
-],
-"you1|Skerry Nine. Still here.": [
-3910248,
-6048,
-2.02
-],
-"you1|Something about the sea.": [
-3916296,
-5832,
-1.94
-],
 "you1|Something cheerful.": [
-3922128,
-5292,
-1.76
+4745088,
+4644,
+1.55
 ],
 "you1|Such as?": [
-3927420,
-3888,
-1.3
+4749732,
+3456,
+1.15
 ],
 "you1|Take your time.": [
-3931308,
+4753188,
 4536,
 1.51
 ],
 "you1|The boat is coming.": [
-3935844,
-5076,
-1.69
+4757724,
+5508,
+1.84
 ],
 "you1|This is Skerry Nine.": [
-3940920,
-5400,
-1.8
+4763232,
+5940,
+1.98
 ],
 "you1|Three o’clock.": [
-3946320,
+4769172,
 4428,
 1.48
 ],
 "you1|Twenty minutes, love.": [
-3950748,
-5724,
-1.91
+4773600,
+4968,
+1.66
 ],
 "you1|Two o’clock.": [
-3956472,
-4212,
-1.4
+4778568,
+3564,
+1.19
 ],
 "you1|We can hear you breathing.": [
-3960684,
-6156,
-2.05
+4782132,
+6048,
+2.02
 ],
 "you1|What did you have for your tea?": [
-3966840,
-6156,
-2.05
-],
-"you1|What happened to Marlow?": [
-3972996,
-5832,
-1.94
-],
-"you1|What light on the slipway?": [
-3978828,
-6372,
-2.12
-],
-"you1|What was the last fellow like?": [
-3985200,
-6480,
-2.16
-],
-"you1|What’s the pay like?": [
-3991680,
-5184,
-1.73
-],
-"you1|Where are you calling from?": [
-3996864,
-5940,
-1.98
-],
-"you1|Where are you?": [
-4002804,
-4752,
-1.58
-],
-"you1|Which way did it go?": [
-4007556,
+4788180,
 5400,
 1.8
 ],
+"you1|What happened to Marlow?": [
+4793580,
+5292,
+1.76
+],
+"you1|What light on the slipway?": [
+4798872,
+6048,
+2.02
+],
+"you1|What was the last fellow like?": [
+4804920,
+6156,
+2.05
+],
+"you1|What’s the date, Marlow?": [
+4811076,
+5508,
+1.84
+],
+"you1|What’s the pay like?": [
+4816584,
+4860,
+1.62
+],
+"you1|Where are you calling from?": [
+4821444,
+5184,
+1.73
+],
+"you1|Where are you?": [
+4826628,
+3672,
+1.22
+],
+"you1|Which way did it go?": [
+4830300,
+4968,
+1.66
+],
 "you1|Who is this?": [
-4012956,
-4536,
-1.51
+4835268,
+3780,
+1.26
 ],
 "you1|Who were all those people?": [
-4017492,
+4839048,
 5724,
 1.91
 ],
 "you1|Who’s that behind you?": [
-4023216,
-5940,
-1.98
-],
-"you1|Yes, I’m getting the hang of it.": [
-4029156,
-6696,
-2.23
-],
-"you1|Yes. I can hear her.": [
-4035852,
+4844772,
 4968,
 1.66
 ],
+"you1|Yes, I’m getting the hang of it.": [
+4849740,
+6912,
+2.3
+],
+"you1|Yes. I can hear her.": [
+4856652,
+6264,
+2.09
+],
 "you1|Yes. The boat is coming.": [
-4040820,
-5832,
-1.94
+4862916,
+6696,
+2.23
 ],
 "you1|Yes. What did you have for your tea?": [
-4046652,
-6696,
-2.23
+4869612,
+7884,
+2.63
 ],
 "you1|You already did.": [
-4053348,
-5076,
-1.69
+4877496,
+4860,
+1.62
 ],
 "you1|You did it right. Stay by the radio.": [
-4058424,
-7668,
-2.56
+4882356,
+10908,
+3.64
 ],
 "you1|You found me.": [
-4066092,
-4212,
-1.4
+4893264,
+5292,
+1.76
 ],
 "you1|You said I had a lovely voice.": [
-4070304,
-7128,
-2.38
+4898556,
+7884,
+2.63
 ],
 "you1|You’re just as loud everywhere.": [
-4077432,
-6696,
-2.23
+4906440,
+7344,
+2.45
 ],
 "you1|You’re not Gannet.": [
-4084128,
-4536,
-1.51
+4913784,
+3348,
+1.12
 ]
 }

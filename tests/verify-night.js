@@ -33,4 +33,8 @@ check('the last station reads back your own log', eager.S.get('self').heard.some
 for (const s of LP.SIGNALS) if (s.bear !== null) { const p = LP.PLACES.find(q => LP.gap(q[1], s.bear) < 3); if (!p) check(`${s.id} comes from somewhere on the map`, false); }
 let worst = 0; for (let t = 5; t < 360; t++) { const n = LP.SIGNALS.filter(s => s.from <= t && s.to > t).length; worst = n ? 0 : worst + 1; if (worst > 25) { check('no long dead air', false, LP.clock(t)); break; } }
 let clash = 0; for (const a of LP.SIGNALS) for (const b of LP.SIGNALS) if (a !== b && Math.abs(a.f - b.f) < 5 && a.from < b.to && b.from < a.to) clash++; check('no two stations sit on top of each other', !clash);
+{ const S = LP.makeShift(); while (S.t < 300) S.step(.05); const m = S.get('marlow'); S.f = m.f; for (let i = 0; i < 700 && m.heard.length < 2; i++) S.step(.05); const sent = S.launch(m); while (!S.over) { if (S.door) S.knock('shut'); S.step(.05); }
+  check('the dead man calls, comes from nowhere, and costs the lifeboat if believed', m.bear === null && sent && S.flags.boatLost === 1 && S.finds.has('marlow') && S.ev.some(e => e.type === 'phone' && /There was a chair/.test(e.text))); }
+check('the night opens on Marlow’s tape, and the thing gets the last word on it', LP.OPEN[0].ph === 2 && LP.OPEN[0].v === 'mar' && LP.OPEN.filter(b => b.ph === 2).pop().v === 'deep');
+check('the job fits in five lines', LP.GUIDE.length === 5);
 console.log(bad ? `\n${bad} CHECK(S) FAILED` : '\nALL NIGHT CHECKS PASSED'); process.exit(bad ? 1 : 0);

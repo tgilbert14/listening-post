@@ -16,8 +16,17 @@ LP.MARLOW = [
 /* The opening happens on the set. Each beat is one line: v the voice, f where on the dial, bear where from (null = nowhere).
    drift: the dial moves by itself. ph: it is on the telephone. wait: what the operator has to do before it goes on.
    A reply is [what you say, what comes back, flag, what you can say next]. “Quoted” words you once said come back in your own voice. */
-const FAKE = { v: 'ves', f: 6612, bear: null, say: 'Vesper, who does days' }, REAL = { v: 'ves', bear: 178, say: 'Vesper, who does days' };
+const TAPE = { v: 'mar', ph: 2, f: 6699, bear: null }, FAKE = { v: 'wil', f: 6612, bear: null, say: 'William, who does days' }, REAL = { v: 'wil', bear: 178, say: 'William, who does days' };
 LP.OPEN = [
+  { ...TAPE, x: 'Testing. Marlow, Skerry Nine. The eleventh of November.' },
+  { ...TAPE, x: 'If you’re hearing this, they’ve given you my chair.' },
+  { ...TAPE, x: 'The job is simple. People call. You find where they are. You send the boat.' },
+  { ...TAPE, x: 'But there is something out there that isn’t people. It has no voice of its own. So it borrows.' },
+  { ...TAPE, x: 'It will sound like somebody you trust. Turn the loop. A person comes from somewhere. It comes from everywhere.' },
+  { ...TAPE, x: 'Don’t talk to it. Every word you give it, it keeps.' },
+  { ...TAPE, x: 'It has mine now. So if I call you tonight' },
+  { ...TAPE, v: 'deep', x: 'Marlow isn’t here any more. We are.' },
+  { ...TAPE, v: 'deep', x: 'Sit down. Put the headphones on. We saved you the chair.' },
   { drift: 1, v: 'chip', f: 6690, x: '...and I said to her, that’s not a seal, Margaret.' },
   { drift: 1, v: 'num', f: 6681, x: 'Seven. Seven. Seven. Sorry. Seven.' },
   { drift: 1, v: 'high', f: 6660, x: '...and if you have lost a leg, please see Brian at the interval.', bed: 'hall' },
@@ -28,10 +37,10 @@ LP.OPEN = [
   { drift: 1, v: 'cast', f: 6676, x: 'Fog. Fog. Good. Fog. Four. Fog.' },
   { drift: 1, v: 'low', f: 6618, x: 'Is there a new one yet? Up on the Nine?', bed: 'engine' },
   { drift: 1, v: 'mid', f: 6618, x: 'There’s always a new one. Shh. The light’s come on.', bed: 'engine' },
-  { ...FAKE, drift: 1, x: 'Hello? Skerry Nine? Oh, there you are. I’m Vesper. I do days.' },
+  { ...FAKE, drift: 1, x: 'Hello? Skerry Nine? Oh, there you are. I’m William. I do days.' },
   { ...FAKE, x: 'You’ll have found the set, then. It was already on, wasn’t it?', opts: [
-    ['It turned itself on.', ['It does do that. It likes to be first.'], 'on'],
-    ['Who were all those people?', ['That’s everybody, love. That’s the job. You listen to everybody, and you try not to take it home.'], 'who']] },
+    ['It turned itself on.', ['It does do that. It likes to know who’s come.'], 'on'],
+    ['Who were all those people?', ['That’s everybody. That’s the job. You listen to everybody, and you try not to take it home.'], 'who']] },
   { ...FAKE, x: 'Right, quick lesson. I’ll hop along the dial, and you come and find me. Ready? Off I go.' },
   { ...FAKE, f: 6634, wait: 'tune', x: 'Cooee! Over here!' },
   { ...FAKE, f: 6634, x: 'There you are! Every bright line on that glass is somebody talking. Mostly it’s about fish.' },
@@ -39,16 +48,16 @@ LP.OPEN = [
   { ...FAKE, f: 6634, wait: 'turn', x: 'Round you go. La, la, la.' },
   { ...FAKE, f: 6634, x: 'Anything? No? The same all the way round?', opts: [
     ['You’re just as loud everywhere.', ['Am I? What a lovely thing to say.'], 'loud'],
-    ['Where are you calling from?', ['Oh, I’m quite close.'], 'where']] },
+    ['Where are you calling from?', ['Oh, I’m quite close. I can see your light.'], 'where']] },
   { ...FAKE, f: 6634, x: 'Well, never mind the loop. You won’t want the loop. If anybody says mayday, just send the boat. Don’t think about it.' },
   { ...FAKE, f: 6634, x: 'You’ve a lovely voice, you know. Say something else.', opts: [
     ['Such as?', ['“Such as?” ... “Such as?” Oh, that’s very good.'], 'such'],
     ['I’d rather not.', ['“I’d rather not.” ... “I’d rather not.” Perfect. Thank you.'], 'rather']] },
-  { ...FAKE, f: 6634, wait: 'answer', x: 'Oh, is that your telephone? Don’t get that.' },
-  { ...REAL, f: 6634, ph: 1, x: 'Hello, hello, so sorry, the bus. It’s Vesper, I do days. Have you found the set? I’ll show you how it works.', opts: [
-    ['You already did.', ['No, I didn’t, love. I’ve only just got my coat off.', 'Oh. Oh, no. It’s doing me now.', 'What did I tell you about the boat?'], 'told', [
+  { ...FAKE, f: 6634, wait: 'answer', x: 'Oh, is that your telephone? Don’t get that. Stay with me.' },
+  { ...REAL, f: 6634, ph: 1, x: 'Hello, hello, so sorry, the bus. It’s William, I do days. Have you found the set? I’ll show you how it works.', opts: [
+    ['You already did.', ['No, I didn’t. I’ve only just got my coat off.', 'Oh. Oh, no. It’s doing me now.', 'What did I tell you about the boat?'], 'told', [
       ['Send it, and don’t think.', ['Right. Well. Do think.'], 'think'],
-      ['You said I had a lovely voice.', ['And did you say anything? ... Oh, love. Well, it’s got that now.'], 'lovely']]],
+      ['You said I had a lovely voice.', ['And did you say anything? ... Oh, no. Well, it’s got that now.'], 'lovely']]],
     ['Yes, I’m getting the hang of it.', ['Already? Marlow took a week. Well, I’ll tell you anyway. Nobody ever listens to me.'], 'fine']] },
   { ...REAL, ph: 1, f: 6622, x: 'Put the phone down and come and find me on the set. Six, six, two, two.' },
   { ...REAL, f: 6622, wait: 'tune', x: 'Testing, testing. One, two. I hate this bit.' },
@@ -57,13 +66,13 @@ LP.OPEN = [
   { ...REAL, f: 6622, x: 'That’s what a person sounds like. A person comes from somewhere.' },
   { ...REAL, f: 6622, x: 'If a voice is the same all the way round, it isn’t coming from anywhere. Be polite. Don’t give it anything.' },
   { ...REAL, f: 6622, x: 'There’s one lifeboat, and it’s gone two hours at a time. So find them, place them, look them up in the register. Then decide.', opts: [
-    ['What happened to Marlow?', ['He answered one.', 'Anyway! There’s biscuits.'], 'marlow'],
+    ['What happened to Marlow?', ['He answered it. Then he went down to the water to meet it.', 'Anyway. There’s biscuits.'], 'marlow'],
     ['What’s the pay like?', ['There’s biscuits.'], 'pay']] },
-  { ...REAL, f: 6622, x: 'And if I ring you later, ask me what I had for my tea. It was egg. Goodnight, love.' }];
-LP.AGAIN = [{ ...FAKE, drift: 1, x: 'Hello, Skerry Nine. I’m Vesper. I do days. Have we done this before?', opts: [
+  { ...REAL, f: 6622, x: 'And if I ring you later, ask me what I had for my tea. It was egg. It won’t know that. Goodnight.' }];
+LP.AGAIN = [{ ...FAKE, drift: 1, x: 'Hello, Skerry Nine. I’m William. I do days. Have we done this before?', opts: [
   ['Yes. What did you have for your tea?', ['...You’re getting quite good at this.'], 'tea'], ['No. First night.', ['“No. First night.” ... You say it exactly the same way every time.'], 'first']] }];
 /* she rings again at ten past three, or somebody does */
-LP.RING = { text: 'It’s only Vesper. Poor Gannet’s in trouble. You ought to send the boat, quick as you like.', opts: [
+LP.RING = { text: 'It’s only William. Poor Gannet’s in trouble. You ought to send the boat, quick as you like.', opts: [
   ['What did you have for your tea?', ['Tea. Yes. I had tea. I had it in my mouth.', '...It was going so well.'], 'egg'], ['I’ll think about it.', ['Oh, don’t do that.'], 'think']] };
 
 LP.SIGNALS = [
@@ -100,7 +109,7 @@ LP.SIGNALS = [
     ['What light on the slipway?', ['Just a lamp. Somebody holding it. Not moving.', 'I thought it was you.'], 'lamp']] },
   { id: 'home', f: 6618, from: 206, to: 246, bear: 178, v: 'low', bed: 'water', say: 'The first trawler again', lines: ['Skerry Nine, Gannet. We’re in. Tied up at St Orrin.', 'All four of us off to bed.', 'That’s us off the air until tomorrow. Goodnight.'] },
   { id: 'forecast', f: 6676, from: 214, to: 258, bear: 178, v: 'cast', say: 'The forecast for shipping', lines: [], when(S, s) { const F = S.flags; s.lines = ['And now the forecast for shipping, and for you.', 'Black Tooth. Rough. Three, occasionally four.', F.ida_kind ? 'The Sisters. Quiet. Quiet at last.' : 'The Sisters. Weeping, later good.', F.chips_order ? 'St Orrin. Vinegar. Chips, imminent.' : 'Gull Bank. Asleep by three. Remember that.', F.letIn ? 'Skerry Nine. One extra. Rising slowly.' : 'Skerry Nine. Door, backing northerly. Operator, variable.', 'That completes the forecast. Don’t look behind you. Goodnight.']; } },
-  { id: 'false', f: 6668, from: 234, to: 292, bear: null, v: 'low', bed: 'nothing', dbl: 1, may: 1, wrong: 1, say: 'A distress call, very loud', lines: ['Mayday, mayday, mayday. This is Gannet, Gannet, Gannet.', 'Gull Bank. We are sinking. Four aboard.', 'You know my voice, Skerry Nine. You said good evening.', 'Send the boat. Say you are sending the boat. Say it.'], when(S, s) { if (!S.flags.gannet_warm) s.lines[2] = 'You know my voice, Skerry Nine. You heard me earlier.'; if (S.spoken) s.lines.splice(3, 0, `You said, “${S.spoken}” I liked that. I have been practising it.`); },
+  { id: 'false', f: 6668, from: 234, to: 292, bear: null, v: 'low', bed: 'nothing', dbl: 1, may: 1, wrong: 1, bait: 1, say: 'A distress call, very loud', lines: ['Mayday, mayday, mayday. This is Gannet, Gannet, Gannet.', 'Gull Bank. We are sinking. Four aboard.', 'You know my voice, Skerry Nine. You said good evening.', 'Send the boat. Say you are sending the boat. Say it.'], when(S, s) { if (!S.flags.gannet_warm) s.lines[2] = 'You know my voice, Skerry Nine. You heard me earlier.'; if (S.spoken) s.lines.splice(3, 0, `You said, “${S.spoken}” I liked that. I have been practising it.`); },
     opts: [['Gannet, the boat is on its way.', ['Say it again.', '“Gannet, the boat is on its way.”', '“Gannet, the boat is on its way.” “Gannet, the boat is on its way.”'], 'fed'], ['You’re not Gannet.', ['No.', '“You’re not Gannet.”', '“You’re not Gannet.” “You’re not Gannet.”'], 'fed']] },
   { id: 'petrel', f: 6635, from: 262, to: 326, bear: 128, v: 'child', bed: 'flood', may: 1, weak: 1, say: 'A distress call, weak', lines: ['Hello? Is this the right button? This is Petrel.', 'My dad’s hit his head and he won’t wake up.', 'It says Cold Deep on the map. There’s two of us.', 'There’s water on the floor. It’s quite a lot of water.'],
     opts: [['You did it right. Stay by the radio.', ['Okay. I’m staying. I’ve got Dad’s hand.', 'Will you stay as well?'], 'warm', [
@@ -120,6 +129,9 @@ LP.SIGNALS.push(
   { id: 'mum', f: 6684, from: 228, to: 264, bear: 178, v: 'wife', bed: 'cry', priv: 1, say: 'A private call. The woman from the argument', lines: ['Mum, it’s me. He’s asleep. I can’t talk loud.', 'I went up to look. I know. I know there’s no room up there.', 'I’ve lived here six years, Mum, I know how many stairs there are.', 'There was a cot. I put my hand in it.', 'It was warm.'] },
   { id: 'watch', f: 6690, from: 292, to: 330, bear: null, v: 'wha', bed: 'nothing', priv: 1, say: 'Two people, whispering', lines: ['They’re at the set again. Same chair.', '@whb Don’t wave.', 'They can’t see out. Not with the light on.', '@whb They’ve stopped turning the dial. They’ve gone ever so still.', 'I think it’s us. I think they’ve found us.', '@whb ...Hello.'],
     opts: [['Where are you?', ['@whb Don’t tell them.', 'Count the windows, love.', '@whb Now count them from outside.'], 'where'], ['Say nothing. Hold the key down.', ['They’re holding their breath.', '@whb I love it when they do that.'], 'breath']] });
+LP.SIGNALS.push({ id: 'chorus', f: 6612, from: 306, to: 344, bear: null, v: 'deep', bed: 'nothing', priv: 1, say: 'Everybody at once', lines: ['We have been listening to you all night.', '@wil I do days. I do days. I do days.', '@low Not one fish. Not one. Not one.', '@chip There’s room down here. It’s lovely. Come and see.', 'You have a lovely voice. We are going to wear it.'] });
+LP.SIGNALS.push({ id: 'marlow', f: 6626, from: 296, to: 336, bear: null, v: 'mar', bed: 'nothing', may: 1, wrong: 1, bait: 1, say: 'A distress call. You know the voice', lines: ['Skerry Nine. Skerry Nine. This is Marlow.', 'I’m in the water off the Sisters. I can see your light.', 'You’ve heard my tape. You know me. I sat where you’re sitting.', 'Send the boat. Please. It is so cold. Say you are sending the boat.'], opts: [
+  ['What’s the date, Marlow?', ['The eleventh. It is always the eleventh.', 'Ask me something else. I like it when you talk.'], 'date'], ['Say nothing. Hold the key down.', ['...', 'I can hear you breathing.'], 'hush']] });
 LP.SIGNALS.push({ id: 'orbit', f: 6694, from: 332, to: 361, bear: 15, v: 'orb', bed: 'line', echo: 1, priv: 1, end: 1, say: 'A man, a long way up', lines: ['Is anybody still broadcasting? Anybody at all?', 'I’ve been round nine times now and all the lights are out.', 'There’s one left. A little one, on the coast.', 'Please don’t switch it off.'],
   opts: [['I’m here. This is Skerry Nine.', ['Oh, thank God. Thank God. I thought I’d dreamed you.', 'Keep it on. Whatever it says to you, keep it on.', 'I’ll wave when I come over.'], 'here'], ['Who is this?', ['I’m not sure any more. I was told to count the lights.', 'It didn’t take long.'], 'who']] });
 /* Broadcasts that are not for you, or not for now. Two a night, from this pool */
@@ -144,24 +156,26 @@ LP.CHATS = [
   { say: 'A telephone quiz', v: 'blok', lines: ['For the fridge freezer, Dorothy. What is the capital of France?', '@dot Is it Paris?', 'It was, Dorothy. It was.'] },
   { say: 'A young man, being brave', v: 'blok', lines: ['I just wondered if you’d like to go to the pictures on Friday.', '@wid I thought you’d never ask.', '...Is that Susan?', '@wid This is her father. I’ll wear my blue jacket.'] },
   { say: 'Two people not hanging up', v: 'dot', lines: ['Are you still there?', '@hus I’m here.', 'You don’t have to talk. Just don’t hang up.', '@hus I haven’t hung up since March.'] }];
+LP.GUIDE = [['Tune', 'Drag the orange glass. Every bright line is a voice.'], ['Place', 'Turn the loop on the chart until the voice is loudest. That is where it is.'], ['Check', 'Look the boat up. Is it real? Is it where it says?'], ['Decide', 'One lifeboat, gone two hours. Send it, or don’t.'], ['Beware', 'A voice that is just as loud all the way round is not a person. Say nothing to it.']];
 LP.ORDERS = ['Report any numbers station.', 'Report any vessel whose story does not match the register.', 'The lifeboat goes only to vessels you believe.', 'The Ida Grey is a closed matter. Do not report the Ida Grey.', 'Leave the set switched on.'];
 
 LP.CARD = [[7, 22, 58], [13, 88, 21], [90, 3, 64]];
 /* where the lifeboat can be sent, as the log puts it, and what a real crew says when she is coming */
-LP.BOATS = { heron: 'Heron', ida: 'Ida Grey', false: 'Gannet', petrel: 'Petrel', gannet: 'Gannet', home: 'Gannet', oyster: 'Oystercatcher', chess: 'Far Light', chess2: 'Far Light', bingo: 'the bingo', chips: 'a hungry woman', forecast: 'the weather man', whale: 'a whale' };
+LP.BOATS = { heron: 'Heron', ida: 'Ida Grey', false: 'Gannet', marlow: 'Marlow', petrel: 'Petrel', gannet: 'Gannet', home: 'Gannet', oyster: 'Oystercatcher', chess: 'Far Light', chess2: 'Far Light', bingo: 'the bingo', chips: 'a hungry woman', forecast: 'the weather man', whale: 'a whale' };
 LP.COMING = { heron: ['Boat’s coming? She’s coming! We’ll keep the lamp lit.', 'Heron, off Black Tooth. Three aboard. Still here.'], petrel: ['There’s a boat coming? Okay. Okay.', 'I’m counting. I got to four hundred.'], ida: ['She’s coming, lads. I can see her light.', 'It’s been so long since anybody came.'] };
 /* what Command says when you report a station */
-LP.REPORTS = { num1: 'Numbers. Good. Do not try to read them.', num2: 'She used your station’s name. Interesting. Do not read them.', ida: 'I gave you an order about the Ida Grey. It was a short order.', false: 'Then you noticed. The last one did not. Do not send. Do not speak to it.', self: 'There is nothing on that frequency. There is nobody else on Skerry Nine. Leave the set on.', heron: 'Command does not run the lifeboat. You do.', petrel: 'Command does not run the lifeboat. You do.', aurora: 'We have been looking for that transmitter for thirty years. Did you like the song?', bingo: 'We know about the bingo. We have a card.', chess: 'Marlow still owes us a bishop. Carry on.', chess2: 'He has won eleven games against you. You started tonight.', whale: 'That is a whale. Whales are not a matter for Command. Yet.', chips: 'Did you take the order? One should always take the order.', forecast: 'There has been no forecast since March. What did it say about me?', end1: 'That broadcast is not due yet. Forget it until it is.', end2: 'You were not meant to receive that for some years.', orbit: 'He was told to stop counting. Leave yours on.', row: 'That is a private call. Stay on it.', machine: 'That number was disconnected two years ago. Did she say anything else?', confess: 'You did not hear that. It was not eleven times.', mum: 'There is no upstairs at that address.', watch: 'Do not count the windows.', chat1: 'That is a private call. You should be ashamed. What are they having for tea?', chat2: 'Somebody has to listen to them. It may as well be you.', chat3: 'We have eleven hundred hours of those two. It does not get anywhere.', constance: 'Four, you say. The register says three. Keep your door shut.', other: 'A fishing boat. How thorough of you.' };
+LP.REPORTS = { marlow: 'Marlow was found on the eleventh. That is not Marlow. Do not send. Do not speak to it.', num1: 'Numbers. Good. Do not try to read them.', num2: 'She used your station’s name. Interesting. Do not read them.', ida: 'I gave you an order about the Ida Grey. It was a short order.', false: 'Then you noticed. The last one did not. Do not send. Do not speak to it.', self: 'There is nothing on that frequency. There is nobody else on Skerry Nine. Leave the set on.', heron: 'Command does not run the lifeboat. You do.', petrel: 'Command does not run the lifeboat. You do.', aurora: 'We have been looking for that transmitter for thirty years. Did you like the song?', bingo: 'We know about the bingo. We have a card.', chess: 'Marlow still owes us a bishop. Carry on.', chess2: 'He has won eleven games against you. You started tonight.', whale: 'That is a whale. Whales are not a matter for Command. Yet.', chips: 'Did you take the order? One should always take the order.', forecast: 'There has been no forecast since March. What did it say about me?', end1: 'That broadcast is not due yet. Forget it until it is.', end2: 'You were not meant to receive that for some years.', orbit: 'He was told to stop counting. Leave yours on.', row: 'That is a private call. Stay on it.', machine: 'That number was disconnected two years ago. Did she say anything else?', confess: 'You did not hear that. It was not eleven times.', mum: 'There is no upstairs at that address.', watch: 'Do not count the windows.', chat1: 'That is a private call. You should be ashamed. What are they having for tea?', chat2: 'Somebody has to listen to them. It may as well be you.', chat3: 'We have eleven hundred hours of those two. It does not get anywhere.', constance: 'Four, you say. The register says three. Keep your door shut.', other: 'A fishing boat. How thorough of you.' };
 LP.HOURS = { 23: 'Eleven o’clock.', 0: 'Midnight.', 1: 'One o’clock.', 2: 'Two o’clock.', 3: 'Three o’clock.', 4: 'Four o’clock.', 5: 'Five o’clock.' };
 LP.DOOR = { four: ['We’re off the Heron. The boat put us ashore. It’s bitter out here. Can we come in?'], one: ['We’re off the Heron. We walked.'], askfour: ['Three of us.', 'Four of us.'], askone: ['Just one.', 'How many are in there?'], ham: ['Lovely.'] };
+LP.GONE = { false: 'It’s William. I’ve just had St Orrin on the line. Constance has stopped answering. All five of them. And they say Gannet is tied up in the harbour. Has been for an hour.', marlow: 'It’s William. Constance has stopped answering. All five. They reached the Sisters and there was nobody in the water. There was a chair.' };
 LP.OFF = ['You switched it off.', 'Good. Now we can talk.'];
 LP.FINDS = {
   heron: ['Three for breakfast', 'Bring Heron’s crew home.'], petrel: ['The right button', 'Get the boat to a small voice.'], whale: ['A very polite whale', 'Make a large friend. Then need one.'], ida: ['Somebody said yes', 'Give an old ship the answer it wanted.'],
   shillings: ['Paid in shillings', 'See that five hungry men are fed.'], house: ['House!', 'Win the ham honestly.'], falsehouse: ['False house', 'Shout too soon.'], ham: ['The fourth likes ham', 'Be generous at the door.'], guest: ['One extra', 'Open up.'],
-  vesper: ['Two of her', 'Tell Vesper what Vesper told you.'], egg: ['It was egg', 'Ask the right question on the telephone.'], count: ['I counted them in myself', 'Make the lifeboat say it twice.'], mate: ['Queen to the window', 'Finish Marlow’s game.'], pigeon: ['It’s got a little radio', 'Question a pigeon.'], request: ['The cheerful one', 'Ask for a record.'],
+  vesper: ['Two of her', 'Tell William what William told you.'], egg: ['It was egg', 'Ask the right question on the telephone.'], count: ['I counted them in myself', 'Make the lifeboat say it twice.'], mate: ['Queen to the window', 'Finish Marlow’s game.'], pigeon: ['It’s got a little radio', 'Question a pigeon.'], request: ['The cheerful one', 'Ask for a record.'],
   row: ['Party line', 'Be heard on somebody’s private call.'], gas: ['Mind the gas', 'Stay for the whole message.'], watch: ['Now count them from outside', 'Speak to the whisperers.'],
   orbit: ['The last light', 'Answer the man going round.'],
-  numbers: ['Do not read them', 'Hand both numbers messages to Command.'], echo: ['You said it back', 'Talk to the wrong Gannet.'], off: ['It was warm again', 'Disobey the last order.'], all: ['Everyone came home', 'Lose nobody at all.'] };
+  numbers: ['Do not read them', 'Hand both numbers messages to Command.'], marlow: ['He sat where you sit', 'Hear the last operator call for help.'], echo: ['You said it back', 'Talk to the wrong Gannet.'], off: ['It was warm again', 'Disobey the last order.'], all: ['Everyone came home', 'Lose nobody at all.'] };
 
 /* ---- the recordings. A clip is named voice|words ---- */
 LP.CLIPS = LP.CLIPS || {}; LP.YOU = 'you1';

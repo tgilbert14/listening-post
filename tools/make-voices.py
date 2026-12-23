@@ -6,11 +6,13 @@
   python3 tools/make-voices.py lines.json MODEL_DIR WORK_DIR
 
 MODEL_DIR is kokoro-multi-lang-v1_0 (Apache 2.0) from the sherpa-onnx tts-models release. WORK_DIR keeps one mp3 per clip, so
-only new or changed lines are recorded. Nothing here runs in the browser or in the build."""
+only new or changed lines are recorded, and a line already on the tape keeps the recording it has. Most of the tape was
+performed by ElevenLabs voices through Higgsfield and cut into lines by word timings; this script fills any gap with Kokoro.
+Nothing here runs in the browser or in the build."""
 import sys, os, re, json, hashlib, subprocess
 from concurrent.futures import ProcessPoolExecutor
 # voice: (model speaker, speed, pitch)
-CAST = {'ves': (22, 1.0, 1.0), 'you0': (24, 1.0, .97), 'you1': (23, 1.0, 1.0), 'low': (27, .98, .9), 'mid': (25, 1.14, 1.0), 'cox': (11, 1.0, .95), 'num': (21, .8, .97), 'high': (20, 1.06, 1.07),
+CAST = {'wil': (26, 1.0, 1.0), 'mar': (18, .9, .9), 'deep': (18, .8, .78), 'you0': (24, 1.0, .97), 'you1': (23, 1.0, 1.0), 'low': (27, .98, .9), 'mid': (25, 1.14, 1.0), 'cox': (11, 1.0, .95), 'num': (21, .8, .97), 'high': (20, 1.06, 1.07),
         'wife': (9, .98, .98), 'hus': (16, .92, .95), 'wid': (13, .86, .88), 'joan': (20, .9, .94), 'harb': (12, .92, .96), 'priest': (17, .86, .94), 'wha': (6, .92, 1.0), 'whb': (6, .92, .82), 'jean': (4, 1.04, .97), 'dot': (7, 1.0, 1.05), 'blok': (18, 1.02, .97),
         'ann': (14, .94, .92), 'orb': (15, .88, 1.0),
         'chess': (19, .95, 1.02), 'old': (26, .84, .86), 'dj': (6, .86, .95), 'chip': (2, 1.04, 1.06), 'crab': (21, 1.08, 1.05), 'cast': (24, .88, .9), 'child': (23, .98, 1.24), 'cmd': (26, .94, .93)}
@@ -38,7 +40,12 @@ def record(job):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(int(24000 * pitch)), '-ac', '1', '-i', '-', '-ar', '16000', '-c:a', 'libmp3lame', '-b:a', '24k', '-write_xing', '0', '-id3v2_version', '0', f'{W}/{name(k)}.part'.replace('.mp3.part', '.part.mp3')], input=a.astype('<f4').tobytes(), check=True)
     os.replace(f'{W}/{name(k)}'.replace('.mp3', '.part.mp3'), f'{W}/{name(k)}'); return k
 def main():
-    lines, D, W = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]; os.makedirs(W, exist_ok=True); todo = [(k, D, W) for k in lines if not os.path.exists(f'{W}/{name(k)}')]
+    lines, D, W = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]; os.makedirs(W, exist_ok=True); here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/night/')
+    if os.path.exists(here + 'voices.json'):  # a line that is already on the tape keeps its recording, whoever made it
+        old, tape = json.load(open(here + 'voices.json')), open(here + 'voices.mp3', 'rb').read()
+        for k in lines:
+            if k in old and not os.path.exists(f'{W}/{name(k)}'): open(f'{W}/{name(k)}', 'wb').write(tape[old[k][0]:old[k][0] + old[k][1]])
+    todo = [(k, D, W) for k in lines if not os.path.exists(f'{W}/{name(k)}')]
     print(len(todo), 'to record', flush=True)
     if todo:
         with ProcessPoolExecutor(2) as ex:
@@ -47,6 +54,6 @@ def main():
     out, idx = bytearray(), {}
     for k in sorted(lines):
         b = open(f'{W}/{name(k)}', 'rb').read(); idx[k] = [len(out), len(b), round(len(b) / 3000, 2)]; out += b
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/night/'); open(here + 'voices.mp3', 'wb').write(out); json.dump(idx, open(here + 'voices.json', 'w'), ensure_ascii=False, indent=0)
+    open(here + 'voices.mp3', 'wb').write(out); json.dump(idx, open(here + 'voices.json', 'w'), ensure_ascii=False, indent=0)
     print(len(idx), 'clips', round(len(out) / 1024), 'KB', round(len(out) / 3000), 'seconds')
 if __name__ == '__main__': main()
