@@ -136,7 +136,7 @@ ${nread('night.css')}
 <body>
 ${nread('night.html')}
 <script>
-globalThis.LP = { CAST: '${cast}' };
+globalThis.LP = { CAST: '${cast}', CLIPS: ${JSON.stringify(JSON.parse(nread('voices.json')))}, TAPE: '${fs.readFileSync(path.join(SRC, 'night/voices.mp3')).toString('base64')}' };
 ${['10-story', '20-shift', '30-sound', '40-room', '50-main'].map((f) => nread(f + '.js')).join('\n\n')}
 </script>
 </body>

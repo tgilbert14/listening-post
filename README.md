@@ -88,9 +88,15 @@ CI rebuilds, fails if the committed pages drift from source, and runs all of the
 radio. Tune in, turn the loop to see where a voice is really coming from, check it against the
 register, and decide who gets the only lifeboat. Source is in `src/night/`.
 
-The hut answers back: the lamp, the kettle, Marlow's coat and a pigeon can all be used, and small
-choices come back later in the night. The morning paper reports what you did, and 19 secrets are
-kept in the browser between nights.
+The game is the radio. Everybody on it is spoken, including you, and the static, tuning, music and
+sea are made in the browser. The opening happens on the set itself. Small choices come back later
+in the night, the morning paper reports what you did, and 19 secrets are kept in the browser.
+
+To change what anybody says, edit `src/night/10-story.js`, then record the new lines:
+`node tools/night-lines.js > lines.json`, then `tools/make-voices.py` (setup is at the top of that
+file). `tests/verify-night.js` fails if any line has no recording. The voices were generated with
+[Kokoro-82M](https://github.com/hexgrad/kokoro) (Apache 2.0). They are not recordings of anyone in
+particular, and neither the build nor the page needs the model.
 
 ---
 
