@@ -118,6 +118,31 @@ if (leftover) {
 
 fs.writeFileSync(path.join(__dirname, 'index.html'), game(false));
 fs.writeFileSync(path.join(__dirname, 'receiver.html'), page);
+/* ---- 3. night one: night.html, the radio-operator prototype. Not linked from the game yet ---- */
+const nread = (f) => fs.readFileSync(path.join(SRC, 'night', f), 'utf8');
+const nimg = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(SRC, 'night', f)).toString('base64');
+const night = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Listening Post: night one</title>
+<meta name="description" content="One night alone at a coastal radio post. Tune in, take a bearing, and decide who gets the lifeboat.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080c12">
+<style>
+${nread('night.css')}
+</style>
+</head>
+<body>
+${nread('night.html')}
+<script>
+globalThis.LP = { ART: { key: '${nimg('key.jpg')}', tape: '${nimg('tape.jpg')}' }, SFX: ${JSON.stringify(Object.fromEntries(fs.readdirSync(path.join(SRC, 'night/sfx')).sort().map((f) => [f.replace('.mp3', ''), fs.readFileSync(path.join(SRC, 'night/sfx', f)).toString('base64')])))}, CLIPS: ${JSON.stringify(JSON.parse(nread('voices.json')))}, TAPE: '${fs.readFileSync(path.join(SRC, 'night/voices.mp3')).toString('base64')}' };
+${['10-story', '20-shift', '30-sound', '40-room', '50-main'].map((f) => nread(f + '.js')).join('\n\n')}
+</script>
+</body>
+</html>`;
+fs.writeFileSync(path.join(__dirname, 'night.html'), night);
 const kb = (n) => (Buffer.byteLength(n, 'utf8') / 1024).toFixed(1) + ' KB';
 console.log(`built: index.html ${kb(game(false))} (game js ${kb(gameJs)}) · receiver.html ${kb(page)}`);
 if (process.argv.includes('--dist')) {

@@ -16,9 +16,9 @@ jobs:
       - name: Build
         run: node build.js
       - name: Committed artifact matches source
-        run: git diff --exit-code -- index.html receiver.html
+        run: git diff --exit-code -- index.html receiver.html night.html
       - name: Simulation suite (maps, rules, bot playthroughs)
-        run: node tests/verify-sim.js
+        run: node tests/verify-sim.js && node tests/verify-night.js
       - name: Install Playwright + Chromium
         run: |
           npm init -y > /dev/null
@@ -35,4 +35,4 @@ jobs:
       - name: Regression suite
         run: node tests/verify-regress.js
       - name: Game suite (real browser)
-        run: node build.js --dist && node tests/verify-game.js
+        run: node build.js --dist && node tests/verify-game.js && node tests/verify-night-page.js
