@@ -70,11 +70,12 @@ const talk = async (p) => { const t = Date.now(); let s = await st(p); while (Da
   const receiver = async () => {
     const p = await open('receiver.html', { viewport: { width: 1280, height: 720 } });
     check('the receiver links back to the game', await p.locator('a.title-game').isVisible());
-    await p.click('#mission-start'); await p.getByRole('button', { name: 'ACKNOWLEDGE' }).waitFor({ timeout: 6000 }); await p.getByRole('button', { name: 'ACKNOWLEDGE' }).click(); await p.waitForTimeout(300);
+    await p.click('#mission-start'); await p.getByRole('button', { name: 'ACKNOWLEDGE' }).waitFor({ timeout: 15000 }); await p.getByRole('button', { name: 'ACKNOWLEDGE' }).click(); await p.waitForTimeout(300);
     const s = await p.evaluate(() => ({ phase: LP.mission.phase, active: LP.mission.active, codec: document.getElementById('codec').hidden, w: document.documentElement.scrollWidth <= innerWidth }));
     check('its own mission starts, answers, and leaves the dial free', s.active && s.phase === 'acquire' && s.codec && s.w, JSON.stringify(s)); await p.context().close();
   };
-  await Promise.all([campaign(), fast(), phones(), single(), receiver()]);
+  /* one at a time: every page shares one software GPU, and side by side they starve each other */
+  for (const run of [receiver, single, fast, phones, campaign]) await run();
   check('no page or console errors anywhere', !errs.length, errs.slice(0, 4).join(' | '));
   await b.close(); console.log(fails ? `\n${fails} CHECK(S) FAILED` : '\nALL GAME CHECKS PASSED'); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error('HARNESS FAILURE:', e); process.exit(2); });
