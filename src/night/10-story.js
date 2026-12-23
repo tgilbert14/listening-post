@@ -42,7 +42,7 @@ LP.OPEN = [
     ['It turned itself on.', ['It does do that. It likes to know who’s come.'], 'on'],
     ['Who were all those people?', ['That’s everybody. That’s the job. You listen to everybody, and you try not to take it home.'], 'who']] },
   { ...FAKE, x: 'Right, quick lesson. I’ll hop along the dial, and you come and find me. Ready? Off I go.' },
-  { ...FAKE, f: 6634, wait: 'tune', x: 'Cooee! Over here!' },
+  { ...FAKE, f: 6634, wait: 'tune', x: 'Over here! Come and find me.' },
   { ...FAKE, f: 6634, x: 'There you are! Every bright line on that glass is somebody talking. Mostly it’s about fish.' },
   { ...FAKE, f: 6634, x: 'Now turn the loop, on the chart, until I’m at my loudest. That’s how you tell where a person is.' },
   { ...FAKE, f: 6634, wait: 'turn', x: 'Round you go. La, la, la.' },

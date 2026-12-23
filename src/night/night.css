@@ -59,3 +59,6 @@ body.cover #win { height: 100vh; }
 #cover { background-size: cover !important; background-position: center 35% !important; } #tape { background-size: cover; background-position: center; } #tape i { display: none; }
 @media (max-width: 720px) { #cue { top: calc(19vh - 40px); } #acts button:not(:disabled) { padding: 9px 9px; font-size: 14px; } }
 @media (max-height: 560px) and (min-width: 600px) { #papers button small { display: none; } #papers button { padding: 6px 8px; min-width: 0; } #papers button b { font-size: 13px; } #cue { top: 8px; font-size: 14px; padding: 6px 14px 6px 32px; } }
+@keyframes shake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-2px, 1px); } 40% { transform: translate(2px, -1px); } 60% { transform: translate(-1px, -2px); } 80% { transform: translate(1px, 2px); } }
+#tape.wrong #tapetext { color: #ff5a3c; text-shadow: 0 0 26px rgba(255, 60, 30, .6); letter-spacing: .04em; animation: shake .18s steps(2) infinite; } #tape.wrong b { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { #tape.wrong #tapetext { animation: none; } }
