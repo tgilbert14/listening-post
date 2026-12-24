@@ -1,20 +1,10 @@
 # Session handoff
 
-*Updated 2026-12-23.*
+*Updated 2026-12-24.*
 
-`index.html` is now **NIGHT GLASS**, a real-time 3D stealth game (`src/game/`). The shortwave set
-moved to `receiver.html` (`src/*.js`). The old command-deck mission was replaced by the game and
-its source removed; it is in git history.
-
-Not verified by a machine, so check by hand before a store release:
-
-- how it sounds (nobody has listened to the mix; the tests only prove it runs)
-- frame rate on a real GPU and a real phone (tests use a software renderer)
-- a physical gamepad
-- difficulty with real players (the bot proves each sector can be won, not that it is fun)
-
-`operator-comms*.png`, `codec-cast-crunch.png` and `field-scenes-crunch.png` are no longer used by
-either page. `codec-cast.png` is still the source for the baked portraits.
+`index.html` is **night one**, the radio-operator game (`src/night/`). The original shortwave set is
+`receiver.html` (`src/*.js`), not linked from night one. The stealth game Night Glass was removed; it
+is in git history at `9cf35a1`.
 
 ---
 

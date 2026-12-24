@@ -104,4 +104,5 @@
     A.hear(S, dt, on, warp); R.draw(S, t, dt, on, { evil, smile: smile > 0, cover: document.body.classList.contains('cover'), guest, near, path: S.path(), whale: S.t > 150 && S.t < 212 || S.flags.whale_sing && S.t > 260, lampman: S.t > 190 && S.t < 230, thunder: () => setTimeout(() => A.play('thunder'), 1200) });
   }
   requestAnimationFrame(frame);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 })();
