@@ -1,94 +1,12 @@
-# NIGHT GLASS
+# The Listening Post
 
-**A stealth game where the radio is your only weapon.**
+![A lit radio hut on a dark, rainy shore](og-card.jpg)
 
-![The operative keys a guard's headset in the coolant spine](og-card.jpg)
+**Play:** https://tgilbert14.github.io/listening-post/
 
-**Play:** https://tgilbert14.github.io/listening-post/glass.html (any browser with WebGL2, desktop or phone)
-
-The front page of the site, https://tgilbert14.github.io/listening-post/, is now **night one** (see below).
-
-You are alone on an offshore listening platform in the rain. You have no gun. You have a radio
-pack, and everything on the platform is listening to something. Find what it listens to, tune to
-it, and key the mic.
-
-| Tune to | Key the mic and |
-|---|---|
-| a guard | his headset screams and he is out of it for a few seconds. Less each time |
-| a camera | it loops |
-| a radio door | it opens, if a numbers station has told you its frequency |
-| a loudspeaker | everyone walks over to see who is there |
-| an Ear | the thing that hunts by sound goes deaf |
-
-Every transmission costs one of three cells and raises the **trace**. Fill the trace and they
-sweep the sector for you. Transmitting is the strongest thing you can do and the loudest.
-
-There is also a cardboard box. Thunder covers your footsteps. In one sector, something repeats
-everything you did eleven seconds ago. There is a pigeon, and you can report to it.
-
-- **Six sectors**, a boss you fight by out-talking him, and three endings
-- **The Numbers Floor**: a new generated floor every day, the same one for everybody, with a
-  result you can paste to a friend
-- **Ten tapes**, letter grades, a final rank, three difficulties
-- Keyboard, mouse, touch and gamepad. Reduced motion is respected
-- One HTML file of about 235 KB. No engine, no libraries, no audio files, no network calls
-
-## Controls
-
-| | Keyboard and mouse | Touch | Gamepad |
-|---|---|---|---|
-| Move / creep | `WASD`, hold `Shift` to creep | left stick, halfway to creep | left stick, `RT` |
-| Tune | `Q` / `E`, mouse wheel, or click a thing | arrows, or drag the dial | `LB` / `RB` |
-| Key the mic | `Space` | KEY | `A` |
-| Hush a guard from behind | `F` | HUSH | `X` |
-| Cardboard box | `B` | BOX | `Y` |
-| Pause / mute | `Esc` / `M` | II | `Start` |
-
-## Releasing it
-
-```
-node build.js --dist
-```
-
-`dist/index.html` is the whole game in one file that requests nothing. Zip it and upload it to
-itch.io as an HTML project ("This file will be played in the browser", 1280 x 720, fullscreen and
-mobile friendly on). `og-card.jpg` works as the cover. The Pages site is also an installable PWA.
-
-## How it is built
-
-`src/game/` concatenates in number order:
-
-| File | What it is |
-|---|---|
-| `10-core` `20-levels` `30-sim` | rules and maps. No DOM, so node can play them |
-| `40-gl` `45-scene` | the WebGL2 renderer and the models |
-| `50-audio` | every sound and all the music, synthesised |
-| `55-story` `60-ui` `70-main` | calls, menus, input, saving |
-
-The renderer casts torchlight by walking the same height grid the guards look along. If a torch
-is lighting you, its owner can see you. If you are in shadow, he cannot.
-
-`tools/make-assets.js` bakes the portraits and icons.
-
-## Tests
-
-```
-node tests/verify-sim.js      # map audits, rules, and a bot that plays every sector and 30 daily floors
-node build.js --dist && node tests/verify-game.js   # the game in a real browser
-node tests/verify-phase0.js   # receiver: state honesty, a11y, storage poisoning (also phase1-3)
-node tests/verify-regress.js  # receiver: the live paths static checks miss
-```
-
-CI rebuilds, fails if the committed pages drift from source, and runs all of them. See
-[`tests/README.md`](tests/README.md).
-
----
-
-# Night one (prototype)
-
-`index.html` is night one, the front door of the site: one ten-minute shift alone at the radio. Tune in, turn the loop to see
-where a voice is really coming from, check it against the list of boats, ask Command when unsure,
-and decide who gets the only lifeboat. Source is in `src/night/`.
+Night one is a single ten-minute shift alone at the radio. Tune in, turn the loop to see where a
+voice is really coming from, check it against the list of boats, ask Command when unsure, and
+decide who gets the only lifeboat.
 
 The game is the radio. The last operator, Marlow, left a tape, and the night opens on it. The day
 man, William, explains the job and avoids explaining anything else. Everybody on the air is spoken
@@ -106,11 +24,26 @@ the tape and six sound effects (`src/night/sfx/`) were generated, all through
 Higgsfield. They are not recordings or pictures of anyone in particular, and neither the build nor
 the page needs any of those services.
 
+## Build and test
+
+`node build.js` joins `src/night/` into `index.html`, one page that needs nothing else.
+
+```
+node tests/verify-night.js       # bots with different habits, plus the story's own logic
+node tests/verify-night-page.js  # the real controls, on a desk and two phone shapes (needs playwright)
+```
+
+CI rebuilds, fails if the committed pages drift from source, and runs both. `tests/capture-og.js`
+reshoots the share card.
+
+Night Glass, the stealth game that used to be here, was removed. It is in git history at commit
+`9cf35a1`.
+
 ---
 
-# The Listening Post
+# The receiver
 
-`receiver.html` is the original: a working shortwave set, and the one Vesper sits at. It has its
+`receiver.html` is the original: a working shortwave set, not linked from night one. It has its
 own small mission, and afterwards you can simply listen. One signal model drives both the
 waterfall and the sound, so what you see is what you hear.
 

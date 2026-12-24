@@ -1,7 +1,7 @@
 {
-  "name": "NIGHT GLASS",
-  "short_name": "NIGHT GLASS",
-  "description": "A stealth game where the radio is your only weapon.",
+  "name": "The Listening Post",
+  "short_name": "Listening Post",
+  "description": "One night alone at a coastal radio post. Tune in, find out where each voice is really coming from, and decide who gets the only lifeboat.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,8 @@
   "display_override": ["fullscreen", "standalone"],
   "orientation": "any",
   "categories": ["games"],
-  "background_color": "#04090b",
-  "theme_color": "#04090b",
+  "background_color": "#080c12",
+  "theme_color": "#080c12",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

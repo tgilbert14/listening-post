@@ -4,8 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Listening Post: night one</title>
-<meta name="description" content="One night alone at a coastal radio post. Tune in, take a bearing, and decide who gets the lifeboat.">
+<meta name="description" content="One night alone at a coastal radio post. Tune in, find out where each voice is really coming from, and decide who gets the only lifeboat.">
+<meta property="og:title" content="The Listening Post: night one">
+<meta property="og:description" content="One night alone at a coastal radio post. Tune in, find out where each voice is really coming from, and decide who gets the only lifeboat.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tgilbert14.github.io/listening-post/">
+<meta property="og:image" content="https://tgilbert14.github.io/listening-post/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lit radio hut on a dark, rainy shore. Five figures with lanterns stand in line at a phone box in the shallows.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tgilbert14.github.io/listening-post/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#080c12">
 <style>
 :root { color-scheme: dark; --amber: #ffb54d; --glow: #ffd79a; --paper: #e8dcbf; --ink: #2b241b; --red: #c2402b; --night: #0b1420; --type: "Courier Prime", "American Typewriter", "Courier New", monospace; --face: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif; }
@@ -727,6 +739,7 @@ LP.makeRoom = ($) => {
     A.hear(S, dt, on, warp); R.draw(S, t, dt, on, { evil, smile: smile > 0, cover: document.body.classList.contains('cover'), guest, near, path: S.path(), whale: S.t > 150 && S.t < 212 || S.flags.whale_sing && S.t > 260, lampman: S.t > 190 && S.t < 230, thunder: () => setTimeout(() => A.play('thunder'), 1200) });
   }
   requestAnimationFrame(frame);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 })();
 
 </script>

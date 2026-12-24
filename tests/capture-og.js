@@ -1,9 +1,7 @@
-/* Shoots og-card.jpg (1200x630) from the running game. */
+/* Shoots og-card.jpg (1200x630) from the cover. */
 const { chromium } = require('playwright'), path = require('path'), R = path.resolve(__dirname, '..');
 (async () => {
-  const b = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto('file://' + path.join(R, 'glass.html')); await p.waitForTimeout(700);
-  await p.evaluate(() => { NG.test = 1; NG.go.mount(NG.LEVELS[1]); const S = NG.sim; S.grace = 99; S.player.x = 14; S.player.z = 10; S.f = S.guards[0].f; }); await p.waitForTimeout(1200);
-  await p.evaluate(() => { document.getElementById('play').style.visibility = 'hidden'; document.getElementById('hud').hidden = true; document.getElementById('hud').style.display = 'none'; document.querySelector('canvas').style.transform = 'translateX(240px) scale(1.25)'; const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99;background:linear-gradient(90deg,#020709 270px,rgba(2,7,9,.72) 480px,rgba(2,7,9,0) 760px);padding:64px 60px;display:flex;flex-direction:column;justify-content:flex-end'; const l = document.querySelector('#title h1').cloneNode(true); l.style.cssText = 'font-size:150px;margin:0 0 22px'; const t = document.createElement('p'); t.textContent = 'The radio is your only weapon.'; t.style.cssText = 'font-size:29px;color:#e8efe9;margin:0'; d.append(l, t); d.id = 'title'; document.getElementById('title').id = ''; document.body.append(d); });
-  await p.waitForTimeout(900); await p.screenshot({ path: path.join(R, 'og-card.jpg'), type: 'jpeg', quality: 88 }); await b.close(); console.log('captured og-card.jpg');
+  const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+  await p.goto('file://' + path.join(R, 'index.html')); await p.addStyleTag({ content: '#cover p, #cover button { display: none !important; } #cover h1 { font-size: 92px !important; margin: 0; }' }); await p.waitForTimeout(700);
+  await p.screenshot({ path: path.join(R, 'og-card.jpg'), type: 'jpeg', quality: 88 }); await b.close(); console.log('captured og-card.jpg');
 })();
